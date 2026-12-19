@@ -88,9 +88,9 @@ let tz_counter : Ref[Int32] = Ref(0)
 /// comparison/subtraction semantics) from zone equality (`a == b`).
 /// `Tz::is_same` is identity, `==` is value equality via `TzInfo::eq_key`.
 /// Create a handle once and share it, like a Python object.
-pub struct Tz {
-  priv id : Int32
-  priv inner : &TzInfo
+struct Tz {
+  id : Int32
+  inner : &TzInfo
 }
 
 ///|

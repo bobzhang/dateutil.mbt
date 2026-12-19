@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/dateutil/parser"
 
 import {
@@ -41,9 +41,7 @@ pub impl Show for ParserError
 pub impl @debug.Debug for ParserError
 
 // Types and methods
-pub struct IsoParser {
-  // private fields
-}
+type IsoParser
 pub fn IsoParser::isoparse(Self, String) -> @datetime.DateTime raise @datetime.DateTimeError
 pub fn IsoParser::new(sep? : String) -> Self raise @datetime.DateTimeError
 pub fn IsoParser::parse_isodate(Self, String) -> @datetime.Date raise @datetime.DateTimeError

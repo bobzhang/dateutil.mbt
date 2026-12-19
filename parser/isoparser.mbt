@@ -5,8 +5,8 @@
 
 ///|
 /// dateutil `isoparser`.
-pub struct IsoParser {
-  priv sep : Char?
+struct IsoParser {
+  sep : Char?
 }
 
 ///|

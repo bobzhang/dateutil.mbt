@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/dateutil/rrule"
 
 import {
@@ -49,9 +49,7 @@ pub fn Freq::to_int(Self) -> Int32
 pub fn Freq::to_string(Self) -> String
 pub impl Show for Freq
 
-pub struct Rrule {
-  // private fields
-}
+type Rrule
 pub fn Rrule::after(Self, @datetime.DateTime, inc? : Bool) -> @datetime.DateTime? raise @datetime.DateTimeError
 pub fn Rrule::before(Self, @datetime.DateTime, inc? : Bool) -> @datetime.DateTime? raise @datetime.DateTimeError
 pub fn Rrule::between(Self, @datetime.DateTime, @datetime.DateTime, inc? : Bool) -> Array[@datetime.DateTime] raise @datetime.DateTimeError
@@ -86,9 +84,7 @@ pub fn RruleBase::slice(Self, start? : Int32, stop? : Int32, step? : Int32) -> A
 pub fn RruleBase::to_array(Self) -> Array[@datetime.DateTime] raise @datetime.DateTimeError
 pub fn RruleBase::xafter(Self, @datetime.DateTime, count? : Int32, inc? : Bool) -> Iter[@datetime.DateTime]
 
-pub struct RruleSet {
-  // private fields
-}
+type RruleSet
 pub fn RruleSet::after(Self, @datetime.DateTime, inc? : Bool) -> @datetime.DateTime? raise @datetime.DateTimeError
 pub fn RruleSet::before(Self, @datetime.DateTime, inc? : Bool) -> @datetime.DateTime? raise @datetime.DateTimeError
 pub fn RruleSet::between(Self, @datetime.DateTime, @datetime.DateTime, inc? : Bool) -> Array[@datetime.DateTime] raise @datetime.DateTimeError

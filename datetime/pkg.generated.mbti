@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/dateutil/datetime"
 
 import {
@@ -284,9 +284,7 @@ pub struct TimeTuple {
   isdst : Int32
 }
 
-pub struct Tz {
-  // private fields
-}
+type Tz
 pub fn Tz::dst(Self, DateTime?) -> TimeDelta?
 pub fn Tz::eq_key(Self) -> String?
 pub fn Tz::fixed(TimeDelta, name? : String) -> Self raise DateTimeError

@@ -3,31 +3,31 @@
 /// RFC 5545 RRULE semantics plus dateutil's `BYEASTER` extension.
 ///
 /// Iteration is lazy (`iter`); results can be cached (`cache=true`).
-pub struct Rrule {
-  priv base : Base
-  priv dtstart : @datetime.DateTime
-  priv tzinfo : @datetime.Tz?
-  priv freq : Freq
-  priv interval : Int32
-  priv count : Int32?
-  priv until : @datetime.DateTime?
-  priv wkst : Int32
-  priv bysetpos : Array[Int32]?
-  priv bymonth : Array[Int32]?
-  priv byyearday : Array[Int32]?
-  priv byeaster : Array[Int32]?
-  priv bymonthday : Array[Int32]
-  priv bynmonthday : Array[Int32]
-  priv byweekno : Array[Int32]?
-  priv byweekday : Array[Int32]?
-  priv bynweekday : Array[(Int32, Int32)]?
-  priv byhour : Array[Int32]?
-  priv byminute : Array[Int32]?
-  priv bysecond : Array[Int32]?
+struct Rrule {
+  base : Base
+  dtstart : @datetime.DateTime
+  tzinfo : @datetime.Tz?
+  freq : Freq
+  interval : Int32
+  count : Int32?
+  until : @datetime.DateTime?
+  wkst : Int32
+  bysetpos : Array[Int32]?
+  bymonth : Array[Int32]?
+  byyearday : Array[Int32]?
+  byeaster : Array[Int32]?
+  bymonthday : Array[Int32]
+  bynmonthday : Array[Int32]
+  byweekno : Array[Int32]?
+  byweekday : Array[Int32]?
+  bynweekday : Array[(Int32, Int32)]?
+  byhour : Array[Int32]?
+  byminute : Array[Int32]?
+  bysecond : Array[Int32]?
   /// For `freq < Hourly`: sorted `(h, m, s)` triples (Python `_timeset`).
-  priv timeset : Array[(Int32, Int32, Int32)]
-  priv orig : OriginalRule
-  priv tables : Tables
+  timeset : Array[(Int32, Int32, Int32)]
+  orig : OriginalRule
+  tables : Tables
 }
 
 ///|
