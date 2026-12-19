@@ -153,9 +153,9 @@ impl @datetime.TzInfo for VtzZone with fn repr(self) {
 ///|
 /// A parsed iCalendar file holding one or more `VTIMEZONE` definitions
 /// (dateutil `tz.tzical`), as set out in RFC 5545 section 4.6.5.
-pub struct TzIcal {
-  priv name : String
-  priv vtz : Map[String, @datetime.Tz]
+struct TzIcal {
+  name : String
+  vtz : Map[String, @datetime.Tz]
 }
 
 ///|

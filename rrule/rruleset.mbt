@@ -2,12 +2,12 @@
 /// A set of recurrences (Python `rruleset`): the union of rules (`rrule`)
 /// and dates (`rdate`), minus exclusion rules (`exrule`) and dates
 /// (`exdate`). Occurrences are produced in order without duplicates.
-pub struct RruleSet {
-  priv base : Base
-  priv rrules : Array[Rrule]
-  priv rdates : Array[@datetime.DateTime]
-  priv exrules : Array[Rrule]
-  priv exdates : Array[@datetime.DateTime]
+struct RruleSet {
+  base : Base
+  rrules : Array[Rrule]
+  rdates : Array[@datetime.DateTime]
+  exrules : Array[Rrule]
+  exdates : Array[@datetime.DateTime]
 }
 
 ///|

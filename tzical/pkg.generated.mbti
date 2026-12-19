@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/dateutil/tzical"
 
 import {
@@ -11,9 +11,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct TzIcal {
-  // private fields
-}
+type TzIcal
 pub fn TzIcal::from_file(String) -> Self raise
 pub fn TzIcal::from_string(String, name? : String) -> Self raise
 pub fn TzIcal::get(Self, tzid? : String) -> @datetime.Tz? raise @datetime.DateTimeError
