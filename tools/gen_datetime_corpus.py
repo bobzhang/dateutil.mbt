@@ -57,7 +57,7 @@ for _ in range(200):
     a = {k: args[k] for k in keys}
     td = timedelta(**a)
     call = ', '.join('%s=%d' % (k, v) for k, v in a.items())
-    lines.append('check_td(@datetime.TimeDelta::new(%s), %s, %s, %s)' % (call, mbt_str(str(td)), mbt_str(repr(td)), fl(td.total_seconds())))
+    lines.append('check_td(@datetime.TimeDelta(%s), %s, %s, %s)' % (call, mbt_str(str(td)), mbt_str(repr(td)), fl(td.total_seconds())))
 emit("cpython: timedelta int constructor", lines)
 
 lines = []
@@ -85,8 +85,8 @@ for _ in range(300):
         res = 'Some(%s)' % mbt_str(str(r))
     except OverflowError:
         res = 'None'
-    lines.append('check_add(%s, @datetime.TimeDelta::new(days=%d, seconds=%d, microseconds=%d), %s)' % (
-        '@datetime.DateTime::new(%d, %d, %d, hour=%d, minute=%d, second=%d, microsecond=%d)' % (
+    lines.append('check_add(%s, @datetime.TimeDelta(days=%d, seconds=%d, microseconds=%d), %s)' % (
+        '@datetime.DateTime(%d, %d, %d, hour=%d, minute=%d, second=%d, microsecond=%d)' % (
             d.year, d.month, d.day, d.hour, d.minute, d.second, d.microsecond),
         td.days, td.seconds, td.microseconds, res))
 emit("cpython: datetime + timedelta", lines)
@@ -101,9 +101,9 @@ for _ in range(200):
     diff = a - b
     c = (a > b) - (a < b)
     lines.append('check_diff(%s, %s, %s, %d)' % (
-        '@datetime.DateTime::new(%d, %d, %d, hour=%d, minute=%d, second=%d, microsecond=%d, tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=%d)))' % (
+        '@datetime.DateTime(%d, %d, %d, hour=%d, minute=%d, second=%d, microsecond=%d, tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=%d)))' % (
             a.year, a.month, a.day, a.hour, a.minute, a.second, a.microsecond, ta.utcoffset(None) // timedelta(minutes=1)),
-        '@datetime.DateTime::new(%d, %d, %d, hour=%d, minute=%d, second=%d, microsecond=%d, tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=%d)))' % (
+        '@datetime.DateTime(%d, %d, %d, hour=%d, minute=%d, second=%d, microsecond=%d, tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=%d)))' % (
             b.year, b.month, b.day, b.hour, b.minute, b.second, b.microsecond, tb.utcoffset(None) // timedelta(minutes=1)),
         mbt_str(repr(diff)), c))
 emit("cpython: aware datetime difference and ordering", lines)
@@ -117,7 +117,7 @@ for _ in range(120):
     if d.year < 1000:
         d = d.replace(year=d.year + 1000)
     f = rnd.choice(fmts)
-    ctor = '@datetime.DateTime::new(%d, %d, %d, hour=%d, minute=%d, second=%d, microsecond=%d)' % (
+    ctor = '@datetime.DateTime(%d, %d, %d, hour=%d, minute=%d, second=%d, microsecond=%d)' % (
         d.year, d.month, d.day, d.hour, d.minute, d.second, d.microsecond)
     lines.append('check_fmt(%s, %s, %s, %s, %s, %s)' % (ctor, mbt_str(f), mbt_str(d.strftime(f)),
                  mbt_str(str(d)), mbt_str(repr(d)), mbt_str(d.isoformat())))

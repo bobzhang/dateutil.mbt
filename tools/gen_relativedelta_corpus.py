@@ -154,7 +154,7 @@ for v in specials + [rnd.uniform(-1e7, 1e7) for _ in range(30)] + [rnd.uniform(-
     lines.append('check_repr(@relativedelta.RelativeDelta::from_float(days=%s), %s)' % (fl(v), mbt_str(repr(py))))
 for v in [10 ** 6, 10 ** 7, 123456789, -987654321]:
     py = relativedelta(days=v)
-    lines.append('check_repr(@relativedelta.RelativeDelta::new(days=%d), %s)' % (v, mbt_str(repr(py))))
+    lines.append('check_repr(@relativedelta.RelativeDelta(days=%d), %s)' % (v, mbt_str(repr(py))))
 emit('python: repr float formatting', lines)
 
 # normalized with awkward fractions
@@ -312,7 +312,7 @@ lines = []
 for _ in range(40):
     pa, ma = rand_valid_rd(allow_yearday=False)
     td = timedelta(days=rnd.randint(-500, 500), seconds=rnd.randint(0, 86399), microseconds=rnd.randint(0, 999999))
-    lines.append('check_add_timedelta(%s, @datetime.TimeDelta::new(days=%d, seconds=%d, microseconds=%d), %s)' % (
+    lines.append('check_add_timedelta(%s, @datetime.TimeDelta(days=%d, seconds=%d, microseconds=%d), %s)' % (
         ma, td.days, td.seconds, td.microseconds, mbt_str(repr(pa + td))))
 emit('python: add timedelta', lines)
 
@@ -327,7 +327,7 @@ for k in range(2):
 
             def wmb(kk, n):
                 return '@relativedelta.%s' % WD[kk] if n is None else '@relativedelta.%s.nth(Some(%d))' % (WD[kk], n)
-            lines.append('check_eq(@relativedelta.RelativeDelta::new(days=1, weekday=%s), @relativedelta.RelativeDelta::new(days=1, weekday=%s), %s)' % (
+            lines.append('check_eq(@relativedelta.RelativeDelta(days=1, weekday=%s), @relativedelta.RelativeDelta(days=1, weekday=%s), %s)' % (
                 wmb(0, n1), wmb(k, n2), 'true' if a == b else 'false'))
 emit('python: equality with weekdays', lines)
 

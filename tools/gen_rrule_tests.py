@@ -131,7 +131,7 @@ def tr_rrule_call(node):
                 continue
             raise Untranslatable("**kwargs")
         parts.append(name + "=" + tr_kwarg(name, v))
-    return "@rrule.Rrule::new(" + ", ".join(parts) + ")"
+    return "@rrule.Rrule(" + ", ".join(parts) + ")"
 
 
 def tr_kwarg(name, v):
@@ -215,7 +215,7 @@ def tr(node, ctx):
                 raise Untranslatable("str of " + kind)
             if f.id == "rruleset":
                 kws = [kw.arg + "=" + tr_kwarg(kw.arg, kw.value) for kw in node.keywords]
-                return "@rrule.RruleSet::new(" + ", ".join(kws) + ")", "set"
+                return "@rrule.RruleSet(" + ", ".join(kws) + ")", "set"
             if f.id == "rrulestr":
                 a0 = node.args[0]
                 if isinstance(a0, ast.Name) and ctx.env.get(a0.id) == "str":
