@@ -12,7 +12,7 @@ fn dt(
   us~ : Int32 = 0,
   tz? : @datetime.Tz,
 ) -> @datetime.DateTime raise @datetime.DateTimeError {
-  @datetime.DateTime::new(
+  @datetime.DateTime(
     y,
     m,
     d,
@@ -32,7 +32,7 @@ fn date(
   m : Int32,
   d : Int32,
 ) -> @datetime.DateTime raise @datetime.DateTimeError {
-  @datetime.Date::new(y, m, d).to_datetime()
+  @datetime.Date(y, m, d).to_datetime()
 }
 
 ///|

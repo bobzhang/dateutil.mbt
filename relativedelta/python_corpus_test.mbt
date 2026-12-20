@@ -16,7 +16,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(days=-2, minutes=146, hour=14, minute=57),
+    @relativedelta.RelativeDelta(days=-2, minutes=146, hour=14, minute=57),
     "relativedelta(days=-2, hours=+2, minutes=+26, hour=14, minute=57)",
     normalized="relativedelta(days=-2, hours=+2, minutes=+26, hour=14, minute=57)",
     weeks=0,
@@ -24,7 +24,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=2,
       months=-7,
       days=-61,
@@ -38,7 +38,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=3, minutes=-107),
+    @relativedelta.RelativeDelta(years=3, minutes=-107),
     "relativedelta(years=+3, hours=-1, minutes=-47)",
     normalized="relativedelta(years=+3, hours=-1, minutes=-47)",
     weeks=0,
@@ -46,7 +46,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=167,
       months=-8,
       hours=-9,
@@ -59,7 +59,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=120,
       weeks=9,
       minutes=127,
@@ -72,7 +72,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(months=-256, days=-237, seconds=-2392),
+    @relativedelta.RelativeDelta(months=-256, days=-237, seconds=-2392),
     "relativedelta(years=-21, months=-4, days=-237, minutes=-39, seconds=-52)",
     normalized="relativedelta(years=-21, months=-4, days=-237, minutes=-39, seconds=-52)",
     weeks=-33,
@@ -80,7 +80,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(days=374, weeks=42),
+    @relativedelta.RelativeDelta(days=374, weeks=42),
     "relativedelta(days=+668)",
     normalized="relativedelta(days=+668)",
     weeks=95,
@@ -96,7 +96,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(hours=-10, minute=6, second=13),
+    @relativedelta.RelativeDelta(hours=-10, minute=6, second=13),
     "relativedelta(hours=-10, minute=6, second=13)",
     normalized="relativedelta(hours=-10, minute=6, second=13)",
     weeks=0,
@@ -104,7 +104,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=302,
       hours=-13,
       day=-1,
@@ -118,7 +118,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(weeks=21, minutes=80, microseconds=-61298),
+    @relativedelta.RelativeDelta(weeks=21, minutes=80, microseconds=-61298),
     "relativedelta(days=+147, hours=+1, minutes=+20, microseconds=-61298)",
     normalized="relativedelta(days=+147, hours=+1, minutes=+20, microseconds=-61298)",
     weeks=21,
@@ -154,7 +154,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=145, months=-86, weeks=-16),
+    @relativedelta.RelativeDelta(years=145, months=-86, weeks=-16),
     "relativedelta(years=+138, months=-2, days=-112)",
     normalized="relativedelta(years=+138, months=-2, days=-112)",
     weeks=-16,
@@ -175,7 +175,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(hours=-13, minutes=13),
+    @relativedelta.RelativeDelta(hours=-13, minutes=13),
     "relativedelta(hours=-13, minutes=+13)",
     normalized="relativedelta(hours=-13, minutes=+13)",
     weeks=0,
@@ -183,7 +183,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-15,
       months=76,
       days=95,
@@ -230,7 +230,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(months=383, days=238, leapdays=1, hour=2),
+    @relativedelta.RelativeDelta(months=383, days=238, leapdays=1, hour=2),
     "relativedelta(years=+31, months=+11, days=+238, leapdays=+1, hour=2)",
     normalized="relativedelta(years=+31, months=+11, days=+238, leapdays=+1, hour=2)",
     weeks=34,
@@ -238,7 +238,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(),
+    @relativedelta.RelativeDelta(),
     "relativedelta()",
     normalized="relativedelta()",
     weeks=0,
@@ -246,7 +246,7 @@ test "python: construction 0" {
     truthy=false,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=0, days=-151, seconds=-3228),
+    @relativedelta.RelativeDelta(years=0, days=-151, seconds=-3228),
     "relativedelta(days=-151, minutes=-53, seconds=-48)",
     normalized="relativedelta(days=-151, minutes=-53, seconds=-48)",
     weeks=-21,
@@ -254,7 +254,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=3,
       months=9,
       weeks=-5,
@@ -298,7 +298,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=136,
       months=74,
       weeks=0,
@@ -314,7 +314,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(days=84, hours=0, seconds=1607, month=11),
+    @relativedelta.RelativeDelta(days=84, hours=0, seconds=1607, month=11),
     "relativedelta(days=+84, minutes=+26, seconds=+47, month=11)",
     normalized="relativedelta(days=+84, minutes=+26, seconds=+47, month=11)",
     weeks=12,
@@ -322,7 +322,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=18, months=268, days=312, weeks=13),
+    @relativedelta.RelativeDelta(years=18, months=268, days=312, weeks=13),
     "relativedelta(years=+40, months=+4, days=+403)",
     normalized="relativedelta(years=+40, months=+4, days=+403)",
     weeks=57,
@@ -342,7 +342,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=0,
       weeks=-31,
       hours=-12,
@@ -357,7 +357,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(hours=14, leapdays=-1, month=7),
+    @relativedelta.RelativeDelta(hours=14, leapdays=-1, month=7),
     "relativedelta(leapdays=-1, hours=+14, month=7)",
     normalized="relativedelta(leapdays=-1, hours=+14, month=7)",
     weeks=0,
@@ -365,7 +365,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(months=125, hours=37, microsecond=697176),
+    @relativedelta.RelativeDelta(months=125, hours=37, microsecond=697176),
     "relativedelta(years=+10, months=+5, days=+1, hours=+13, microsecond=697176)",
     normalized="relativedelta(years=+10, months=+5, days=+1, hours=+13, microsecond=697176)",
     weeks=0,
@@ -373,7 +373,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=354,
       hours=-9,
       microseconds=781694,
@@ -386,7 +386,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       seconds=1981,
       weekday=@relativedelta.fr.nth(Some(5)),
     ),
@@ -397,7 +397,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=328,
       weeks=-58,
       microseconds=16253,
@@ -413,7 +413,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=78,
       days=287,
       hours=-43,
@@ -454,7 +454,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=363,
       microseconds=1464810,
       hour=22,
@@ -467,7 +467,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-2,
       weeks=-43,
       hours=-35,
@@ -495,7 +495,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=0,
       weeks=-18,
       hours=-37,
@@ -511,7 +511,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=-1, days=-29, minutes=-32),
+    @relativedelta.RelativeDelta(years=-1, days=-29, minutes=-32),
     "relativedelta(years=-1, days=-29, minutes=-32)",
     normalized="relativedelta(years=-1, days=-29, minutes=-32)",
     weeks=-4,
@@ -519,7 +519,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       weeks=26,
       hours=0,
       minutes=-139,
@@ -548,7 +548,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-2,
       months=291,
       days=-48,
@@ -563,7 +563,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(hours=-32, month=6),
+    @relativedelta.RelativeDelta(hours=-32, month=6),
     "relativedelta(days=-1, hours=-8, month=6)",
     normalized="relativedelta(days=-1, hours=-8, month=6)",
     weeks=0,
@@ -583,7 +583,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(weeks=-11, hour=5, microsecond=147751),
+    @relativedelta.RelativeDelta(weeks=-11, hour=5, microsecond=147751),
     "relativedelta(days=-77, hour=5, microsecond=147751)",
     normalized="relativedelta(days=-77, hour=5, microsecond=147751)",
     weeks=-11,
@@ -591,7 +591,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       minutes=174,
       microseconds=-649877,
       year=0,
@@ -604,7 +604,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=70,
       weeks=-50,
       microseconds=1356630,
@@ -648,7 +648,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(month=7, day=28),
+    @relativedelta.RelativeDelta(month=7, day=28),
     "relativedelta(month=7, day=28)",
     normalized="relativedelta(month=7, day=28)",
     weeks=0,
@@ -656,7 +656,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=359,
       weeks=0,
       hours=9,
@@ -669,7 +669,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-6,
       weeks=-34,
       seconds=-406,
@@ -696,7 +696,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-1,
       minutes=68,
       seconds=-4874,
@@ -711,7 +711,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=1,
       months=306,
       days=133,
@@ -724,7 +724,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=2,
       months=9,
       weeks=54,
@@ -738,7 +738,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       minutes=141,
       microseconds=1093973,
       second=6,
@@ -764,7 +764,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-6,
       hours=36,
       microseconds=1878290,
@@ -777,7 +777,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=-20,
       microseconds=100434,
       hour=6,
@@ -803,7 +803,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=-335,
       hours=-13,
       seconds=-3359,
@@ -817,7 +817,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=0,
       hours=-29,
       minutes=-34,
@@ -843,7 +843,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-93,
       weeks=47,
       weekday=@relativedelta.th.nth(Some(0)),
@@ -868,7 +868,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=3),
+    @relativedelta.RelativeDelta(years=3),
     "relativedelta(years=+3)",
     normalized="relativedelta(years=+3)",
     weeks=0,
@@ -876,7 +876,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=363,
       minutes=-51,
       microseconds=943835,
@@ -890,7 +890,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-181,
       days=-349,
       seconds=2390,
@@ -905,7 +905,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=10,
       microseconds=1369327,
       day=31,
@@ -930,7 +930,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=1,
       weeks=-30,
       microsecond=147891,
@@ -943,7 +943,7 @@ test "python: construction 0" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=3,
       months=275,
       weeks=-58,
@@ -968,7 +968,7 @@ test "python: construction 0" {
     "ValueError",
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-90,
       days=53,
       hours=9,
@@ -987,7 +987,7 @@ test "python: construction 0" {
 ///|
 test "python: construction 1" {
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=81,
       days=-357,
       leapdays=-1,
@@ -1001,7 +1001,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-243,
       months=11,
       weeks=45,
@@ -1016,7 +1016,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       hours=28,
       minutes=-49,
       day=0,
@@ -1029,7 +1029,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-14,
       months=1,
       weeks=60,
@@ -1060,7 +1060,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=106,
       days=43,
       minutes=162,
@@ -1077,7 +1077,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=196, microseconds=-1897228),
+    @relativedelta.RelativeDelta(years=196, microseconds=-1897228),
     "relativedelta(years=+196, seconds=-1, microseconds=-897228)",
     normalized="relativedelta(years=+196, seconds=-1, microseconds=-897228)",
     weeks=0,
@@ -1124,7 +1124,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=316,
       weeks=1,
       hours=43,
@@ -1168,7 +1168,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=316,
       hours=5,
       microseconds=606343,
@@ -1197,7 +1197,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-112,
       minutes=-159,
       weekday=@relativedelta.sa.nth(Some(-5)),
@@ -1222,12 +1222,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
-      years=-3,
-      months=-6,
-      seconds=1925,
-      year=2020,
-    ),
+    @relativedelta.RelativeDelta(years=-3, months=-6, seconds=1925, year=2020),
     "relativedelta(years=-3, months=-6, minutes=+32, seconds=+5, year=2020)",
     normalized="relativedelta(years=-3, months=-6, minutes=+32, seconds=+5, year=2020)",
     weeks=0,
@@ -1236,11 +1231,7 @@ test "python: construction 1" {
   )
   check_ctor_error(
     () => {
-      @relativedelta.RelativeDelta::new(
-        years=2,
-        microseconds=2276199,
-        yearday=367,
-      )
+      @relativedelta.RelativeDelta(years=2, microseconds=2276199, yearday=367)
     },
     "ValueError",
   )
@@ -1282,7 +1273,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       weeks=52,
       hours=-28,
       seconds=1295,
@@ -1299,7 +1290,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(),
+    @relativedelta.RelativeDelta(),
     "relativedelta()",
     normalized="relativedelta()",
     weeks=0,
@@ -1315,7 +1306,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(months=61, weeks=-17, minute=35),
+    @relativedelta.RelativeDelta(months=61, weeks=-17, minute=35),
     "relativedelta(years=+5, months=+1, days=-119, minute=35)",
     normalized="relativedelta(years=+5, months=+1, days=-119, minute=35)",
     weeks=-17,
@@ -1323,7 +1314,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=155, weeks=39, microseconds=-188636),
+    @relativedelta.RelativeDelta(years=155, weeks=39, microseconds=-188636),
     "relativedelta(years=+155, days=+273, microseconds=-188636)",
     normalized="relativedelta(years=+155, days=+273, microseconds=-188636)",
     weeks=39,
@@ -1331,7 +1322,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(months=-216, hours=-17, minute=57),
+    @relativedelta.RelativeDelta(months=-216, hours=-17, minute=57),
     "relativedelta(years=-18, hours=-17, minute=57)",
     normalized="relativedelta(years=-18, hours=-17, minute=57)",
     weeks=0,
@@ -1339,7 +1330,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(minutes=119),
+    @relativedelta.RelativeDelta(minutes=119),
     "relativedelta(hours=+1, minutes=+59)",
     normalized="relativedelta(hours=+1, minutes=+59)",
     weeks=0,
@@ -1347,7 +1338,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=4,
       months=9,
       weeks=58,
@@ -1406,7 +1397,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=253, months=9, days=15),
+    @relativedelta.RelativeDelta(years=253, months=9, days=15),
     "relativedelta(years=+253, months=+9, days=+15)",
     normalized="relativedelta(years=+253, months=+9, days=+15)",
     weeks=2,
@@ -1414,7 +1405,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=2,
       months=12,
       days=173,
@@ -1442,7 +1433,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-39,
       days=-27,
       microseconds=335858,
@@ -1457,7 +1448,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-47,
       days=-345,
       weeks=44,
@@ -1514,7 +1505,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-101,
       weeks=-59,
       hours=-28,
@@ -1530,7 +1521,7 @@ test "python: construction 1" {
   )
   check_ctor_error(
     () => {
-      @relativedelta.RelativeDelta::new(
+      @relativedelta.RelativeDelta(
         months=5,
         days=173,
         month=5,
@@ -1553,7 +1544,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=241, months=-3, weeks=29),
+    @relativedelta.RelativeDelta(years=241, months=-3, weeks=29),
     "relativedelta(years=+241, months=-3, days=+203)",
     normalized="relativedelta(years=+241, months=-3, days=+203)",
     weeks=29,
@@ -1561,11 +1552,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
-      months=-93,
-      microseconds=-1644445,
-      minute=28,
-    ),
+    @relativedelta.RelativeDelta(months=-93, microseconds=-1644445, minute=28),
     "relativedelta(years=-7, months=-9, seconds=-1, microseconds=-644445, minute=28)",
     normalized="relativedelta(years=-7, months=-9, seconds=-1, microseconds=-644445, minute=28)",
     weeks=0,
@@ -1573,12 +1560,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
-      years=-235,
-      weeks=-44,
-      hours=27,
-      minutes=-200,
-    ),
+    @relativedelta.RelativeDelta(years=-235, weeks=-44, hours=27, minutes=-200),
     "relativedelta(years=-235, days=-307, minutes=-20)",
     normalized="relativedelta(years=-235, days=-307, minutes=-20)",
     weeks=-43,
@@ -1626,7 +1608,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=43, seconds=-4465, month=3),
+    @relativedelta.RelativeDelta(years=43, seconds=-4465, month=3),
     "relativedelta(years=+43, hours=-1, minutes=-14, seconds=-25, month=3)",
     normalized="relativedelta(years=+43, hours=-1, minutes=-14, seconds=-25, month=3)",
     weeks=0,
@@ -1647,7 +1629,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=136,
       hours=-31,
       minutes=-149,
@@ -1661,7 +1643,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=356,
       weeks=-24,
       hours=-18,
@@ -1706,7 +1688,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(months=-213, minutes=-142, seconds=645),
+    @relativedelta.RelativeDelta(months=-213, minutes=-142, seconds=645),
     "relativedelta(years=-17, months=-9, hours=-2, minutes=-12, seconds=+45)",
     normalized="relativedelta(years=-17, months=-9, hours=-2, minutes=-12, seconds=+45)",
     weeks=0,
@@ -1714,7 +1696,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(days=24, minutes=141),
+    @relativedelta.RelativeDelta(days=24, minutes=141),
     "relativedelta(days=+24, hours=+2, minutes=+21)",
     normalized="relativedelta(days=+24, hours=+2, minutes=+21)",
     weeks=3,
@@ -1736,7 +1718,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(weekday=@relativedelta.we.nth(Some(0))),
+    @relativedelta.RelativeDelta(weekday=@relativedelta.we.nth(Some(0))),
     "relativedelta(weekday=WE)",
     normalized="relativedelta(weekday=WE)",
     weeks=0,
@@ -1756,12 +1738,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
-      months=10,
-      minutes=45,
-      seconds=-1520,
-      day=15,
-    ),
+    @relativedelta.RelativeDelta(months=10, minutes=45, seconds=-1520, day=15),
     "relativedelta(months=+10, minutes=+20, seconds=-20, day=15)",
     normalized="relativedelta(months=+10, minutes=+20, seconds=-20, day=15)",
     weeks=0,
@@ -1769,7 +1746,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=-73, day=0),
+    @relativedelta.RelativeDelta(years=-73, day=0),
     "relativedelta(years=-73, day=0)",
     normalized="relativedelta(years=-73, day=0)",
     weeks=0,
@@ -1791,7 +1768,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=6,
       weeks=-10,
       hours=-16,
@@ -1813,7 +1790,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(hours=20, hour=2),
+    @relativedelta.RelativeDelta(hours=20, hour=2),
     "relativedelta(hours=+20, hour=2)",
     normalized="relativedelta(hours=+20, hour=2)",
     weeks=0,
@@ -1821,12 +1798,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
-      minutes=-39,
-      seconds=3957,
-      year=1064,
-      hour=4,
-    ),
+    @relativedelta.RelativeDelta(minutes=-39, seconds=3957, year=1064, hour=4),
     "relativedelta(minutes=+26, seconds=+57, year=1064, hour=4)",
     normalized="relativedelta(minutes=+26, seconds=+57, year=1064, hour=4)",
     weeks=0,
@@ -1863,7 +1835,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-72,
       days=-3,
       minutes=-169,
@@ -1878,7 +1850,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=235,
       microseconds=2443451,
       microsecond=22039,
@@ -1890,7 +1862,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=1, weeks=-42, hour=19),
+    @relativedelta.RelativeDelta(years=1, weeks=-42, hour=19),
     "relativedelta(years=+1, days=-294, hour=19)",
     normalized="relativedelta(years=+1, days=-294, hour=19)",
     weeks=-42,
@@ -1911,7 +1883,7 @@ test "python: construction 1" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-1,
       days=347,
       weeks=-54,
@@ -1987,7 +1959,7 @@ test "python: construction 1" {
 ///|
 test "python: construction 2" {
   check_ctor(
-    @relativedelta.RelativeDelta::new(months=7, hours=12, hour=8),
+    @relativedelta.RelativeDelta(months=7, hours=12, hour=8),
     "relativedelta(months=+7, hours=+12, hour=8)",
     normalized="relativedelta(months=+7, hours=+12, hour=8)",
     weeks=0,
@@ -1995,7 +1967,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=192,
       weeks=59,
       hours=-28,
@@ -2010,7 +1982,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=2),
+    @relativedelta.RelativeDelta(years=2),
     "relativedelta(years=+2)",
     normalized="relativedelta(years=+2)",
     weeks=0,
@@ -2031,7 +2003,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(months=-141, weeks=-19, seconds=-2053),
+    @relativedelta.RelativeDelta(months=-141, weeks=-19, seconds=-2053),
     "relativedelta(years=-11, months=-9, days=-133, minutes=-34, seconds=-13)",
     normalized="relativedelta(years=-11, months=-9, days=-133, minutes=-34, seconds=-13)",
     weeks=-19,
@@ -2039,7 +2011,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=-2, leapdays=2, day=-1),
+    @relativedelta.RelativeDelta(years=-2, leapdays=2, day=-1),
     "relativedelta(years=-2, leapdays=+2, day=-1)",
     normalized="relativedelta(years=-2, leapdays=+2, day=-1)",
     weeks=0,
@@ -2059,7 +2031,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(hours=0, year=4229, month=1),
+    @relativedelta.RelativeDelta(hours=0, year=4229, month=1),
     "relativedelta(year=4229, month=1)",
     normalized="relativedelta(year=4229, month=1)",
     weeks=0,
@@ -2067,7 +2039,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(hours=35, microseconds=1892409, hour=22),
+    @relativedelta.RelativeDelta(hours=35, microseconds=1892409, hour=22),
     "relativedelta(days=+1, hours=+11, seconds=+1, microseconds=+892409, hour=22)",
     normalized="relativedelta(days=+1, hours=+11, seconds=+1, microseconds=+892409, hour=22)",
     weeks=0,
@@ -2075,7 +2047,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-256,
       months=245,
       minutes=145,
@@ -2089,11 +2061,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
-      months=0,
-      second=12,
-      weekday=@relativedelta.th,
-    ),
+    @relativedelta.RelativeDelta(months=0, second=12, weekday=@relativedelta.th),
     "relativedelta(weekday=TH, second=12)",
     normalized="relativedelta(weekday=TH, second=12)",
     weeks=0,
@@ -2101,7 +2069,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=2,
       months=-109,
       hours=-21,
@@ -2189,7 +2157,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-124,
       months=-12,
       days=180,
@@ -2205,7 +2173,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=0,
       months=-164,
       hours=-27,
@@ -2219,7 +2187,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=287, hours=42, hour=10),
+    @relativedelta.RelativeDelta(years=287, hours=42, hour=10),
     "relativedelta(years=+287, days=+1, hours=+18, hour=10)",
     normalized="relativedelta(years=+287, days=+1, hours=+18, hour=10)",
     weeks=0,
@@ -2227,7 +2195,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-3,
       seconds=223,
       leapdays=2,
@@ -2268,7 +2236,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-2,
       seconds=2228,
       leapdays=2,
@@ -2282,7 +2250,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       hours=6,
       minute=56,
       weekday=@relativedelta.su.nth(Some(0)),
@@ -2294,7 +2262,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-266,
       days=82,
       minutes=131,
@@ -2310,7 +2278,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=43, months=-111, month=3, second=58),
+    @relativedelta.RelativeDelta(years=43, months=-111, month=3, second=58),
     "relativedelta(years=+34, months=-3, month=3, second=58)",
     normalized="relativedelta(years=+34, months=-3, month=3, second=58)",
     weeks=0,
@@ -2318,7 +2286,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(day=31),
+    @relativedelta.RelativeDelta(day=31),
     "relativedelta(day=31)",
     normalized="relativedelta(day=31)",
     weeks=0,
@@ -2340,7 +2308,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(weeks=-37, seconds=2549, leapdays=-1),
+    @relativedelta.RelativeDelta(weeks=-37, seconds=2549, leapdays=-1),
     "relativedelta(days=-259, leapdays=-1, minutes=+42, seconds=+29)",
     normalized="relativedelta(days=-259, leapdays=-1, minutes=+42, seconds=+29)",
     weeks=-37,
@@ -2348,7 +2316,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(minutes=-38),
+    @relativedelta.RelativeDelta(minutes=-38),
     "relativedelta(minutes=-38)",
     normalized="relativedelta(minutes=-38)",
     weeks=0,
@@ -2356,7 +2324,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(hour=5, minute=18),
+    @relativedelta.RelativeDelta(hour=5, minute=18),
     "relativedelta(hour=5, minute=18)",
     normalized="relativedelta(hour=5, minute=18)",
     weeks=0,
@@ -2372,7 +2340,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       hours=-19,
       minutes=57,
       microseconds=2472648,
@@ -2387,7 +2355,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=212, days=-293),
+    @relativedelta.RelativeDelta(years=212, days=-293),
     "relativedelta(years=+212, days=-293)",
     normalized="relativedelta(years=+212, days=-293)",
     weeks=-41,
@@ -2395,7 +2363,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-134,
       months=11,
       weeks=39,
@@ -2409,7 +2377,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=1, hours=10, nlyearday=55),
+    @relativedelta.RelativeDelta(years=1, hours=10, nlyearday=55),
     "relativedelta(years=+1, hours=+10, month=2, day=24)",
     normalized="relativedelta(years=+1, hours=+10, month=2, day=24)",
     weeks=0,
@@ -2417,7 +2385,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=3, seconds=-1779, year=0, hour=6),
+    @relativedelta.RelativeDelta(years=3, seconds=-1779, year=0, hour=6),
     "relativedelta(years=+3, minutes=-29, seconds=-39, year=0, hour=6)",
     normalized="relativedelta(years=+3, minutes=-29, seconds=-39, year=0, hour=6)",
     weeks=0,
@@ -2425,7 +2393,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=0,
       months=-93,
       weeks=57,
@@ -2439,7 +2407,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(days=-379, microseconds=2210405, hour=12),
+    @relativedelta.RelativeDelta(days=-379, microseconds=2210405, hour=12),
     "relativedelta(days=-379, seconds=+2, microseconds=+210405, hour=12)",
     normalized="relativedelta(days=-379, seconds=+2, microseconds=+210405, hour=12)",
     weeks=-54,
@@ -2447,7 +2415,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=1, weeks=17),
+    @relativedelta.RelativeDelta(years=1, weeks=17),
     "relativedelta(years=+1, days=+119)",
     normalized="relativedelta(years=+1, days=+119)",
     weeks=17,
@@ -2470,7 +2438,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(days=-188, weeks=1, leapdays=1),
+    @relativedelta.RelativeDelta(days=-188, weeks=1, leapdays=1),
     "relativedelta(days=-181, leapdays=+1)",
     normalized="relativedelta(days=-181, leapdays=+1)",
     weeks=-25,
@@ -2478,7 +2446,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       hours=11,
       seconds=-859,
       microseconds=1724444,
@@ -2504,7 +2472,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=-3, weeks=21, hours=37, day=0),
+    @relativedelta.RelativeDelta(years=-3, weeks=21, hours=37, day=0),
     "relativedelta(years=-3, days=+148, hours=+13, day=0)",
     normalized="relativedelta(years=-3, days=+148, hours=+13, day=0)",
     weeks=21,
@@ -2512,7 +2480,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=1,
       weeks=24,
       hours=38,
@@ -2527,7 +2495,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       weeks=18,
       microseconds=-2084529,
       month=0,
@@ -2553,7 +2521,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=-239, hours=-16),
+    @relativedelta.RelativeDelta(years=-239, hours=-16),
     "relativedelta(years=-239, hours=-16)",
     normalized="relativedelta(years=-239, hours=-16)",
     weeks=0,
@@ -2561,7 +2529,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=213,
       weeks=-7,
       hours=19,
@@ -2575,7 +2543,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=79,
       days=71,
       minute=28,
@@ -2604,7 +2572,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=98,
       hours=35,
       seconds=3455,
@@ -2617,7 +2585,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       weeks=49,
       minutes=-50,
       hour=22,
@@ -2643,7 +2611,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-2,
       hours=45,
       year=0,
@@ -2672,7 +2640,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=0,
       months=6,
       weekday=@relativedelta.su.nth(Some(1)),
@@ -2696,7 +2664,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       month=0,
       weekday=@relativedelta.fr.nth(Some(2)),
     ),
@@ -2733,7 +2701,7 @@ test "python: construction 2" {
   )
   check_ctor_error(
     () => {
-      @relativedelta.RelativeDelta::new(
+      @relativedelta.RelativeDelta(
         months=-243,
         days=-159,
         year=0,
@@ -2743,7 +2711,7 @@ test "python: construction 2" {
     "ValueError",
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=110, days=44, hours=46),
+    @relativedelta.RelativeDelta(years=110, days=44, hours=46),
     "relativedelta(years=+110, days=+45, hours=+22)",
     normalized="relativedelta(years=+110, days=+45, hours=+22)",
     weeks=6,
@@ -2752,7 +2720,7 @@ test "python: construction 2" {
   )
   check_ctor_error(
     () => {
-      @relativedelta.RelativeDelta::new(
+      @relativedelta.RelativeDelta(
         years=42,
         hours=28,
         year=2022,
@@ -2763,7 +2731,7 @@ test "python: construction 2" {
     "ValueError",
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(months=-11, days=-146),
+    @relativedelta.RelativeDelta(months=-11, days=-146),
     "relativedelta(months=-11, days=-146)",
     normalized="relativedelta(months=-11, days=-146)",
     weeks=-20,
@@ -2795,7 +2763,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(hours=-40, seconds=-3458),
+    @relativedelta.RelativeDelta(hours=-40, seconds=-3458),
     "relativedelta(days=-1, hours=-16, minutes=-57, seconds=-38)",
     normalized="relativedelta(days=-1, hours=-16, minutes=-57, seconds=-38)",
     weeks=0,
@@ -2803,7 +2771,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-1,
       days=329,
       hours=-13,
@@ -2826,7 +2794,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=1, hours=-7, leapdays=-1),
+    @relativedelta.RelativeDelta(years=1, hours=-7, leapdays=-1),
     "relativedelta(years=+1, leapdays=-1, hours=-7)",
     normalized="relativedelta(years=+1, leapdays=-1, hours=-7)",
     weeks=0,
@@ -2834,7 +2802,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-1,
       days=284,
       weeks=44,
@@ -2847,7 +2815,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-6,
       days=-86,
       hours=24,
@@ -2878,7 +2846,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-1,
       minutes=47,
       leapdays=1,
@@ -2892,7 +2860,7 @@ test "python: construction 2" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=128,
       days=-199,
       hour=2,
@@ -2930,7 +2898,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       weeks=43,
       minutes=-156,
       seconds=-1243,
@@ -2945,7 +2913,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-168,
       seconds=4525,
       microseconds=950870,
@@ -2973,7 +2941,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=1,
       weeks=5,
       minutes=194,
@@ -2986,7 +2954,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-6,
       days=-169,
       weeks=44,
@@ -3000,7 +2968,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(months=-10, year=0, microsecond=658120),
+    @relativedelta.RelativeDelta(months=-10, year=0, microsecond=658120),
     "relativedelta(months=-10, year=0, microsecond=658120)",
     normalized="relativedelta(months=-10, year=0, microsecond=658120)",
     weeks=0,
@@ -3008,7 +2976,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-264,
       days=-290,
       weekday=@relativedelta.sa.nth(Some(3)),
@@ -3020,7 +2988,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=369,
       seconds=2848,
       day=28,
@@ -3061,7 +3029,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       hours=-27,
       weekday=@relativedelta.we.nth(Some(-3)),
     ),
@@ -3072,12 +3040,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
-      months=-338,
-      days=-147,
-      seconds=-1457,
-      hour=13,
-    ),
+    @relativedelta.RelativeDelta(months=-338, days=-147, seconds=-1457, hour=13),
     "relativedelta(years=-28, months=-2, days=-147, minutes=-24, seconds=-17, hour=13)",
     normalized="relativedelta(years=-28, months=-2, days=-147, minutes=-24, seconds=-17, hour=13)",
     weeks=-21,
@@ -3085,7 +3048,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-118,
       days=300,
       hours=2,
@@ -3100,7 +3063,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-2,
       months=312,
       days=97,
@@ -3123,7 +3086,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(months=1, weeks=-36),
+    @relativedelta.RelativeDelta(months=1, weeks=-36),
     "relativedelta(months=+1, days=-252)",
     normalized="relativedelta(months=+1, days=-252)",
     weeks=-36,
@@ -3157,7 +3120,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-75,
       months=10,
       days=319,
@@ -3186,12 +3149,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
-      weeks=20,
-      hours=-10,
-      minutes=128,
-      year=7476,
-    ),
+    @relativedelta.RelativeDelta(weeks=20, hours=-10, minutes=128, year=7476),
     "relativedelta(days=+140, hours=-8, minutes=+8, year=7476)",
     normalized="relativedelta(days=+140, hours=-8, minutes=+8, year=7476)",
     weeks=20,
@@ -3207,7 +3165,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(months=260, hours=35, minutes=-66),
+    @relativedelta.RelativeDelta(months=260, hours=35, minutes=-66),
     "relativedelta(years=+21, months=+8, days=+1, hours=+10, minutes=-6)",
     normalized="relativedelta(years=+21, months=+8, days=+1, hours=+10, minutes=-6)",
     weeks=0,
@@ -3215,7 +3173,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=398,
       leapdays=-1,
       weekday=@relativedelta.tu.nth(Some(1)),
@@ -3280,7 +3238,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(weeks=27, hours=-33, microsecond=39332),
+    @relativedelta.RelativeDelta(weeks=27, hours=-33, microsecond=39332),
     "relativedelta(days=+188, hours=-9, microsecond=39332)",
     normalized="relativedelta(days=+188, hours=-9, microsecond=39332)",
     weeks=26,
@@ -3288,7 +3246,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-246,
       weeks=-52,
       month=0,
@@ -3302,7 +3260,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-290,
       months=188,
       days=-361,
@@ -3320,7 +3278,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(weeks=-25, nlyearday=-3),
+    @relativedelta.RelativeDelta(weeks=-25, nlyearday=-3),
     "relativedelta(days=-175, month=1, day=-3)",
     normalized="relativedelta(days=-175, month=1, day=-3)",
     weeks=-25,
@@ -3353,7 +3311,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=-227,
       seconds=-1627,
       microseconds=-2302929,
@@ -3394,7 +3352,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=-1, microseconds=752309),
+    @relativedelta.RelativeDelta(years=-1, microseconds=752309),
     "relativedelta(years=-1, microseconds=+752309)",
     normalized="relativedelta(years=-1, microseconds=+752309)",
     weeks=0,
@@ -3402,7 +3360,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=2,
       seconds=-3654,
       microseconds=54670,
@@ -3415,7 +3373,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-125,
       months=77,
       microseconds=-941858,
@@ -3444,7 +3402,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=3,
       minutes=-79,
       seconds=431,
@@ -3473,7 +3431,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-258,
       months=-157,
       days=30,
@@ -3516,7 +3474,7 @@ test "python: construction 3" {
   )
   check_ctor_error(
     () => {
-      @relativedelta.RelativeDelta::new(
+      @relativedelta.RelativeDelta(
         months=6,
         seconds=4991,
         year=0,
@@ -3535,7 +3493,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(microseconds=-2289751, hour=20),
+    @relativedelta.RelativeDelta(microseconds=-2289751, hour=20),
     "relativedelta(seconds=-2, microseconds=-289751, hour=20)",
     normalized="relativedelta(seconds=-2, microseconds=-289751, hour=20)",
     weeks=0,
@@ -3543,7 +3501,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=71, month=12),
+    @relativedelta.RelativeDelta(years=71, month=12),
     "relativedelta(years=+71, month=12)",
     normalized="relativedelta(years=+71, month=12)",
     weeks=0,
@@ -3564,7 +3522,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(months=295, year=2006, nlyearday=59),
+    @relativedelta.RelativeDelta(months=295, year=2006, nlyearday=59),
     "relativedelta(years=+24, months=+7, year=2006, month=2, day=28)",
     normalized="relativedelta(years=+24, months=+7, year=2006, month=2, day=28)",
     weeks=0,
@@ -3586,7 +3544,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-3,
       days=-96,
       weeks=-40,
@@ -3612,7 +3570,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-6,
       days=-55,
       hours=-8,
@@ -3641,7 +3599,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-2,
       microseconds=-382662,
       leapdays=1,
@@ -3655,7 +3613,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-29,
       days=210,
       seconds=-1531,
@@ -3670,7 +3628,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=10,
       days=-45,
       microseconds=2285298,
@@ -3683,7 +3641,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=1,
       months=336,
       days=-217,
@@ -3712,7 +3670,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-220,
       days=-29,
       hours=22,
@@ -3734,7 +3692,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-3,
       days=-342,
       seconds=-3621,
@@ -3748,7 +3706,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=297,
       days=244,
       hours=-3,
@@ -3761,11 +3719,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
-      minutes=-49,
-      microseconds=666167,
-      yearday=86,
-    ),
+    @relativedelta.RelativeDelta(minutes=-49, microseconds=666167, yearday=86),
     "relativedelta(leapdays=-1, minutes=-49, microseconds=+666167, month=3, day=27)",
     normalized="relativedelta(leapdays=-1, minutes=-49, microseconds=+666167, month=3, day=27)",
     weeks=0,
@@ -3773,7 +3727,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=-3, second=49),
+    @relativedelta.RelativeDelta(years=-3, second=49),
     "relativedelta(years=-3, second=49)",
     normalized="relativedelta(years=-3, second=49)",
     weeks=0,
@@ -3781,7 +3735,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-1,
       days=-200,
       minutes=171,
@@ -3795,7 +3749,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(),
+    @relativedelta.RelativeDelta(),
     "relativedelta()",
     normalized="relativedelta()",
     weeks=0,
@@ -3803,11 +3757,7 @@ test "python: construction 3" {
     truthy=false,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
-      months=-6,
-      weeks=-23,
-      microseconds=2192402,
-    ),
+    @relativedelta.RelativeDelta(months=-6, weeks=-23, microseconds=2192402),
     "relativedelta(months=-6, days=-161, seconds=+2, microseconds=+192402)",
     normalized="relativedelta(months=-6, days=-161, seconds=+2, microseconds=+192402)",
     weeks=-23,
@@ -3823,7 +3773,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=0,
       weeks=-19,
       minutes=-96,
@@ -3851,7 +3801,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=3,
       seconds=-1352,
       leapdays=-1,
@@ -3885,7 +3835,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=149,
       months=-178,
       minutes=33,
@@ -3899,7 +3849,7 @@ test "python: construction 3" {
     truthy=true,
   )
   check_ctor(
-    @relativedelta.RelativeDelta::new(years=3, microsecond=88112),
+    @relativedelta.RelativeDelta(years=3, microsecond=88112),
     "relativedelta(years=+3, microsecond=88112)",
     normalized="relativedelta(years=+3, microsecond=88112)",
     weeks=0,
@@ -4243,19 +4193,19 @@ test "python: repr float formatting" {
     "relativedelta(days=-9.30336e+06)",
   )
   check_repr(
-    @relativedelta.RelativeDelta::new(days=1000000),
+    @relativedelta.RelativeDelta(days=1000000),
     "relativedelta(days=+1e+06)",
   )
   check_repr(
-    @relativedelta.RelativeDelta::new(days=10000000),
+    @relativedelta.RelativeDelta(days=10000000),
     "relativedelta(days=+1e+07)",
   )
   check_repr(
-    @relativedelta.RelativeDelta::new(days=123456789),
+    @relativedelta.RelativeDelta(days=123456789),
     "relativedelta(days=+1.23457e+08)",
   )
   check_repr(
-    @relativedelta.RelativeDelta::new(days=-987654321),
+    @relativedelta.RelativeDelta(days=-987654321),
     "relativedelta(days=-9.87654e+08)",
   )
 }
@@ -4887,13 +4837,13 @@ test "python: normalized" {
 ///|
 test "python: apply 0" {
   check_apply_date(
-    @relativedelta.RelativeDelta::new(),
+    @relativedelta.RelativeDelta(),
     date(1829, 7, 23),
     add="datetime.date(1829, 7, 23)",
     sub="datetime.date(1829, 7, 23)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-1,
       months=317,
       hours=15,
@@ -4913,7 +4863,7 @@ test "python: apply 0" {
     sub="datetime.datetime(1853, 11, 1, 17, 32, 41, 454225)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-218,
       months=-215,
       seconds=1826,
@@ -4926,7 +4876,7 @@ test "python: apply 0" {
     sub="datetime.datetime(2240, 5, 30, 23, 30, 11, 766564)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-92,
       days=-14,
       weeks=-51,
@@ -4938,7 +4888,7 @@ test "python: apply 0" {
     sub="datetime.datetime(2010, 9, 7, 10, 32, 22, 857300)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=-3, hours=9, month=12),
+    @relativedelta.RelativeDelta(years=-3, hours=9, month=12),
     date(2059, 4, 13),
     add="datetime.datetime(2056, 12, 13, 9, 0)",
     sub="datetime.datetime(2062, 12, 12, 15, 0)",
@@ -4955,13 +4905,13 @@ test "python: apply 0" {
     sub="datetime.datetime(1939, 9, 7, 20, 39, 33, 200000)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=3, months=6, days=75, hour=6),
+    @relativedelta.RelativeDelta(years=3, months=6, days=75, hour=6),
     date(2127, 6, 9),
     add="datetime.datetime(2131, 2, 22, 6, 0)",
     sub="datetime.datetime(2123, 9, 25, 6, 0)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=286, microsecond=318853),
+    @relativedelta.RelativeDelta(months=286, microsecond=318853),
     date(2000, 3, 1),
     add="datetime.datetime(2024, 1, 1, 0, 0, 0, 318853)",
     sub="datetime.datetime(1976, 5, 1, 0, 0, 0, 318853)",
@@ -4985,7 +4935,7 @@ test "python: apply 0" {
     sub="datetime.datetime(1958, 1, 11, 22, 34, 11, 762774)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=11,
       days=-168,
       seconds=1379,
@@ -5023,7 +4973,7 @@ test "python: apply 0" {
     sub="datetime.datetime(1681, 1, 6, 0, 0)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=1, year=0),
+    @relativedelta.RelativeDelta(years=1, year=0),
     date(2004, 2, 29),
     add="datetime.date(2005, 2, 28)",
     sub="datetime.date(2003, 2, 28)",
@@ -5047,7 +4997,7 @@ test "python: apply 0" {
     sub="datetime.datetime(1898, 1, 31, 6, 0, 0, 481996)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=2,
       months=-11,
       seconds=-2998,
@@ -5082,7 +5032,7 @@ test "python: apply 0" {
     sub="datetime.date(1833, 8, 18)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-8,
       days=239,
       hours=7,
@@ -5096,7 +5046,7 @@ test "python: apply 0" {
     sub="datetime.datetime(2000, 4, 6, 6, 2, 36, 731459)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-252,
       weeks=51,
       hours=-8,
@@ -5108,7 +5058,7 @@ test "python: apply 0" {
     sub="datetime.datetime(2128, 3, 18, 9, 13, 53)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(weeks=-48, hours=-32, year=0),
+    @relativedelta.RelativeDelta(weeks=-48, hours=-32, year=0),
     pdt(1868, 3, 28, 11, 6, 45, 387525),
     add="datetime.datetime(1867, 4, 26, 3, 6, 45, 387525)",
     sub="datetime.datetime(1869, 2, 28, 19, 6, 45, 387525)",
@@ -5128,7 +5078,7 @@ test "python: apply 0" {
     sub="datetime.datetime(2252, 3, 28, 17, 5, 56, 221799)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=215,
       days=364,
       seconds=-1428,
@@ -5139,24 +5089,19 @@ test "python: apply 0" {
     sub="datetime.datetime(1984, 10, 18, 0, 23, 47, 502678)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
-      years=-166,
-      months=-1,
-      days=-111,
-      second=35,
-    ),
+    @relativedelta.RelativeDelta(years=-166, months=-1, days=-111, second=35),
     date(1984, 3, 25),
     add="datetime.datetime(1817, 11, 6, 0, 0, 35)",
     sub="datetime.datetime(2150, 8, 14, 0, 0, 35)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=102, months=206, hours=13, hour=8),
+    @relativedelta.RelativeDelta(years=102, months=206, hours=13, hour=8),
     date(2021, 5, 31),
     add="datetime.datetime(2140, 7, 31, 21, 0)",
     sub="datetime.datetime(1902, 3, 30, 19, 0)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-4,
       days=280,
       hours=-15,
@@ -5192,28 +5137,19 @@ test "python: apply 0" {
     sub="datetime.datetime(2110, 6, 14, 19, 12, 0, 459268)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
-      days=257,
-      minutes=-87,
-      seconds=4420,
-      hour=16,
-    ),
+    @relativedelta.RelativeDelta(days=257, minutes=-87, seconds=4420, hour=16),
     pdt(2178, 3, 5, 0, 0, 0, 0),
     add="datetime.datetime(2178, 11, 17, 15, 46, 40)",
     sub="datetime.datetime(2177, 6, 21, 16, 13, 20)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
-      days=-160,
-      seconds=1702,
-      microsecond=539302,
-    ),
+    @relativedelta.RelativeDelta(days=-160, seconds=1702, microsecond=539302),
     pdt(9999, 1, 31, 9, 43, 43, 937469),
     add="datetime.datetime(9998, 8, 24, 10, 12, 5, 539302)",
     sub="datetime.datetime(9999, 7, 10, 9, 15, 21, 539302)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=10,
       weeks=-35,
       microseconds=-1769355,
@@ -5227,13 +5163,13 @@ test "python: apply 0" {
     sub="datetime.datetime(4209, 9, 10, 9, 0, 1, 904001)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(microseconds=2627664),
+    @relativedelta.RelativeDelta(microseconds=2627664),
     date(9999, 12, 31),
     add="datetime.datetime(9999, 12, 31, 0, 0, 2, 627664)",
     sub="datetime.datetime(9999, 12, 30, 23, 59, 57, 372336)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-2,
       hours=-29,
       minutes=-84,
@@ -5255,13 +5191,13 @@ test "python: apply 0" {
     sub="datetime.datetime(2188, 2, 22, 13, 51, 13, 529758)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(weeks=-30),
+    @relativedelta.RelativeDelta(weeks=-30),
     pdt(2036, 11, 17, 23, 35, 38, 194349),
     add="datetime.datetime(2036, 4, 21, 23, 35, 38, 194349)",
     sub="datetime.datetime(2037, 6, 15, 23, 35, 38, 194349)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-1,
       hours=46,
       microseconds=2005603,
@@ -5273,7 +5209,7 @@ test "python: apply 0" {
     sub="datetime.datetime(2195, 11, 28, 2, 25, 57, 994397)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=-3, months=0, hours=26),
+    @relativedelta.RelativeDelta(years=-3, months=0, hours=26),
     date(2047, 12, 30),
     add="datetime.datetime(2044, 12, 31, 2, 0)",
     sub="datetime.datetime(2050, 12, 28, 22, 0)",
@@ -5318,11 +5254,7 @@ test "python: apply 0" {
     sub="ValueError",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
-      months=2,
-      minutes=-173,
-      microseconds=-456016,
-    ),
+    @relativedelta.RelativeDelta(months=2, minutes=-173, microseconds=-456016),
     pdt(2000, 1, 1, 0, 0, 0, 0),
     add="datetime.datetime(2000, 2, 29, 21, 6, 59, 543984)",
     sub="datetime.datetime(1999, 11, 1, 2, 53, 0, 456016)",
@@ -5345,7 +5277,7 @@ test "python: apply 0" {
     sub="datetime.datetime(2014, 12, 30, 20, 24, 51, 400000)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=287,
       months=-8,
       hours=-10,
@@ -5370,7 +5302,7 @@ test "python: apply 0" {
     sub="datetime.datetime(2000, 9, 15, 5, 18, 17, 558799)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=2,
       months=11,
       days=264,
@@ -5392,7 +5324,7 @@ test "python: apply 0" {
     sub="datetime.datetime(1813, 3, 23, 22, 53, 46)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(minutes=-165, second=47),
+    @relativedelta.RelativeDelta(minutes=-165, second=47),
     pdt(2000, 2, 29, 0, 0, 0, 0),
     add="datetime.datetime(2000, 2, 28, 21, 15, 47)",
     sub="datetime.datetime(2000, 2, 29, 2, 45, 47)",
@@ -5429,13 +5361,13 @@ test "python: apply 0" {
     sub="datetime.datetime(2021, 6, 4, 7, 53, 9, 610000)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-78, year=2229),
+    @relativedelta.RelativeDelta(months=-78, year=2229),
     date(9999, 1, 31),
     add="datetime.date(2222, 7, 31)",
     sub="datetime.date(2235, 7, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       weeks=15,
       seconds=2821,
       microseconds=2762281,
@@ -5465,7 +5397,7 @@ test "python: apply 0" {
     sub="OverflowError",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-251,
       weeks=37,
       minutes=118,
@@ -5477,7 +5409,7 @@ test "python: apply 0" {
     sub="datetime.datetime(2270, 12, 14, 13, 8, 43, 836947)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=294,
       days=-18,
       weeks=-17,
@@ -5489,7 +5421,7 @@ test "python: apply 0" {
     sub="datetime.datetime(1716, 10, 19, 0, 0, 2, 892721)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-2,
       weeks=-59,
       hours=16,
@@ -5503,7 +5435,7 @@ test "python: apply 0" {
     sub="ValueError",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=69,
       months=-7,
       days=258,
@@ -5525,13 +5457,13 @@ test "python: apply 0" {
     sub="datetime.datetime(1920, 10, 21, 0, 0, 0, 656099)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(months=-11, seconds=3310, minute=1),
+    @relativedelta.RelativeDelta(months=-11, seconds=3310, minute=1),
     pdt(2004, 1, 31, 8, 3, 56, 0),
     add="datetime.datetime(2003, 2, 28, 8, 57, 6)",
     sub="datetime.datetime(2004, 12, 31, 7, 6, 46)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=2,
       months=-173,
       leapdays=1,
@@ -5542,7 +5474,7 @@ test "python: apply 0" {
     sub="datetime.date(2015, 6, 13)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-10,
       weeks=-59,
       hours=-4,
@@ -5566,7 +5498,7 @@ test "python: apply 0" {
     sub="datetime.datetime(2000, 11, 15, 12, 24, 21, 602409)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=344,
       weeks=-59,
       minutes=89,
@@ -5578,7 +5510,7 @@ test "python: apply 0" {
     sub="datetime.datetime(1872, 8, 9, 5, 30, 28, 392094)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(hours=-38, minutes=-34, nlyearday=-3),
+    @relativedelta.RelativeDelta(hours=-38, minutes=-34, nlyearday=-3),
     date(1, 1, 1),
     add="ValueError",
     sub="ValueError",
@@ -5605,7 +5537,7 @@ test "python: apply 0" {
     sub="datetime.datetime(1826, 5, 24, 22, 30, 43, 200000)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-130, hours=-33, seconds=-2858),
+    @relativedelta.RelativeDelta(months=-130, hours=-33, seconds=-2858),
     date(2163, 10, 5),
     add="datetime.datetime(2152, 12, 3, 14, 12, 22)",
     sub="datetime.datetime(2174, 8, 6, 9, 47, 38)",
@@ -5636,18 +5568,13 @@ test "python: apply 0" {
     sub="datetime.datetime(1991, 10, 29, 18, 53, 48, 606626)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
-      years=-1,
-      minutes=129,
-      seconds=-1147,
-      day=-1,
-    ),
+    @relativedelta.RelativeDelta(years=-1, minutes=129, seconds=-1147, day=-1),
     pdt(2068, 4, 10, 21, 48, 28, 140029),
     add="ValueError",
     sub="ValueError",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-12,
       hours=43,
       microseconds=523824,
@@ -5658,7 +5585,7 @@ test "python: apply 0" {
     sub="datetime.datetime(2002, 10, 26, 4, 59, 59, 476176)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=217,
       minutes=114,
       microseconds=2390119,
@@ -5698,7 +5625,7 @@ test "python: apply 0" {
     sub="datetime.datetime(2221, 8, 31, 23, 28, 50, 301691)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=3,
       months=185,
       weekday=@relativedelta.tu.nth(Some(1)),
@@ -5718,7 +5645,7 @@ test "python: apply 0" {
 ///|
 test "python: apply 1" {
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=109,
       microseconds=-696043,
       month=0,
@@ -5730,7 +5657,7 @@ test "python: apply 1" {
     sub="datetime.datetime(1985, 12, 10, 9, 43, 0, 696043)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=-29, days=-125, hours=3),
+    @relativedelta.RelativeDelta(years=-29, days=-125, hours=3),
     date(2000, 3, 1),
     add="datetime.datetime(1970, 10, 27, 3, 0)",
     sub="datetime.datetime(2029, 7, 3, 21, 0)",
@@ -5758,7 +5685,7 @@ test "python: apply 1" {
     sub="datetime.date(1930, 9, 18)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=1,
       days=234,
       weeks=7,
@@ -5773,7 +5700,7 @@ test "python: apply 1" {
     sub="ValueError",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=3, months=208, hours=45),
+    @relativedelta.RelativeDelta(years=3, months=208, hours=45),
     date(2134, 11, 23),
     add="datetime.datetime(2155, 3, 24, 21, 0)",
     sub="datetime.datetime(2114, 7, 21, 3, 0)",
@@ -5788,7 +5715,7 @@ test "python: apply 1" {
     sub="datetime.datetime(2020, 5, 2, 8, 32, 16, 980435)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       seconds=-3192,
       year=2013,
       hour=21,
@@ -5800,7 +5727,7 @@ test "python: apply 1" {
     sub="datetime.datetime(2013, 10, 28, 21, 53, 12)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       hour=18,
       microsecond=934921,
       weekday=@relativedelta.fr.nth(Some(-1)),
@@ -5821,12 +5748,7 @@ test "python: apply 1" {
     sub="datetime.datetime(9861, 8, 12, 13, 13, 54, 520627)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
-      hours=28,
-      minutes=-11,
-      seconds=-2672,
-      hour=3,
-    ),
+    @relativedelta.RelativeDelta(hours=28, minutes=-11, seconds=-2672, hour=3),
     date(2052, 12, 21),
     add="datetime.datetime(2052, 12, 22, 6, 4, 28)",
     sub="datetime.datetime(2052, 12, 19, 23, 55, 32)",
@@ -5844,7 +5766,7 @@ test "python: apply 1" {
     sub="datetime.datetime(1970, 11, 7, 23, 35, 58, 729724)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-13,
       weeks=-43,
       minutes=-131,
@@ -5886,7 +5808,7 @@ test "python: apply 1" {
     sub="datetime.datetime(3479, 5, 9, 11, 30, 27, 830023)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=277,
       hours=18,
       minutes=-117,
@@ -5898,7 +5820,7 @@ test "python: apply 1" {
     sub="datetime.datetime(1998, 2, 27, 7, 50, 16)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-82,
       weeks=48,
       seconds=2986,
@@ -5911,7 +5833,7 @@ test "python: apply 1" {
     sub="datetime.datetime(2006, 1, 27, 23, 12, 54)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       seconds=1117,
       microseconds=443458,
       month=0,
@@ -5969,7 +5891,7 @@ test "python: apply 1" {
     sub="datetime.datetime(2003, 12, 4, 1, 9, 9, 27303)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=4,
       minutes=-174,
       seconds=4779,
@@ -5981,7 +5903,7 @@ test "python: apply 1" {
     sub="datetime.datetime(8885, 5, 13, 2, 30, 21)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-1,
       weekday=@relativedelta.th.nth(Some(0)),
     ),
@@ -5990,7 +5912,7 @@ test "python: apply 1" {
     sub="datetime.date(2021, 5, 6)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(months=363, hours=40, minutes=128),
+    @relativedelta.RelativeDelta(months=363, hours=40, minutes=128),
     pdt(1851, 12, 27, 18, 33, 55, 464807),
     add="datetime.datetime(1882, 3, 29, 12, 41, 55, 464807)",
     sub="datetime.datetime(1821, 9, 26, 0, 25, 55, 464807)",
@@ -6021,7 +5943,7 @@ test "python: apply 1" {
     sub="datetime.datetime(2116, 2, 26, 0, 55, 9, 600000)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(days=-255, minutes=-133),
+    @relativedelta.RelativeDelta(days=-255, minutes=-133),
     date(1974, 11, 29),
     add="datetime.datetime(1974, 3, 18, 21, 47)",
     sub="datetime.datetime(1975, 8, 11, 2, 13)",
@@ -6033,7 +5955,7 @@ test "python: apply 1" {
     sub="datetime.datetime(1876, 7, 1, 3, 2, 21)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=254,
       months=-340,
       month=8,
@@ -6069,7 +5991,7 @@ test "python: apply 1" {
     sub="datetime.datetime(1883, 10, 27, 10, 14, 48, 222287)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=34,
       days=-136,
       hours=31,
@@ -6086,7 +6008,7 @@ test "python: apply 1" {
     sub="ValueError",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       hours=-7,
       microseconds=-2258866,
       year=0,
@@ -6097,19 +6019,19 @@ test "python: apply 1" {
     sub="datetime.datetime(2021, 5, 31, 7, 0, 29, 258866)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(years=-29, months=91, minute=37),
+    @relativedelta.RelativeDelta(years=-29, months=91, minute=37),
     pdt(2003, 9, 17, 21, 40, 19, 998350),
     add="datetime.datetime(1982, 4, 17, 21, 37, 19, 998350)",
     sub="datetime.datetime(2025, 2, 17, 21, 37, 19, 998350)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-1, weeks=32, hours=45),
+    @relativedelta.RelativeDelta(months=-1, weeks=32, hours=45),
     date(2021, 5, 31),
     add="datetime.datetime(2021, 12, 11, 21, 0)",
     sub="datetime.datetime(2020, 11, 16, 3, 0)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       weeks=-44,
       hours=-29,
       minutes=3,
@@ -6121,13 +6043,13 @@ test "python: apply 1" {
     sub="datetime.datetime(2080, 9, 12, 4, 57)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(months=-3, hours=21, month=5, second=29),
+    @relativedelta.RelativeDelta(months=-3, hours=21, month=5, second=29),
     pdt(2004, 1, 31, 2, 1, 12, 677316),
     add="datetime.datetime(2004, 2, 29, 23, 1, 29, 677316)",
     sub="datetime.datetime(2004, 8, 30, 5, 1, 29, 677316)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-248,
       days=-91,
       seconds=3152,
@@ -6179,13 +6101,13 @@ test "python: apply 1" {
     sub="datetime.datetime(1901, 3, 12, 0, 53, 3)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(days=311, microseconds=-2041459),
+    @relativedelta.RelativeDelta(days=311, microseconds=-2041459),
     pdt(1999, 12, 31, 0, 0, 0, 0),
     add="datetime.datetime(2000, 11, 5, 23, 59, 57, 958541)",
     sub="datetime.datetime(1999, 2, 23, 0, 0, 2, 41459)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=268,
       months=-1,
       day=-1,
@@ -6198,7 +6120,7 @@ test "python: apply 1" {
     sub="datetime.datetime(1731, 5, 12, 19, 39, 29, 907383)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-3,
       months=300,
       hours=37,
@@ -6217,7 +6139,7 @@ test "python: apply 1" {
     sub="datetime.date(1991, 12, 27)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=57,
       seconds=-2703,
       microseconds=90228,
@@ -6229,17 +6151,13 @@ test "python: apply 1" {
     sub="datetime.datetime(1950, 6, 2, 1, 38, 47, 909772)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
-      months=-13,
-      minutes=43,
-      microsecond=907260,
-    ),
+    @relativedelta.RelativeDelta(months=-13, minutes=43, microsecond=907260),
     pdt(1909, 10, 30, 7, 22, 33, 119124),
     add="datetime.datetime(1908, 9, 30, 8, 5, 33, 907260)",
     sub="datetime.datetime(1910, 11, 30, 6, 39, 33, 907260)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=147,
       hours=-11,
       minutes=16,
@@ -6252,13 +6170,13 @@ test "python: apply 1" {
     sub="datetime.datetime(2173, 7, 26, 10, 34, 54)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=-179, months=15, days=319),
+    @relativedelta.RelativeDelta(years=-179, months=15, days=319),
     date(1883, 5, 24),
     add="datetime.date(1706, 7, 9)",
     sub="datetime.date(2060, 4, 11)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=1,
       days=130,
       weeks=-14,
@@ -6281,7 +6199,7 @@ test "python: apply 1" {
     sub="datetime.date(2122, 9, 14)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=5,
       days=-257,
       minutes=22,
@@ -6295,13 +6213,13 @@ test "python: apply 1" {
     sub="datetime.datetime(1891, 4, 7, 11, 38, 0, 910269)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(years=-66, seconds=-2254),
+    @relativedelta.RelativeDelta(years=-66, seconds=-2254),
     pdt(2021, 5, 31, 0, 0, 0, 0),
     add="datetime.datetime(1955, 5, 30, 23, 22, 26)",
     sub="datetime.datetime(2087, 5, 31, 0, 37, 34)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-12, weeks=49, hours=30),
+    @relativedelta.RelativeDelta(months=-12, weeks=49, hours=30),
     date(1999, 12, 31),
     add="datetime.datetime(1999, 12, 10, 6, 0)",
     sub="datetime.datetime(2000, 1, 21, 18, 0)",
@@ -6318,7 +6236,7 @@ test "python: apply 1" {
     sub="datetime.datetime(2045, 6, 14, 14, 44, 17, 600000)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=0,
       days=81,
       hours=-37,
@@ -6345,13 +6263,13 @@ test "python: apply 1" {
     sub="datetime.datetime(1820, 5, 13, 19, 0, 21, 306947)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(microsecond=320703),
+    @relativedelta.RelativeDelta(microsecond=320703),
     pdt(2000, 1, 1, 5, 5, 2, 133855),
     add="datetime.datetime(2000, 1, 1, 5, 5, 2, 320703)",
     sub="datetime.datetime(2000, 1, 1, 5, 5, 2, 320703)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=1,
       months=-2,
       leapdays=-1,
@@ -6362,7 +6280,7 @@ test "python: apply 1" {
     sub="ValueError",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=2,
       months=0,
       seconds=-1070,
@@ -6373,7 +6291,7 @@ test "python: apply 1" {
     sub="datetime.datetime(1849, 6, 11, 0, 17, 50, 124560)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=1,
       microseconds=1595097,
       leapdays=1,
@@ -6384,7 +6302,7 @@ test "python: apply 1" {
     sub="datetime.datetime(5470, 8, 18, 18, 17, 29, 224990)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=3,
       months=-297,
       hours=-37,
@@ -6420,7 +6338,7 @@ test "python: apply 1" {
     sub="datetime.datetime(2005, 5, 19, 13, 34, 39, 164970)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=212,
       days=-190,
       second=36,
@@ -6443,7 +6361,7 @@ test "python: apply 1" {
     sub="datetime.datetime(2000, 9, 1, 6, 57, 25, 540000)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-285,
       weeks=-19,
       month=11,
@@ -6455,19 +6373,19 @@ test "python: apply 1" {
     sub="ValueError",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(years=-207, months=-214),
+    @relativedelta.RelativeDelta(years=-207, months=-214),
     pdt(2179, 11, 19, 22, 40, 0, 0),
     add="datetime.datetime(1955, 1, 19, 22, 40)",
     sub="datetime.datetime(2404, 9, 19, 22, 40)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=-132, days=-336),
+    @relativedelta.RelativeDelta(years=-132, days=-336),
     date(2004, 1, 31),
     add="datetime.date(1871, 3, 1)",
     sub="datetime.date(2137, 1, 1)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=2,
       months=-313,
       minutes=95,
@@ -6480,7 +6398,7 @@ test "python: apply 1" {
     sub="datetime.datetime(2023, 12, 30, 22, 25, 0, 418231)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-304,
       days=-235,
       weeks=44,
@@ -6494,7 +6412,7 @@ test "python: apply 1" {
     sub="datetime.datetime(9664, 4, 5, 1, 4, 24, 8483)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=215,
       months=-51,
       weeks=-31,
@@ -6506,7 +6424,7 @@ test "python: apply 1" {
     sub="datetime.datetime(1886, 8, 9, 12, 55, 44)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=2,
       days=-325,
       seconds=3882,
@@ -6519,7 +6437,7 @@ test "python: apply 1" {
     sub="datetime.datetime(1939, 12, 18, 21, 55, 18, 313212)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       hours=-44,
       microseconds=-1995269,
       microsecond=801277,
@@ -6530,13 +6448,13 @@ test "python: apply 1" {
     sub="datetime.datetime(2003, 2, 11, 20, 0, 2, 796546)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(microseconds=-1003858, leapdays=-1),
+    @relativedelta.RelativeDelta(microseconds=-1003858, leapdays=-1),
     date(1900, 2, 28),
     add="datetime.datetime(1900, 2, 27, 23, 59, 58, 996142)",
     sub="datetime.datetime(1900, 2, 28, 0, 0, 1, 3858)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       minutes=64,
       seconds=837,
       microseconds=-324000,
@@ -6548,7 +6466,7 @@ test "python: apply 1" {
     sub="datetime.datetime(2000, 11, 1, 22, 42, 3, 324000)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=61,
       leapdays=-1,
       weekday=@relativedelta.tu.nth(Some(-5)),
@@ -6558,7 +6476,7 @@ test "python: apply 1" {
     sub="datetime.datetime(2197, 5, 9, 11, 39, 39, 373554)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(months=11, day=0),
+    @relativedelta.RelativeDelta(months=11, day=0),
     pdt(1899, 9, 3, 0, 0, 0, 0),
     add="datetime.datetime(1900, 8, 3, 0, 0)",
     sub="datetime.datetime(1898, 10, 3, 0, 0)",
@@ -6600,7 +6518,7 @@ test "python: apply 2" {
     sub="datetime.datetime(7384, 8, 31, 3, 7, 27)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       hours=-41,
       microseconds=210248,
       weekday=@relativedelta.fr.nth(Some(-3)),
@@ -6610,25 +6528,25 @@ test "python: apply 2" {
     sub="datetime.datetime(1999, 12, 17, 2, 29, 5, 829327)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(years=-2, minutes=-185, seconds=-2619),
+    @relativedelta.RelativeDelta(years=-2, minutes=-185, seconds=-2619),
     pdt(2000, 2, 29, 9, 54, 34, 313277),
     add="datetime.datetime(1998, 2, 28, 6, 5, 55, 313277)",
     sub="datetime.datetime(2002, 2, 28, 13, 43, 13, 313277)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(weeks=-36, minutes=-11, leapdays=1),
+    @relativedelta.RelativeDelta(weeks=-36, minutes=-11, leapdays=1),
     date(1, 1, 31),
     add="OverflowError",
     sub="datetime.datetime(1, 10, 10, 0, 11)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=1),
+    @relativedelta.RelativeDelta(years=1),
     date(2001, 2, 28),
     add="datetime.date(2002, 2, 28)",
     sub="datetime.date(2000, 2, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=2,
       months=148,
       microseconds=-465306,
@@ -6641,7 +6559,7 @@ test "python: apply 2" {
     sub="datetime.datetime(1988, 10, 2, 22, 33, 0, 465306)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=-221,
       minutes=130,
       microseconds=743384,
@@ -6662,7 +6580,7 @@ test "python: apply 2" {
     sub="datetime.datetime(8289, 8, 15, 2, 23, 59, 541897)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=0,
       microsecond=50280,
       weekday=@relativedelta.th.nth(Some(-3)),
@@ -6672,7 +6590,7 @@ test "python: apply 2" {
     sub="datetime.datetime(2028, 5, 25, 17, 12, 9, 50280)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(days=386, weeks=13),
+    @relativedelta.RelativeDelta(days=386, weeks=13),
     pdt(9999, 12, 31, 0, 0, 0, 0),
     add="OverflowError",
     sub="datetime.datetime(9998, 9, 10, 0, 0)",
@@ -6693,7 +6611,7 @@ test "python: apply 2" {
     sub="datetime.datetime(2001, 8, 21, 17, 9, 22, 92446)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=6, hours=8),
+    @relativedelta.RelativeDelta(months=6, hours=8),
     date(2020, 4, 30),
     add="datetime.datetime(2020, 10, 30, 8, 0)",
     sub="datetime.datetime(2019, 10, 29, 16, 0)",
@@ -6705,17 +6623,13 @@ test "python: apply 2" {
     sub="datetime.date(1886, 1, 9)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
-      months=272,
-      minutes=49,
-      microseconds=2460519,
-    ),
+    @relativedelta.RelativeDelta(months=272, minutes=49, microseconds=2460519),
     date(2000, 3, 1),
     add="datetime.datetime(2022, 11, 1, 0, 49, 2, 460519)",
     sub="datetime.datetime(1977, 6, 30, 23, 10, 57, 539481)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-80,
       microseconds=-1535333,
       year=3672,
@@ -6746,13 +6660,13 @@ test "python: apply 2" {
     sub="datetime.date(1807, 9, 6)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(minutes=88, seconds=2264, minute=36),
+    @relativedelta.RelativeDelta(minutes=88, seconds=2264, minute=36),
     pdt(2021, 5, 31, 10, 13, 6, 126854),
     add="datetime.datetime(2021, 5, 31, 12, 41, 50, 126854)",
     sub="datetime.datetime(2021, 5, 31, 8, 30, 22, 126854)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       microseconds=-1022295,
       day=30,
       weekday=@relativedelta.we.nth(Some(-3)),
@@ -6762,13 +6676,13 @@ test "python: apply 2" {
     sub="datetime.datetime(2004, 2, 11, 15, 4, 31, 22295)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-11, month=9, microsecond=537095),
+    @relativedelta.RelativeDelta(months=-11, month=9, microsecond=537095),
     date(1, 1, 1),
     add="ValueError",
     sub="datetime.datetime(2, 8, 1, 0, 0, 0, 537095)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-3,
       months=74,
       minutes=-63,
@@ -6780,13 +6694,13 @@ test "python: apply 2" {
     sub="datetime.datetime(9996, 10, 31, 21, 4, 2, 343919)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-8, days=-399, minutes=-34),
+    @relativedelta.RelativeDelta(months=-8, days=-399, minutes=-34),
     date(1819, 8, 27),
     add="datetime.datetime(1817, 11, 22, 23, 26)",
     sub="datetime.datetime(1821, 5, 31, 0, 34)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-86,
       months=72,
       hours=2,
@@ -6799,7 +6713,7 @@ test "python: apply 2" {
     sub="ValueError",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=136,
       leapdays=-1,
       weekday=@relativedelta.su.nth(Some(-2)),
@@ -6809,7 +6723,7 @@ test "python: apply 2" {
     sub="datetime.datetime(1708, 11, 4, 23, 59, 53, 6576)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=2,
       weeks=-39,
       hours=13,
@@ -6834,7 +6748,7 @@ test "python: apply 2" {
     sub="datetime.date(1883, 4, 10)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=105,
       months=-87,
       minutes=19,
@@ -6856,13 +6770,13 @@ test "python: apply 2" {
     sub="datetime.datetime(29, 1, 31, 23, 22, 26)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(years=3, weeks=-56, minutes=-41),
+    @relativedelta.RelativeDelta(years=3, weeks=-56, minutes=-41),
     pdt(2004, 2, 29, 13, 2, 38, 0),
     add="datetime.datetime(2006, 2, 1, 12, 21, 38)",
     sub="datetime.datetime(2002, 3, 27, 13, 43, 38)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=3,
       months=116,
       days=-77,
@@ -6887,7 +6801,7 @@ test "python: apply 2" {
     sub="datetime.datetime(1851, 2, 2, 22, 18, 5, 600000)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-186,
       leapdays=1,
       day=28,
@@ -6905,7 +6819,7 @@ test "python: apply 2" {
     sub="datetime.datetime(2000, 5, 30, 14, 15, 21, 600000)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-286,
       days=-313,
       hours=-6,
@@ -6924,11 +6838,7 @@ test "python: apply 2" {
     sub="datetime.date(2128, 3, 22)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
-      years=-251,
-      hour=0,
-      weekday=@relativedelta.sa,
-    ),
+    @relativedelta.RelativeDelta(years=-251, hour=0, weekday=@relativedelta.sa),
     pdt(2020, 4, 30, 2, 46, 57, 0),
     add="datetime.datetime(1769, 5, 6, 0, 46, 57)",
     sub="datetime.datetime(2271, 5, 6, 0, 46, 57)",
@@ -6948,7 +6858,7 @@ test "python: apply 2" {
     sub="datetime.datetime(1997, 11, 16, 1, 49, 36, 211916)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       microseconds=77248,
       day=1,
       weekday=@relativedelta.fr.nth(Some(0)),
@@ -6971,19 +6881,19 @@ test "python: apply 2" {
     sub="datetime.datetime(1846, 9, 9, 6, 26, 20)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(days=-18, second=31, microsecond=906828),
+    @relativedelta.RelativeDelta(days=-18, second=31, microsecond=906828),
     pdt(1, 1, 1, 12, 48, 11, 610806),
     add="OverflowError",
     sub="datetime.datetime(1, 1, 19, 12, 48, 31, 906828)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(years=-1, months=10, month=1, day=13),
+    @relativedelta.RelativeDelta(years=-1, months=10, month=1, day=13),
     pdt(2000, 3, 1, 0, 0, 0, 0),
     add="datetime.datetime(1999, 11, 13, 0, 0)",
     sub="datetime.datetime(2000, 3, 13, 0, 0)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=1,
       days=-65,
       hours=-23,
@@ -6996,7 +6906,7 @@ test "python: apply 2" {
     sub="datetime.datetime(2020, 8, 5, 23, 0, 38, 648380)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=0,
       months=-68,
       days=374,
@@ -7024,13 +6934,13 @@ test "python: apply 2" {
     sub="datetime.datetime(1829, 7, 29, 6, 1, 13, 968044)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(days=105, hours=-35, seconds=4277),
+    @relativedelta.RelativeDelta(days=105, hours=-35, seconds=4277),
     pdt(1, 1, 1, 0, 0, 0, 0),
     add="datetime.datetime(1, 4, 14, 14, 11, 17)",
     sub="OverflowError",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=298,
       weeks=-26,
       weekday=@relativedelta.th,
@@ -7050,13 +6960,13 @@ test "python: apply 2" {
     sub="datetime.datetime(2024, 4, 19, 16, 23, 7, 703060)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(months=-220, days=198, seconds=-4359),
+    @relativedelta.RelativeDelta(months=-220, days=198, seconds=-4359),
     pdt(2000, 2, 29, 11, 3, 57, 510083),
     add="datetime.datetime(1982, 5, 15, 9, 51, 18, 510083)",
     sub="datetime.datetime(2017, 12, 13, 12, 16, 36, 510083)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=0,
       months=-269,
       weeks=18,
@@ -7095,13 +7005,13 @@ test "python: apply 2" {
     sub="datetime.datetime(27, 8, 14, 8, 39, 55)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(),
+    @relativedelta.RelativeDelta(),
     date(1900, 2, 28),
     add="datetime.date(1900, 2, 28)",
     sub="datetime.date(1900, 2, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=1,
       months=-231,
       days=371,
@@ -7115,7 +7025,7 @@ test "python: apply 2" {
     sub="datetime.datetime(1985, 3, 25, 6, 22, 16, 261374)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=45,
       months=258,
       weeks=35,
@@ -7130,7 +7040,7 @@ test "python: apply 2" {
     sub="datetime.datetime(1847, 11, 15, 17, 11, 11, 869354)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(years=1, days=-360, second=48),
+    @relativedelta.RelativeDelta(years=1, days=-360, second=48),
     pdt(1826, 9, 18, 10, 52, 21, 99753),
     add="datetime.datetime(1826, 9, 23, 10, 52, 48, 99753)",
     sub="datetime.datetime(1826, 9, 13, 10, 52, 48, 99753)",
@@ -7142,7 +7052,7 @@ test "python: apply 2" {
     sub="datetime.date(2000, 2, 29)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       weeks=48,
       leapdays=2,
       month=7,
@@ -7153,7 +7063,7 @@ test "python: apply 2" {
     sub="datetime.date(2003, 8, 4)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-127,
       minutes=-152,
       month=0,
@@ -7177,7 +7087,7 @@ test "python: apply 2" {
     sub="datetime.datetime(2091, 4, 13, 4, 9, 52, 622544)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=262,
       months=-2,
       days=398,
@@ -7190,7 +7100,7 @@ test "python: apply 2" {
     sub="datetime.datetime(1737, 2, 5, 9, 9, 6, 913994)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-42,
       weekday=@relativedelta.sa.nth(Some(-2)),
     ),
@@ -7199,7 +7109,7 @@ test "python: apply 2" {
     sub="datetime.datetime(1894, 6, 2, 14, 47, 45, 231187)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-187,
       hours=-1,
       minutes=12,
@@ -7211,7 +7121,7 @@ test "python: apply 2" {
     sub="ValueError",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=2,
       weeks=-14,
       hours=31,
@@ -7252,13 +7162,13 @@ test "python: apply 2" {
     sub="datetime.datetime(2187, 8, 27, 22, 45, 58, 569971)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-11, days=-394),
+    @relativedelta.RelativeDelta(months=-11, days=-394),
     date(2021, 5, 31),
     add="datetime.date(2019, 6, 2)",
     sub="datetime.date(2023, 5, 29)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=109, weeks=-36, minutes=-77),
+    @relativedelta.RelativeDelta(years=109, weeks=-36, minutes=-77),
     date(2166, 8, 4),
     add="datetime.datetime(2274, 11, 24, 22, 43)",
     sub="datetime.datetime(2058, 4, 13, 1, 17)",
@@ -7274,7 +7184,7 @@ test "python: apply 2" {
     sub="datetime.datetime(1900, 3, 13, 7, 21, 14, 822267)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-2,
       weeks=22,
       hours=48,
@@ -7310,7 +7220,7 @@ test "python: apply 2" {
     sub="datetime.date(1970, 10, 27)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-171,
       days=6,
       weeks=16,
@@ -7334,13 +7244,13 @@ test "python: apply 2" {
     sub="datetime.datetime(1999, 9, 26, 4, 50, 8, 516541)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(years=-94),
+    @relativedelta.RelativeDelta(years=-94),
     pdt(2003, 1, 31, 22, 34, 9, 568765),
     add="datetime.datetime(1909, 1, 31, 22, 34, 9, 568765)",
     sub="datetime.datetime(2097, 1, 31, 22, 34, 9, 568765)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=10,
       weeks=-53,
       seconds=2318,
@@ -7357,7 +7267,7 @@ test "python: apply 2" {
 ///|
 test "python: apply 3" {
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       year=2003,
       month=10,
       day=29,
@@ -7368,18 +7278,13 @@ test "python: apply 3" {
     sub="datetime.datetime(2003, 11, 2, 7, 0, 43, 387658)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
-      months=3,
-      hours=-23,
-      minutes=173,
-      year=5474,
-    ),
+    @relativedelta.RelativeDelta(months=3, hours=-23, minutes=173, year=5474),
     date(2000, 2, 29),
     add="datetime.datetime(5474, 5, 28, 3, 53)",
     sub="datetime.datetime(5473, 11, 29, 20, 7)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-247,
       weeks=10,
       seconds=4815,
@@ -7391,13 +7296,13 @@ test "python: apply 3" {
     sub="datetime.datetime(2346, 11, 14, 9, 46, 52)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(),
+    @relativedelta.RelativeDelta(),
     pdt(2107, 5, 18, 0, 0, 0, 0),
     add="datetime.datetime(2107, 5, 18, 0, 0)",
     sub="datetime.datetime(2107, 5, 18, 0, 0)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-6,
       hours=26,
       microseconds=-496384,
@@ -7408,7 +7313,7 @@ test "python: apply 3" {
     sub="datetime.datetime(1841, 5, 7, 11, 4, 31, 512994)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-309,
       hours=-13,
       minutes=46,
@@ -7432,7 +7337,7 @@ test "python: apply 3" {
     sub="datetime.datetime(2175, 4, 30, 0, 51, 19, 787152)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       weeks=-33,
       hours=-32,
       microseconds=-1236548,
@@ -7445,7 +7350,7 @@ test "python: apply 3" {
     sub="datetime.datetime(2012, 12, 2, 1, 57, 31, 236548)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-3,
       minutes=-21,
       seconds=3372,
@@ -7456,7 +7361,7 @@ test "python: apply 3" {
     sub="datetime.datetime(4, 1, 1, 12, 57, 25, 760011)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-1,
       months=-8,
       weeks=-55,
@@ -7492,7 +7397,7 @@ test "python: apply 3" {
     sub="datetime.datetime(2408, 4, 15, 7, 55, 16)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       minutes=-24,
       month=1,
       day=-1,
@@ -7503,7 +7408,7 @@ test "python: apply 3" {
     sub="ValueError",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-129,
       months=3,
       weeks=57,
@@ -7515,7 +7420,7 @@ test "python: apply 3" {
     sub="datetime.datetime(2131, 5, 14, 23, 59, 58, 908684)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=252,
       days=84,
       minutes=70,
@@ -7527,13 +7432,13 @@ test "python: apply 3" {
     sub="datetime.datetime(1647, 12, 8, 21, 47, 10)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(weekday=@relativedelta.fr.nth(Some(-3))),
+    @relativedelta.RelativeDelta(weekday=@relativedelta.fr.nth(Some(-3))),
     pdt(2001, 2, 28, 4, 48, 28, 956255),
     add="datetime.datetime(2001, 2, 9, 4, 48, 28, 956255)",
     sub="datetime.datetime(2001, 2, 9, 4, 48, 28, 956255)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=0,
       weeks=38,
       microseconds=2736198,
@@ -7544,7 +7449,7 @@ test "python: apply 3" {
     sub="datetime.datetime(2002, 12, 26, 23, 59, 57, 263802)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-206,
       weeks=14,
       hours=1,
@@ -7570,7 +7475,7 @@ test "python: apply 3" {
     sub="datetime.datetime(1892, 4, 9, 7, 46, 11, 459687)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-60,
       weeks=-52,
       hours=34,
@@ -7582,7 +7487,7 @@ test "python: apply 3" {
     sub="datetime.datetime(2073, 3, 8, 0, 19, 25)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-3,
       months=-1,
       days=146,
@@ -7606,13 +7511,13 @@ test "python: apply 3" {
     sub="datetime.datetime(2058, 12, 10, 5, 3, 19, 373272)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=-221, days=356, second=37),
+    @relativedelta.RelativeDelta(years=-221, days=356, second=37),
     date(2003, 1, 31),
     add="datetime.datetime(1783, 1, 22, 0, 0, 37)",
     sub="datetime.datetime(2223, 2, 9, 0, 0, 37)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-2,
       microseconds=2245697,
       microsecond=532570,
@@ -7622,7 +7527,7 @@ test "python: apply 3" {
     sub="datetime.datetime(1815, 9, 25, 23, 59, 58, 286873)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=320,
       leapdays=-1,
       second=13,
@@ -7642,7 +7547,7 @@ test "python: apply 3" {
     sub="datetime.datetime(2013, 4, 30, 8, 11, 15, 293672)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=11,
       days=-342,
       minutes=7,
@@ -7676,7 +7581,7 @@ test "python: apply 3" {
     sub="datetime.datetime(2745, 11, 28, 23, 36, 52, 210000)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=217,
       months=-8,
       days=247,
@@ -7689,7 +7594,7 @@ test "python: apply 3" {
     sub="datetime.datetime(1603, 12, 23, 0, 39)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-255,
       days=-143,
       hours=38,
@@ -7701,7 +7606,7 @@ test "python: apply 3" {
     sub="datetime.datetime(2275, 9, 18, 21, 34, 29, 389594)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       seconds=3453,
       weekday=@relativedelta.sa.nth(Some(3)),
     ),
@@ -7710,18 +7615,13 @@ test "python: apply 3" {
     sub="datetime.datetime(1902, 3, 15, 17, 37, 41, 445245)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
-      years=-3,
-      months=-11,
-      days=-285,
-      minute=41,
-    ),
+    @relativedelta.RelativeDelta(years=-3, months=-11, days=-285, minute=41),
     pdt(2086, 7, 18, 2, 33, 8, 0),
     add="datetime.datetime(2081, 11, 6, 2, 41, 8)",
     sub="datetime.datetime(2091, 3, 30, 2, 41, 8)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=0,
       days=-20,
       minutes=115,
@@ -7744,7 +7644,7 @@ test "python: apply 3" {
     sub="datetime.datetime(2000, 9, 11, 23, 57, 24)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-1,
       months=1,
       weeks=10,
@@ -7756,7 +7656,7 @@ test "python: apply 3" {
     sub="datetime.datetime(1909, 10, 7, 21, 11, 0, 641062)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=53,
       months=15,
       weeks=7,
@@ -7776,7 +7676,7 @@ test "python: apply 3" {
     sub="datetime.datetime(2000, 2, 29, 0, 0, 0, 292166)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-18,
       weekday=@relativedelta.th.nth(Some(3)),
     ),
@@ -7785,7 +7685,7 @@ test "python: apply 3" {
     sub="datetime.datetime(1887, 6, 2, 11, 7, 5)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(years=0, days=-283),
+    @relativedelta.RelativeDelta(years=0, days=-283),
     pdt(2003, 1, 31, 5, 52, 6, 250907),
     add="datetime.datetime(2002, 4, 23, 5, 52, 6, 250907)",
     sub="datetime.datetime(2003, 11, 10, 5, 52, 6, 250907)",
@@ -7801,7 +7701,7 @@ test "python: apply 3" {
     sub="datetime.datetime(1885, 5, 30, 21, 5, 0, 528359)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=56,
       days=-183,
       hours=34,
@@ -7813,7 +7713,7 @@ test "python: apply 3" {
     sub="datetime.datetime(1944, 7, 16, 14, 0)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=3, weeks=60, minutes=-39),
+    @relativedelta.RelativeDelta(years=3, weeks=60, minutes=-39),
     date(1899, 4, 25),
     add="datetime.datetime(1903, 6, 18, 23, 21)",
     sub="datetime.datetime(1895, 3, 2, 0, 39)",
@@ -7850,7 +7750,7 @@ test "python: apply 3" {
     sub="datetime.datetime(2017, 7, 11, 2, 38, 29, 274651)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=1,
       hours=-49,
       minutes=-16,
@@ -7863,29 +7763,19 @@ test "python: apply 3" {
     sub="datetime.datetime(2002, 1, 22, 13, 59, 50, 514765)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
-      months=-350,
-      weeks=-43,
-      minutes=14,
-      second=4,
-    ),
+    @relativedelta.RelativeDelta(months=-350, weeks=-43, minutes=14, second=4),
     date(1, 1, 31),
     add="ValueError",
     sub="datetime.datetime(31, 1, 25, 23, 46, 4)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(hour=19, nlyearday=65),
+    @relativedelta.RelativeDelta(hour=19, nlyearday=65),
     pdt(1926, 10, 28, 0, 0, 0, 0),
     add="datetime.datetime(1926, 3, 6, 19, 0)",
     sub="datetime.datetime(1926, 3, 6, 19, 0)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
-      years=1,
-      months=-12,
-      weeks=-47,
-      minutes=-122,
-    ),
+    @relativedelta.RelativeDelta(years=1, months=-12, weeks=-47, minutes=-122),
     date(9999, 12, 31),
     add="datetime.datetime(9999, 2, 4, 21, 58)",
     sub="OverflowError",
@@ -7904,13 +7794,13 @@ test "python: apply 3" {
     sub="datetime.datetime(1936, 10, 8, 23, 42, 31, 696579)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(years=0, hours=48, microseconds=2608370),
+    @relativedelta.RelativeDelta(years=0, hours=48, microseconds=2608370),
     pdt(2001, 2, 28, 0, 0, 0, 0),
     add="datetime.datetime(2001, 3, 2, 0, 0, 2, 608370)",
     sub="datetime.datetime(2001, 2, 25, 23, 59, 57, 391630)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-189,
       months=-167,
       days=292,
@@ -7924,7 +7814,7 @@ test "python: apply 3" {
     sub="ValueError",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-2,
       months=235,
       days=-106,
@@ -7943,7 +7833,7 @@ test "python: apply 3" {
     sub="datetime.date(1999, 4, 3)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=3,
       days=171,
       microseconds=1289397,
@@ -7954,7 +7844,7 @@ test "python: apply 3" {
     sub="datetime.datetime(2151, 6, 2, 23, 59, 58, 710603)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=181,
       months=157,
       weeks=-58,
@@ -7966,7 +7856,7 @@ test "python: apply 3" {
     sub="datetime.datetime(1827, 5, 9, 21, 22, 1, 32301)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=24,
       months=-61,
       hours=25,
@@ -7980,7 +7870,7 @@ test "python: apply 3" {
     sub="datetime.datetime(2034, 3, 9, 22, 33, 54)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=86,
       days=-176,
       leapdays=-1,
@@ -7992,7 +7882,7 @@ test "python: apply 3" {
     sub="datetime.datetime(8126, 5, 25, 0, 0, 0, 398684)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-251,
       hours=25,
       microseconds=-1581354,
@@ -8003,18 +7893,13 @@ test "python: apply 3" {
     sub="datetime.datetime(21, 11, 30, 3, 12, 55, 579675)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
-      years=173,
-      months=-211,
-      leapdays=2,
-      hour=16,
-    ),
+    @relativedelta.RelativeDelta(years=173, months=-211, leapdays=2, hour=16),
     pdt(1997, 8, 17, 0, 0, 0, 0),
     add="datetime.datetime(2153, 1, 17, 16, 0)",
     sub="datetime.datetime(1842, 3, 17, 16, 0)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=0,
       days=-152,
       hours=-44,
@@ -8040,24 +7925,19 @@ test "python: apply 3" {
     sub="datetime.datetime(2129, 2, 9, 18, 53, 47, 867000)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
-      months=161,
-      hours=11,
-      seconds=1141,
-      month=6,
-    ),
+    @relativedelta.RelativeDelta(months=161, hours=11, seconds=1141, month=6),
     date(2188, 3, 9),
     add="datetime.datetime(2201, 11, 9, 11, 19, 1)",
     sub="datetime.datetime(2175, 1, 8, 12, 40, 59)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(days=232, month=0),
+    @relativedelta.RelativeDelta(days=232, month=0),
     date(1, 1, 31),
     add="datetime.date(1, 9, 20)",
     sub="OverflowError",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-1,
       months=-346,
       weeks=59,
@@ -8070,7 +7950,7 @@ test "python: apply 3" {
     sub="datetime.datetime(2032, 5, 29, 0, 41, 29, 877809)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=59,
       weeks=41,
       microseconds=1123835,
@@ -8098,7 +7978,7 @@ test "python: apply 3" {
     sub="datetime.datetime(1901, 3, 10, 0, 48)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=0,
       months=175,
       weeks=31,
@@ -8123,7 +8003,7 @@ test "python: apply 3" {
     sub="datetime.datetime(1982, 8, 30, 12, 2, 13)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-256,
       days=31,
       hours=39,
@@ -8150,7 +8030,7 @@ test "python: apply 3" {
     sub="datetime.datetime(1868, 6, 22, 0, 53, 25, 288175)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       seconds=4557,
       leapdays=1,
       hour=17,
@@ -8185,12 +8065,7 @@ test "python: apply 3" {
     sub="datetime.datetime(2023, 6, 25, 13, 3, 53, 698144)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
-      years=-3,
-      months=-13,
-      hours=-38,
-      minute=10,
-    ),
+    @relativedelta.RelativeDelta(years=-3, months=-13, hours=-38, minute=10),
     pdt(2004, 2, 29, 0, 0, 0, 0),
     add="datetime.datetime(2000, 1, 27, 10, 10)",
     sub="datetime.datetime(2008, 3, 30, 14, 10)",
@@ -8207,13 +8082,13 @@ test "python: apply 3" {
     sub="datetime.datetime(2165, 8, 4, 17, 50, 22)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(days=120, weeks=49, hours=1),
+    @relativedelta.RelativeDelta(days=120, weeks=49, hours=1),
     pdt(1931, 1, 26, 17, 46, 10, 0),
     add="datetime.datetime(1932, 5, 3, 18, 46, 10)",
     sub="datetime.datetime(1929, 10, 20, 16, 46, 10)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(months=-215, hours=14),
+    @relativedelta.RelativeDelta(months=-215, hours=14),
     pdt(2001, 2, 28, 0, 0, 0, 0),
     add="datetime.datetime(1983, 3, 28, 14, 0)",
     sub="datetime.datetime(2019, 1, 27, 10, 0)",
@@ -8232,24 +8107,19 @@ test "python: apply 3" {
 ///|
 test "python: apply 4" {
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
-      months=-10,
-      weeks=-50,
-      hours=-40,
-      second=18,
-    ),
+    @relativedelta.RelativeDelta(months=-10, weeks=-50, hours=-40, second=18),
     pdt(2003, 9, 17, 4, 31, 16, 208726),
     add="datetime.datetime(2001, 11, 30, 12, 31, 18, 208726)",
     sub="datetime.datetime(2005, 7, 3, 20, 31, 18, 208726)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-8, microseconds=136833),
+    @relativedelta.RelativeDelta(months=-8, microseconds=136833),
     date(2003, 1, 31),
     add="datetime.datetime(2002, 5, 31, 0, 0, 0, 136833)",
     sub="datetime.datetime(2003, 9, 29, 23, 59, 59, 863167)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       seconds=-3267,
       microseconds=-2898940,
       weekday=@relativedelta.fr.nth(Some(2)),
@@ -8265,7 +8135,7 @@ test "python: apply 4" {
     sub="datetime.datetime(2023, 7, 19, 11, 1, 53, 879363)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=196,
       months=2,
       weeks=48,
@@ -8279,18 +8149,13 @@ test "python: apply 4" {
     sub="datetime.datetime(1806, 12, 29, 3, 1, 12, 387292)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=162, year=2030),
+    @relativedelta.RelativeDelta(months=162, year=2030),
     date(2003, 1, 31),
     add="datetime.date(2043, 7, 31)",
     sub="datetime.date(2016, 7, 31)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
-      years=-174,
-      months=6,
-      weeks=-60,
-      minutes=83,
-    ),
+    @relativedelta.RelativeDelta(years=-174, months=6, weeks=-60, minutes=83),
     pdt(9999, 12, 31, 13, 42, 30, 0),
     add="datetime.datetime(9825, 5, 6, 15, 5, 30)",
     sub="ValueError",
@@ -8329,7 +8194,7 @@ test "python: apply 4" {
     sub="ValueError",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-13,
       hours=39,
       weekday=@relativedelta.th.nth(Some(2)),
@@ -8339,7 +8204,7 @@ test "python: apply 4" {
     sub="datetime.datetime(2147, 1, 19, 9, 0)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       hours=39,
       minutes=9,
       microseconds=1563734,
@@ -8350,13 +8215,13 @@ test "python: apply 4" {
     sub="datetime.datetime(2021, 4, 7, 8, 50, 58, 436266)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(minutes=44, year=0, microsecond=501044),
+    @relativedelta.RelativeDelta(minutes=44, year=0, microsecond=501044),
     pdt(2003, 9, 17, 14, 43, 15, 913029),
     add="datetime.datetime(2003, 9, 17, 15, 27, 15, 501044)",
     sub="datetime.datetime(2003, 9, 17, 13, 59, 15, 501044)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-1,
       months=119,
       hours=43,
@@ -8368,7 +8233,7 @@ test "python: apply 4" {
     sub="datetime.datetime(2012, 7, 4, 5, 0)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-129,
       weeks=19,
       minutes=3,
@@ -8402,7 +8267,7 @@ test "python: apply 4" {
     sub="ValueError",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-11,
       days=-204,
       microseconds=-1855823,
@@ -8413,7 +8278,7 @@ test "python: apply 4" {
     sub="datetime.datetime(2037, 10, 19, 18, 29, 23, 855823)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       weeks=26,
       seconds=188,
       minute=44,
@@ -8424,7 +8289,7 @@ test "python: apply 4" {
     sub="OverflowError",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-12,
       days=-157,
       hours=19,
@@ -8439,7 +8304,7 @@ test "python: apply 4" {
     sub="datetime.datetime(2088, 9, 19, 11, 51, 40, 658038)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=391,
       days=122,
       weeks=-23,
@@ -8454,7 +8319,7 @@ test "python: apply 4" {
     sub="datetime.datetime(1861, 5, 4, 20, 46, 12, 108532)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(years=-6, weeks=58, leapdays=1, day=5),
+    @relativedelta.RelativeDelta(years=-6, weeks=58, leapdays=1, day=5),
     pdt(2001, 2, 28, 2, 0, 43, 0),
     add="datetime.datetime(1996, 3, 17, 2, 0, 43)",
     sub="datetime.datetime(2005, 12, 26, 2, 0, 43)",
@@ -8466,7 +8331,7 @@ test "python: apply 4" {
     sub="datetime.date(1794, 6, 22)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-12, seconds=-516),
+    @relativedelta.RelativeDelta(months=-12, seconds=-516),
     date(2000, 3, 1),
     add="datetime.datetime(1999, 2, 28, 23, 51, 24)",
     sub="datetime.datetime(2001, 3, 1, 0, 8, 36)",
@@ -8478,7 +8343,7 @@ test "python: apply 4" {
     sub="datetime.date(2040, 3, 18)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=0,
       minutes=-1,
       seconds=-785,
@@ -8490,7 +8355,7 @@ test "python: apply 4" {
     sub="datetime.datetime(3421, 1, 31, 0, 14, 5)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-86,
       months=-7,
       seconds=-883,
@@ -8508,7 +8373,7 @@ test "python: apply 4" {
     sub="datetime.datetime(2007, 2, 16, 7, 44, 10, 125184)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=142,
       days=-283,
       microseconds=-1239936,
@@ -8520,30 +8385,25 @@ test "python: apply 4" {
     sub="ValueError",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
-      minutes=-75,
-      seconds=20,
-      leapdays=2,
-      second=18,
-    ),
+    @relativedelta.RelativeDelta(minutes=-75, seconds=20, leapdays=2, second=18),
     date(1810, 4, 15),
     add="datetime.datetime(1810, 4, 14, 22, 45, 38)",
     sub="datetime.datetime(1810, 4, 15, 1, 14, 58)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(seconds=-4344, year=2021, hour=15),
+    @relativedelta.RelativeDelta(seconds=-4344, year=2021, hour=15),
     date(1812, 11, 30),
     add="datetime.datetime(2021, 11, 30, 13, 47, 36)",
     sub="datetime.datetime(2021, 11, 30, 16, 12, 24)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(months=398),
+    @relativedelta.RelativeDelta(months=398),
     pdt(1834, 4, 3, 0, 0, 0, 0),
     add="datetime.datetime(1867, 6, 3, 0, 0)",
     sub="datetime.datetime(1801, 2, 3, 0, 0)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(months=47, weeks=51, seconds=-4730),
+    @relativedelta.RelativeDelta(months=47, weeks=51, seconds=-4730),
     pdt(1981, 5, 21, 3, 31, 48, 0),
     add="datetime.datetime(1986, 4, 13, 2, 12, 58)",
     sub="datetime.datetime(1976, 6, 29, 4, 50, 38)",
@@ -8561,7 +8421,7 @@ test "python: apply 4" {
     sub="datetime.datetime(1951, 11, 4, 7, 30)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-269,
       weeks=44,
       microseconds=-1751386,
@@ -8572,7 +8432,7 @@ test "python: apply 4" {
     sub="datetime.datetime(2117, 6, 9, 16, 24, 9, 916436)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(weeks=-43, microseconds=-1344033),
+    @relativedelta.RelativeDelta(weeks=-43, microseconds=-1344033),
     pdt(1, 1, 31, 3, 46, 24, 910305),
     add="OverflowError",
     sub="datetime.datetime(1, 11, 28, 3, 46, 26, 254338)",
@@ -8601,7 +8461,7 @@ test "python: apply 4" {
     sub="datetime.datetime(2077, 7, 4, 0, 6, 15, 938027)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-2,
       months=-4,
       days=362,
@@ -8614,7 +8474,7 @@ test "python: apply 4" {
     sub="datetime.datetime(2, 6, 4, 9, 17, 21, 389862)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=197,
       months=55,
       month=2,
@@ -8625,7 +8485,7 @@ test "python: apply 4" {
     sub="datetime.date(1818, 7, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=1, months=-172, hours=-10, month=9),
+    @relativedelta.RelativeDelta(years=1, months=-172, hours=-10, month=9),
     date(2000, 1, 1),
     add="datetime.datetime(1987, 4, 30, 14, 0)",
     sub="datetime.datetime(2014, 1, 1, 10, 0)",
@@ -8643,7 +8503,7 @@ test "python: apply 4" {
     sub="datetime.datetime(1964, 7, 23, 23, 49, 30)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=254,
       seconds=-2110,
       microseconds=-1757981,
@@ -8653,7 +8513,7 @@ test "python: apply 4" {
     sub="datetime.datetime(1749, 1, 31, 0, 35, 11, 757981)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=0,
       months=-282,
       seconds=-4967,
@@ -8666,7 +8526,7 @@ test "python: apply 4" {
     sub="datetime.datetime(2035, 8, 29, 1, 46, 47)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-200,
       months=5,
       seconds=-237,
@@ -8688,7 +8548,7 @@ test "python: apply 4" {
     sub="datetime.datetime(1984, 4, 18, 15, 14, 38, 405017)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=3,
       months=5,
       weeks=22,
@@ -8700,22 +8560,13 @@ test "python: apply 4" {
     sub="datetime.datetime(1896, 4, 27, 2, 59, 58, 426013)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
-      hours=47,
-      minutes=83,
-      microseconds=-1620278,
-    ),
+    @relativedelta.RelativeDelta(hours=47, minutes=83, microseconds=-1620278),
     pdt(2000, 2, 29, 19, 10, 4, 305424),
     add="datetime.datetime(2000, 3, 2, 19, 33, 2, 685146)",
     sub="datetime.datetime(2000, 2, 27, 18, 47, 5, 925702)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
-      months=-63,
-      hours=39,
-      minutes=-80,
-      hour=17,
-    ),
+    @relativedelta.RelativeDelta(months=-63, hours=39, minutes=-80, hour=17),
     pdt(1921, 12, 15, 0, 16, 20, 0),
     add="datetime.datetime(1916, 9, 17, 6, 56, 20)",
     sub="datetime.datetime(1927, 3, 14, 3, 36, 20)",
@@ -8733,30 +8584,25 @@ test "python: apply 4" {
     sub="datetime.datetime(2, 4, 2, 18, 22, 0, 931451)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-2, days=378, seconds=2767, day=17),
+    @relativedelta.RelativeDelta(months=-2, days=378, seconds=2767, day=17),
     date(2000, 1, 1),
     add="datetime.datetime(2000, 11, 29, 0, 46, 7)",
     sub="datetime.datetime(1999, 3, 4, 23, 13, 53)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(hours=-45, minute=47, microsecond=269059),
+    @relativedelta.RelativeDelta(hours=-45, minute=47, microsecond=269059),
     pdt(2004, 1, 31, 0, 36, 17, 0),
     add="datetime.datetime(2004, 1, 29, 3, 47, 17, 269059)",
     sub="datetime.datetime(2004, 2, 1, 21, 47, 17, 269059)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
-      years=-2,
-      weeks=-56,
-      minutes=170,
-      seconds=1735,
-    ),
+    @relativedelta.RelativeDelta(years=-2, weeks=-56, minutes=170, seconds=1735),
     date(1963, 10, 12),
     add="datetime.datetime(1960, 9, 15, 3, 18, 55)",
     sub="datetime.datetime(1966, 11, 7, 20, 41, 5)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-259,
       hour=15,
       weekday=@relativedelta.th.nth(Some(5)),
@@ -8785,13 +8631,13 @@ test "python: apply 4" {
     sub="datetime.datetime(1999, 5, 1, 23, 42)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=10, weekday=@relativedelta.th),
+    @relativedelta.RelativeDelta(months=10, weekday=@relativedelta.th),
     date(1861, 3, 11),
     add="datetime.date(1862, 1, 16)",
     sub="datetime.date(1860, 5, 17)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=3,
       months=4,
       days=255,
@@ -8805,18 +8651,13 @@ test "python: apply 4" {
     sub="datetime.datetime(2025, 8, 7, 22, 0, 0, 992661)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(weeks=45, hours=3, minute=39),
+    @relativedelta.RelativeDelta(weeks=45, hours=3, minute=39),
     pdt(2001, 2, 28, 0, 0, 0, 0),
     add="datetime.datetime(2002, 1, 9, 3, 39)",
     sub="datetime.datetime(2000, 4, 18, 21, 39)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
-      years=-87,
-      months=11,
-      seconds=-1028,
-      minute=21,
-    ),
+    @relativedelta.RelativeDelta(years=-87, months=11, seconds=-1028, minute=21),
     pdt(2000, 3, 1, 7, 47, 23, 354827),
     add="datetime.datetime(1914, 2, 1, 7, 4, 15, 354827)",
     sub="datetime.datetime(2086, 4, 1, 7, 38, 31, 354827)",
@@ -8836,13 +8677,13 @@ test "python: apply 4" {
     sub="datetime.datetime(2188, 3, 6, 2, 59, 41, 380000)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(days=311, minutes=-187, day=-1, minute=18),
+    @relativedelta.RelativeDelta(days=311, minutes=-187, day=-1, minute=18),
     pdt(2021, 5, 31, 3, 22, 31, 939446),
     add="ValueError",
     sub="ValueError",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=0,
       months=-238,
       weeks=12,
@@ -8865,7 +8706,7 @@ test "python: apply 4" {
     sub="datetime.datetime(2012, 7, 28, 1, 58, 23, 990385)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=234,
       seconds=-3119,
       leapdays=-1,
@@ -8878,13 +8719,13 @@ test "python: apply 4" {
     sub="datetime.datetime(1766, 1, 17, 4, 51, 59)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(years=3, weeks=39, day=-1),
+    @relativedelta.RelativeDelta(years=3, weeks=39, day=-1),
     pdt(1, 1, 31, 3, 53, 27, 0),
     add="ValueError",
     sub="ValueError",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-150,
       months=27,
       seconds=-2173,
@@ -8898,7 +8739,7 @@ test "python: apply 4" {
     sub="datetime.datetime(2147, 10, 3, 17, 36, 48)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-3,
       days=-144,
       minutes=8,
@@ -8911,7 +8752,7 @@ test "python: apply 4" {
     sub="datetime.datetime(2024, 10, 22, 2, 37, 56, 154493)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-1,
       days=-233,
       weeks=-33,
@@ -8924,7 +8765,7 @@ test "python: apply 4" {
     sub="datetime.datetime(2022, 9, 7, 0, 33, 32)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=2,
       months=13,
       days=-100,
@@ -8951,18 +8792,13 @@ test "python: apply 4" {
     sub="datetime.datetime(2004, 1, 31, 5, 24, 18, 603019)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
-      years=-178,
-      months=-3,
-      minutes=-197,
-      year=0,
-    ),
+    @relativedelta.RelativeDelta(years=-178, months=-3, minutes=-197, year=0),
     date(2004, 2, 29),
     add="datetime.datetime(1825, 11, 28, 20, 43)",
     sub="datetime.datetime(2182, 5, 29, 3, 17)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=92,
       months=-348,
       seconds=-3658,
@@ -8973,13 +8809,13 @@ test "python: apply 4" {
     sub="datetime.datetime(2070, 8, 22, 1, 0, 58, 559758)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=122, leapdays=2),
+    @relativedelta.RelativeDelta(months=122, leapdays=2),
     date(2030, 2, 10),
     add="datetime.date(2040, 4, 12)",
     sub="datetime.date(2019, 12, 10)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=253,
       months=8,
       minutes=29,
@@ -8996,7 +8832,7 @@ test "python: apply 4" {
     sub="ValueError",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-2,
       days=-292,
       weeks=-7,
@@ -9009,13 +8845,13 @@ test "python: apply 4" {
     sub="datetime.datetime(2003, 2, 7, 23, 59, 59, 482016)",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(months=-338, hours=-22, minutes=102),
+    @relativedelta.RelativeDelta(months=-338, hours=-22, minutes=102),
     pdt(9999, 1, 31, 0, 0, 0, 0),
     add="datetime.datetime(9970, 11, 29, 3, 42)",
     sub="ValueError",
   )
   check_apply_dt(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=215,
       hours=-15,
       seconds=4826,
@@ -9027,7 +8863,7 @@ test "python: apply 4" {
     sub="datetime.datetime(2078, 3, 27, 14, 48, 23, 150129)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=-2, days=-265),
+    @relativedelta.RelativeDelta(years=-2, days=-265),
     date(2003, 9, 17),
     add="datetime.date(2000, 12, 26)",
     sub="datetime.date(2006, 6, 9)",
@@ -9043,67 +8879,67 @@ test "python: apply 4" {
 ///|
 test "python: apply month ends and leap years" {
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=1),
+    @relativedelta.RelativeDelta(months=1),
     date(2003, 1, 31),
     add="datetime.date(2003, 2, 28)",
     sub="datetime.date(2002, 12, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-1),
+    @relativedelta.RelativeDelta(months=-1),
     date(2003, 1, 31),
     add="datetime.date(2002, 12, 31)",
     sub="datetime.date(2003, 2, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=1),
+    @relativedelta.RelativeDelta(years=1),
     date(2003, 1, 31),
     add="datetime.date(2004, 1, 31)",
     sub="datetime.date(2002, 1, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=-1),
+    @relativedelta.RelativeDelta(years=-1),
     date(2003, 1, 31),
     add="datetime.date(2002, 1, 31)",
     sub="datetime.date(2004, 1, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=12),
+    @relativedelta.RelativeDelta(months=12),
     date(2003, 1, 31),
     add="datetime.date(2004, 1, 31)",
     sub="datetime.date(2002, 1, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=4),
+    @relativedelta.RelativeDelta(years=4),
     date(2003, 1, 31),
     add="datetime.date(2007, 1, 31)",
     sub="datetime.date(1999, 1, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(leapdays=1, month=3),
+    @relativedelta.RelativeDelta(leapdays=1, month=3),
     date(2003, 1, 31),
     add="datetime.date(2003, 3, 31)",
     sub="datetime.date(2003, 3, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=60),
+    @relativedelta.RelativeDelta(yearday=60),
     date(2003, 1, 31),
     add="datetime.date(2003, 3, 1)",
     sub="datetime.date(2003, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(nlyearday=60),
+    @relativedelta.RelativeDelta(nlyearday=60),
     date(2003, 1, 31),
     add="datetime.date(2003, 3, 1)",
     sub="datetime.date(2003, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=366),
+    @relativedelta.RelativeDelta(yearday=366),
     date(2003, 1, 31),
     add="datetime.date(2003, 12, 31)",
     sub="datetime.date(2003, 12, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       day=31,
       weekday=@relativedelta.fr.nth(Some(-1)),
     ),
@@ -9112,7 +8948,7 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(2003, 1, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(weekday=@relativedelta.mo.nth(Some(0))),
     date(2003, 1, 31),
     add="datetime.date(2003, 2, 3)",
     sub="datetime.date(2003, 2, 3)",
@@ -9136,73 +8972,73 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(2003, 1, 27)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(hours=36),
+    @relativedelta.RelativeDelta(hours=36),
     date(2003, 1, 31),
     add="datetime.datetime(2003, 2, 1, 12, 0)",
     sub="datetime.datetime(2003, 1, 29, 12, 0)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=1),
+    @relativedelta.RelativeDelta(months=1),
     date(2004, 1, 31),
     add="datetime.date(2004, 2, 29)",
     sub="datetime.date(2003, 12, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-1),
+    @relativedelta.RelativeDelta(months=-1),
     date(2004, 1, 31),
     add="datetime.date(2003, 12, 31)",
     sub="datetime.date(2004, 2, 29)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=1),
+    @relativedelta.RelativeDelta(years=1),
     date(2004, 1, 31),
     add="datetime.date(2005, 1, 31)",
     sub="datetime.date(2003, 1, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=-1),
+    @relativedelta.RelativeDelta(years=-1),
     date(2004, 1, 31),
     add="datetime.date(2003, 1, 31)",
     sub="datetime.date(2005, 1, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=12),
+    @relativedelta.RelativeDelta(months=12),
     date(2004, 1, 31),
     add="datetime.date(2005, 1, 31)",
     sub="datetime.date(2003, 1, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=4),
+    @relativedelta.RelativeDelta(years=4),
     date(2004, 1, 31),
     add="datetime.date(2008, 1, 31)",
     sub="datetime.date(2000, 1, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(leapdays=1, month=3),
+    @relativedelta.RelativeDelta(leapdays=1, month=3),
     date(2004, 1, 31),
     add="datetime.date(2004, 4, 1)",
     sub="datetime.date(2004, 4, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=60),
+    @relativedelta.RelativeDelta(yearday=60),
     date(2004, 1, 31),
     add="datetime.date(2004, 2, 29)",
     sub="datetime.date(2004, 2, 29)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(nlyearday=60),
+    @relativedelta.RelativeDelta(nlyearday=60),
     date(2004, 1, 31),
     add="datetime.date(2004, 3, 1)",
     sub="datetime.date(2004, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=366),
+    @relativedelta.RelativeDelta(yearday=366),
     date(2004, 1, 31),
     add="datetime.date(2004, 12, 30)",
     sub="datetime.date(2004, 12, 30)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       day=31,
       weekday=@relativedelta.fr.nth(Some(-1)),
     ),
@@ -9211,7 +9047,7 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(2004, 1, 30)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(weekday=@relativedelta.mo.nth(Some(0))),
     date(2004, 1, 31),
     add="datetime.date(2004, 2, 2)",
     sub="datetime.date(2004, 2, 2)",
@@ -9235,73 +9071,73 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(2004, 1, 27)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(hours=36),
+    @relativedelta.RelativeDelta(hours=36),
     date(2004, 1, 31),
     add="datetime.datetime(2004, 2, 1, 12, 0)",
     sub="datetime.datetime(2004, 1, 29, 12, 0)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=1),
+    @relativedelta.RelativeDelta(months=1),
     date(2000, 2, 29),
     add="datetime.date(2000, 3, 29)",
     sub="datetime.date(2000, 1, 29)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-1),
+    @relativedelta.RelativeDelta(months=-1),
     date(2000, 2, 29),
     add="datetime.date(2000, 1, 29)",
     sub="datetime.date(2000, 3, 29)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=1),
+    @relativedelta.RelativeDelta(years=1),
     date(2000, 2, 29),
     add="datetime.date(2001, 2, 28)",
     sub="datetime.date(1999, 2, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=-1),
+    @relativedelta.RelativeDelta(years=-1),
     date(2000, 2, 29),
     add="datetime.date(1999, 2, 28)",
     sub="datetime.date(2001, 2, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=12),
+    @relativedelta.RelativeDelta(months=12),
     date(2000, 2, 29),
     add="datetime.date(2001, 2, 28)",
     sub="datetime.date(1999, 2, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=4),
+    @relativedelta.RelativeDelta(years=4),
     date(2000, 2, 29),
     add="datetime.date(2004, 2, 29)",
     sub="datetime.date(1996, 2, 29)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(leapdays=1, month=3),
+    @relativedelta.RelativeDelta(leapdays=1, month=3),
     date(2000, 2, 29),
     add="datetime.date(2000, 3, 30)",
     sub="datetime.date(2000, 3, 30)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=60),
+    @relativedelta.RelativeDelta(yearday=60),
     date(2000, 2, 29),
     add="datetime.date(2000, 2, 29)",
     sub="datetime.date(2000, 2, 29)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(nlyearday=60),
+    @relativedelta.RelativeDelta(nlyearday=60),
     date(2000, 2, 29),
     add="datetime.date(2000, 3, 1)",
     sub="datetime.date(2000, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=366),
+    @relativedelta.RelativeDelta(yearday=366),
     date(2000, 2, 29),
     add="datetime.date(2000, 12, 30)",
     sub="datetime.date(2000, 12, 30)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       day=31,
       weekday=@relativedelta.fr.nth(Some(-1)),
     ),
@@ -9310,7 +9146,7 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(2000, 2, 25)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(weekday=@relativedelta.mo.nth(Some(0))),
     date(2000, 2, 29),
     add="datetime.date(2000, 3, 6)",
     sub="datetime.date(2000, 3, 6)",
@@ -9334,73 +9170,73 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(2000, 2, 25)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(hours=36),
+    @relativedelta.RelativeDelta(hours=36),
     date(2000, 2, 29),
     add="datetime.datetime(2000, 3, 1, 12, 0)",
     sub="datetime.datetime(2000, 2, 27, 12, 0)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=1),
+    @relativedelta.RelativeDelta(months=1),
     date(2004, 2, 29),
     add="datetime.date(2004, 3, 29)",
     sub="datetime.date(2004, 1, 29)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-1),
+    @relativedelta.RelativeDelta(months=-1),
     date(2004, 2, 29),
     add="datetime.date(2004, 1, 29)",
     sub="datetime.date(2004, 3, 29)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=1),
+    @relativedelta.RelativeDelta(years=1),
     date(2004, 2, 29),
     add="datetime.date(2005, 2, 28)",
     sub="datetime.date(2003, 2, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=-1),
+    @relativedelta.RelativeDelta(years=-1),
     date(2004, 2, 29),
     add="datetime.date(2003, 2, 28)",
     sub="datetime.date(2005, 2, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=12),
+    @relativedelta.RelativeDelta(months=12),
     date(2004, 2, 29),
     add="datetime.date(2005, 2, 28)",
     sub="datetime.date(2003, 2, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=4),
+    @relativedelta.RelativeDelta(years=4),
     date(2004, 2, 29),
     add="datetime.date(2008, 2, 29)",
     sub="datetime.date(2000, 2, 29)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(leapdays=1, month=3),
+    @relativedelta.RelativeDelta(leapdays=1, month=3),
     date(2004, 2, 29),
     add="datetime.date(2004, 3, 30)",
     sub="datetime.date(2004, 3, 30)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=60),
+    @relativedelta.RelativeDelta(yearday=60),
     date(2004, 2, 29),
     add="datetime.date(2004, 2, 29)",
     sub="datetime.date(2004, 2, 29)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(nlyearday=60),
+    @relativedelta.RelativeDelta(nlyearday=60),
     date(2004, 2, 29),
     add="datetime.date(2004, 3, 1)",
     sub="datetime.date(2004, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=366),
+    @relativedelta.RelativeDelta(yearday=366),
     date(2004, 2, 29),
     add="datetime.date(2004, 12, 30)",
     sub="datetime.date(2004, 12, 30)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       day=31,
       weekday=@relativedelta.fr.nth(Some(-1)),
     ),
@@ -9409,7 +9245,7 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(2004, 2, 27)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(weekday=@relativedelta.mo.nth(Some(0))),
     date(2004, 2, 29),
     add="datetime.date(2004, 3, 1)",
     sub="datetime.date(2004, 3, 1)",
@@ -9433,73 +9269,73 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(2004, 2, 25)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(hours=36),
+    @relativedelta.RelativeDelta(hours=36),
     date(2004, 2, 29),
     add="datetime.datetime(2004, 3, 1, 12, 0)",
     sub="datetime.datetime(2004, 2, 27, 12, 0)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=1),
+    @relativedelta.RelativeDelta(months=1),
     date(2001, 2, 28),
     add="datetime.date(2001, 3, 28)",
     sub="datetime.date(2001, 1, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-1),
+    @relativedelta.RelativeDelta(months=-1),
     date(2001, 2, 28),
     add="datetime.date(2001, 1, 28)",
     sub="datetime.date(2001, 3, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=1),
+    @relativedelta.RelativeDelta(years=1),
     date(2001, 2, 28),
     add="datetime.date(2002, 2, 28)",
     sub="datetime.date(2000, 2, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=-1),
+    @relativedelta.RelativeDelta(years=-1),
     date(2001, 2, 28),
     add="datetime.date(2000, 2, 28)",
     sub="datetime.date(2002, 2, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=12),
+    @relativedelta.RelativeDelta(months=12),
     date(2001, 2, 28),
     add="datetime.date(2002, 2, 28)",
     sub="datetime.date(2000, 2, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=4),
+    @relativedelta.RelativeDelta(years=4),
     date(2001, 2, 28),
     add="datetime.date(2005, 2, 28)",
     sub="datetime.date(1997, 2, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(leapdays=1, month=3),
+    @relativedelta.RelativeDelta(leapdays=1, month=3),
     date(2001, 2, 28),
     add="datetime.date(2001, 3, 28)",
     sub="datetime.date(2001, 3, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=60),
+    @relativedelta.RelativeDelta(yearday=60),
     date(2001, 2, 28),
     add="datetime.date(2001, 3, 1)",
     sub="datetime.date(2001, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(nlyearday=60),
+    @relativedelta.RelativeDelta(nlyearday=60),
     date(2001, 2, 28),
     add="datetime.date(2001, 3, 1)",
     sub="datetime.date(2001, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=366),
+    @relativedelta.RelativeDelta(yearday=366),
     date(2001, 2, 28),
     add="datetime.date(2001, 12, 31)",
     sub="datetime.date(2001, 12, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       day=31,
       weekday=@relativedelta.fr.nth(Some(-1)),
     ),
@@ -9508,7 +9344,7 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(2001, 2, 23)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(weekday=@relativedelta.mo.nth(Some(0))),
     date(2001, 2, 28),
     add="datetime.date(2001, 3, 5)",
     sub="datetime.date(2001, 3, 5)",
@@ -9532,73 +9368,73 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(2001, 2, 24)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(hours=36),
+    @relativedelta.RelativeDelta(hours=36),
     date(2001, 2, 28),
     add="datetime.datetime(2001, 3, 1, 12, 0)",
     sub="datetime.datetime(2001, 2, 26, 12, 0)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=1),
+    @relativedelta.RelativeDelta(months=1),
     date(1900, 2, 28),
     add="datetime.date(1900, 3, 28)",
     sub="datetime.date(1900, 1, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-1),
+    @relativedelta.RelativeDelta(months=-1),
     date(1900, 2, 28),
     add="datetime.date(1900, 1, 28)",
     sub="datetime.date(1900, 3, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=1),
+    @relativedelta.RelativeDelta(years=1),
     date(1900, 2, 28),
     add="datetime.date(1901, 2, 28)",
     sub="datetime.date(1899, 2, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=-1),
+    @relativedelta.RelativeDelta(years=-1),
     date(1900, 2, 28),
     add="datetime.date(1899, 2, 28)",
     sub="datetime.date(1901, 2, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=12),
+    @relativedelta.RelativeDelta(months=12),
     date(1900, 2, 28),
     add="datetime.date(1901, 2, 28)",
     sub="datetime.date(1899, 2, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=4),
+    @relativedelta.RelativeDelta(years=4),
     date(1900, 2, 28),
     add="datetime.date(1904, 2, 28)",
     sub="datetime.date(1896, 2, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(leapdays=1, month=3),
+    @relativedelta.RelativeDelta(leapdays=1, month=3),
     date(1900, 2, 28),
     add="datetime.date(1900, 3, 28)",
     sub="datetime.date(1900, 3, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=60),
+    @relativedelta.RelativeDelta(yearday=60),
     date(1900, 2, 28),
     add="datetime.date(1900, 3, 1)",
     sub="datetime.date(1900, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(nlyearday=60),
+    @relativedelta.RelativeDelta(nlyearday=60),
     date(1900, 2, 28),
     add="datetime.date(1900, 3, 1)",
     sub="datetime.date(1900, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=366),
+    @relativedelta.RelativeDelta(yearday=366),
     date(1900, 2, 28),
     add="datetime.date(1900, 12, 31)",
     sub="datetime.date(1900, 12, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       day=31,
       weekday=@relativedelta.fr.nth(Some(-1)),
     ),
@@ -9607,7 +9443,7 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(1900, 2, 23)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(weekday=@relativedelta.mo.nth(Some(0))),
     date(1900, 2, 28),
     add="datetime.date(1900, 3, 5)",
     sub="datetime.date(1900, 3, 5)",
@@ -9631,73 +9467,73 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(1900, 2, 24)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(hours=36),
+    @relativedelta.RelativeDelta(hours=36),
     date(1900, 2, 28),
     add="datetime.datetime(1900, 3, 1, 12, 0)",
     sub="datetime.datetime(1900, 2, 26, 12, 0)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=1),
+    @relativedelta.RelativeDelta(months=1),
     date(2000, 3, 1),
     add="datetime.date(2000, 4, 1)",
     sub="datetime.date(2000, 2, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-1),
+    @relativedelta.RelativeDelta(months=-1),
     date(2000, 3, 1),
     add="datetime.date(2000, 2, 1)",
     sub="datetime.date(2000, 4, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=1),
+    @relativedelta.RelativeDelta(years=1),
     date(2000, 3, 1),
     add="datetime.date(2001, 3, 1)",
     sub="datetime.date(1999, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=-1),
+    @relativedelta.RelativeDelta(years=-1),
     date(2000, 3, 1),
     add="datetime.date(1999, 3, 1)",
     sub="datetime.date(2001, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=12),
+    @relativedelta.RelativeDelta(months=12),
     date(2000, 3, 1),
     add="datetime.date(2001, 3, 1)",
     sub="datetime.date(1999, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=4),
+    @relativedelta.RelativeDelta(years=4),
     date(2000, 3, 1),
     add="datetime.date(2004, 3, 1)",
     sub="datetime.date(1996, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(leapdays=1, month=3),
+    @relativedelta.RelativeDelta(leapdays=1, month=3),
     date(2000, 3, 1),
     add="datetime.date(2000, 3, 2)",
     sub="datetime.date(2000, 3, 2)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=60),
+    @relativedelta.RelativeDelta(yearday=60),
     date(2000, 3, 1),
     add="datetime.date(2000, 2, 29)",
     sub="datetime.date(2000, 2, 29)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(nlyearday=60),
+    @relativedelta.RelativeDelta(nlyearday=60),
     date(2000, 3, 1),
     add="datetime.date(2000, 3, 1)",
     sub="datetime.date(2000, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=366),
+    @relativedelta.RelativeDelta(yearday=366),
     date(2000, 3, 1),
     add="datetime.date(2000, 12, 30)",
     sub="datetime.date(2000, 12, 30)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       day=31,
       weekday=@relativedelta.fr.nth(Some(-1)),
     ),
@@ -9706,7 +9542,7 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(2000, 3, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(weekday=@relativedelta.mo.nth(Some(0))),
     date(2000, 3, 1),
     add="datetime.date(2000, 3, 6)",
     sub="datetime.date(2000, 3, 6)",
@@ -9730,73 +9566,73 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(2000, 2, 26)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(hours=36),
+    @relativedelta.RelativeDelta(hours=36),
     date(2000, 3, 1),
     add="datetime.datetime(2000, 3, 2, 12, 0)",
     sub="datetime.datetime(2000, 2, 28, 12, 0)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=1),
+    @relativedelta.RelativeDelta(months=1),
     date(1999, 12, 31),
     add="datetime.date(2000, 1, 31)",
     sub="datetime.date(1999, 11, 30)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-1),
+    @relativedelta.RelativeDelta(months=-1),
     date(1999, 12, 31),
     add="datetime.date(1999, 11, 30)",
     sub="datetime.date(2000, 1, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=1),
+    @relativedelta.RelativeDelta(years=1),
     date(1999, 12, 31),
     add="datetime.date(2000, 12, 31)",
     sub="datetime.date(1998, 12, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=-1),
+    @relativedelta.RelativeDelta(years=-1),
     date(1999, 12, 31),
     add="datetime.date(1998, 12, 31)",
     sub="datetime.date(2000, 12, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=12),
+    @relativedelta.RelativeDelta(months=12),
     date(1999, 12, 31),
     add="datetime.date(2000, 12, 31)",
     sub="datetime.date(1998, 12, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=4),
+    @relativedelta.RelativeDelta(years=4),
     date(1999, 12, 31),
     add="datetime.date(2003, 12, 31)",
     sub="datetime.date(1995, 12, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(leapdays=1, month=3),
+    @relativedelta.RelativeDelta(leapdays=1, month=3),
     date(1999, 12, 31),
     add="datetime.date(1999, 3, 31)",
     sub="datetime.date(1999, 3, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=60),
+    @relativedelta.RelativeDelta(yearday=60),
     date(1999, 12, 31),
     add="datetime.date(1999, 3, 1)",
     sub="datetime.date(1999, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(nlyearday=60),
+    @relativedelta.RelativeDelta(nlyearday=60),
     date(1999, 12, 31),
     add="datetime.date(1999, 3, 1)",
     sub="datetime.date(1999, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=366),
+    @relativedelta.RelativeDelta(yearday=366),
     date(1999, 12, 31),
     add="datetime.date(1999, 12, 31)",
     sub="datetime.date(1999, 12, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       day=31,
       weekday=@relativedelta.fr.nth(Some(-1)),
     ),
@@ -9805,7 +9641,7 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(1999, 12, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(weekday=@relativedelta.mo.nth(Some(0))),
     date(1999, 12, 31),
     add="datetime.date(2000, 1, 3)",
     sub="datetime.date(2000, 1, 3)",
@@ -9829,73 +9665,73 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(1999, 12, 27)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(hours=36),
+    @relativedelta.RelativeDelta(hours=36),
     date(1999, 12, 31),
     add="datetime.datetime(2000, 1, 1, 12, 0)",
     sub="datetime.datetime(1999, 12, 29, 12, 0)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=1),
+    @relativedelta.RelativeDelta(months=1),
     date(2000, 1, 1),
     add="datetime.date(2000, 2, 1)",
     sub="datetime.date(1999, 12, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-1),
+    @relativedelta.RelativeDelta(months=-1),
     date(2000, 1, 1),
     add="datetime.date(1999, 12, 1)",
     sub="datetime.date(2000, 2, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=1),
+    @relativedelta.RelativeDelta(years=1),
     date(2000, 1, 1),
     add="datetime.date(2001, 1, 1)",
     sub="datetime.date(1999, 1, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=-1),
+    @relativedelta.RelativeDelta(years=-1),
     date(2000, 1, 1),
     add="datetime.date(1999, 1, 1)",
     sub="datetime.date(2001, 1, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=12),
+    @relativedelta.RelativeDelta(months=12),
     date(2000, 1, 1),
     add="datetime.date(2001, 1, 1)",
     sub="datetime.date(1999, 1, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=4),
+    @relativedelta.RelativeDelta(years=4),
     date(2000, 1, 1),
     add="datetime.date(2004, 1, 1)",
     sub="datetime.date(1996, 1, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(leapdays=1, month=3),
+    @relativedelta.RelativeDelta(leapdays=1, month=3),
     date(2000, 1, 1),
     add="datetime.date(2000, 3, 2)",
     sub="datetime.date(2000, 3, 2)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=60),
+    @relativedelta.RelativeDelta(yearday=60),
     date(2000, 1, 1),
     add="datetime.date(2000, 2, 29)",
     sub="datetime.date(2000, 2, 29)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(nlyearday=60),
+    @relativedelta.RelativeDelta(nlyearday=60),
     date(2000, 1, 1),
     add="datetime.date(2000, 3, 1)",
     sub="datetime.date(2000, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=366),
+    @relativedelta.RelativeDelta(yearday=366),
     date(2000, 1, 1),
     add="datetime.date(2000, 12, 30)",
     sub="datetime.date(2000, 12, 30)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       day=31,
       weekday=@relativedelta.fr.nth(Some(-1)),
     ),
@@ -9904,7 +9740,7 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(2000, 1, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(weekday=@relativedelta.mo.nth(Some(0))),
     date(2000, 1, 1),
     add="datetime.date(2000, 1, 3)",
     sub="datetime.date(2000, 1, 3)",
@@ -9928,73 +9764,73 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(1999, 12, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(hours=36),
+    @relativedelta.RelativeDelta(hours=36),
     date(2000, 1, 1),
     add="datetime.datetime(2000, 1, 2, 12, 0)",
     sub="datetime.datetime(1999, 12, 30, 12, 0)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=1),
+    @relativedelta.RelativeDelta(months=1),
     date(2003, 9, 17),
     add="datetime.date(2003, 10, 17)",
     sub="datetime.date(2003, 8, 17)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-1),
+    @relativedelta.RelativeDelta(months=-1),
     date(2003, 9, 17),
     add="datetime.date(2003, 8, 17)",
     sub="datetime.date(2003, 10, 17)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=1),
+    @relativedelta.RelativeDelta(years=1),
     date(2003, 9, 17),
     add="datetime.date(2004, 9, 17)",
     sub="datetime.date(2002, 9, 17)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=-1),
+    @relativedelta.RelativeDelta(years=-1),
     date(2003, 9, 17),
     add="datetime.date(2002, 9, 17)",
     sub="datetime.date(2004, 9, 17)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=12),
+    @relativedelta.RelativeDelta(months=12),
     date(2003, 9, 17),
     add="datetime.date(2004, 9, 17)",
     sub="datetime.date(2002, 9, 17)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=4),
+    @relativedelta.RelativeDelta(years=4),
     date(2003, 9, 17),
     add="datetime.date(2007, 9, 17)",
     sub="datetime.date(1999, 9, 17)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(leapdays=1, month=3),
+    @relativedelta.RelativeDelta(leapdays=1, month=3),
     date(2003, 9, 17),
     add="datetime.date(2003, 3, 17)",
     sub="datetime.date(2003, 3, 17)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=60),
+    @relativedelta.RelativeDelta(yearday=60),
     date(2003, 9, 17),
     add="datetime.date(2003, 3, 1)",
     sub="datetime.date(2003, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(nlyearday=60),
+    @relativedelta.RelativeDelta(nlyearday=60),
     date(2003, 9, 17),
     add="datetime.date(2003, 3, 1)",
     sub="datetime.date(2003, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=366),
+    @relativedelta.RelativeDelta(yearday=366),
     date(2003, 9, 17),
     add="datetime.date(2003, 12, 31)",
     sub="datetime.date(2003, 12, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       day=31,
       weekday=@relativedelta.fr.nth(Some(-1)),
     ),
@@ -10003,7 +9839,7 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(2003, 9, 26)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(weekday=@relativedelta.mo.nth(Some(0))),
     date(2003, 9, 17),
     add="datetime.date(2003, 9, 22)",
     sub="datetime.date(2003, 9, 22)",
@@ -10027,73 +9863,73 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(2003, 9, 13)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(hours=36),
+    @relativedelta.RelativeDelta(hours=36),
     date(2003, 9, 17),
     add="datetime.datetime(2003, 9, 18, 12, 0)",
     sub="datetime.datetime(2003, 9, 15, 12, 0)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=1),
+    @relativedelta.RelativeDelta(months=1),
     date(1, 1, 1),
     add="datetime.date(1, 2, 1)",
     sub="ValueError",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-1),
+    @relativedelta.RelativeDelta(months=-1),
     date(1, 1, 1),
     add="ValueError",
     sub="datetime.date(1, 2, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=1),
+    @relativedelta.RelativeDelta(years=1),
     date(1, 1, 1),
     add="datetime.date(2, 1, 1)",
     sub="ValueError",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=-1),
+    @relativedelta.RelativeDelta(years=-1),
     date(1, 1, 1),
     add="ValueError",
     sub="datetime.date(2, 1, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=12),
+    @relativedelta.RelativeDelta(months=12),
     date(1, 1, 1),
     add="datetime.date(2, 1, 1)",
     sub="ValueError",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=4),
+    @relativedelta.RelativeDelta(years=4),
     date(1, 1, 1),
     add="datetime.date(5, 1, 1)",
     sub="ValueError",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(leapdays=1, month=3),
+    @relativedelta.RelativeDelta(leapdays=1, month=3),
     date(1, 1, 1),
     add="datetime.date(1, 3, 1)",
     sub="datetime.date(1, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=60),
+    @relativedelta.RelativeDelta(yearday=60),
     date(1, 1, 1),
     add="datetime.date(1, 3, 1)",
     sub="datetime.date(1, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(nlyearday=60),
+    @relativedelta.RelativeDelta(nlyearday=60),
     date(1, 1, 1),
     add="datetime.date(1, 3, 1)",
     sub="datetime.date(1, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=366),
+    @relativedelta.RelativeDelta(yearday=366),
     date(1, 1, 1),
     add="datetime.date(1, 12, 31)",
     sub="datetime.date(1, 12, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       day=31,
       weekday=@relativedelta.fr.nth(Some(-1)),
     ),
@@ -10102,7 +9938,7 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(1, 1, 26)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(weekday=@relativedelta.mo.nth(Some(0))),
     date(1, 1, 1),
     add="datetime.date(1, 1, 1)",
     sub="datetime.date(1, 1, 1)",
@@ -10126,73 +9962,73 @@ test "python: apply month ends and leap years" {
     sub="OverflowError",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(hours=36),
+    @relativedelta.RelativeDelta(hours=36),
     date(1, 1, 1),
     add="datetime.datetime(1, 1, 2, 12, 0)",
     sub="OverflowError",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=1),
+    @relativedelta.RelativeDelta(months=1),
     date(1, 1, 31),
     add="datetime.date(1, 2, 28)",
     sub="ValueError",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-1),
+    @relativedelta.RelativeDelta(months=-1),
     date(1, 1, 31),
     add="ValueError",
     sub="datetime.date(1, 2, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=1),
+    @relativedelta.RelativeDelta(years=1),
     date(1, 1, 31),
     add="datetime.date(2, 1, 31)",
     sub="ValueError",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=-1),
+    @relativedelta.RelativeDelta(years=-1),
     date(1, 1, 31),
     add="ValueError",
     sub="datetime.date(2, 1, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=12),
+    @relativedelta.RelativeDelta(months=12),
     date(1, 1, 31),
     add="datetime.date(2, 1, 31)",
     sub="ValueError",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=4),
+    @relativedelta.RelativeDelta(years=4),
     date(1, 1, 31),
     add="datetime.date(5, 1, 31)",
     sub="ValueError",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(leapdays=1, month=3),
+    @relativedelta.RelativeDelta(leapdays=1, month=3),
     date(1, 1, 31),
     add="datetime.date(1, 3, 31)",
     sub="datetime.date(1, 3, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=60),
+    @relativedelta.RelativeDelta(yearday=60),
     date(1, 1, 31),
     add="datetime.date(1, 3, 1)",
     sub="datetime.date(1, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(nlyearday=60),
+    @relativedelta.RelativeDelta(nlyearday=60),
     date(1, 1, 31),
     add="datetime.date(1, 3, 1)",
     sub="datetime.date(1, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=366),
+    @relativedelta.RelativeDelta(yearday=366),
     date(1, 1, 31),
     add="datetime.date(1, 12, 31)",
     sub="datetime.date(1, 12, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       day=31,
       weekday=@relativedelta.fr.nth(Some(-1)),
     ),
@@ -10201,7 +10037,7 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(1, 1, 26)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(weekday=@relativedelta.mo.nth(Some(0))),
     date(1, 1, 31),
     add="datetime.date(1, 2, 5)",
     sub="datetime.date(1, 2, 5)",
@@ -10225,73 +10061,73 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(1, 1, 27)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(hours=36),
+    @relativedelta.RelativeDelta(hours=36),
     date(1, 1, 31),
     add="datetime.datetime(1, 2, 1, 12, 0)",
     sub="datetime.datetime(1, 1, 29, 12, 0)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=1),
+    @relativedelta.RelativeDelta(months=1),
     date(9999, 12, 31),
     add="ValueError",
     sub="datetime.date(9999, 11, 30)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-1),
+    @relativedelta.RelativeDelta(months=-1),
     date(9999, 12, 31),
     add="datetime.date(9999, 11, 30)",
     sub="ValueError",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=1),
+    @relativedelta.RelativeDelta(years=1),
     date(9999, 12, 31),
     add="ValueError",
     sub="datetime.date(9998, 12, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=-1),
+    @relativedelta.RelativeDelta(years=-1),
     date(9999, 12, 31),
     add="datetime.date(9998, 12, 31)",
     sub="ValueError",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=12),
+    @relativedelta.RelativeDelta(months=12),
     date(9999, 12, 31),
     add="ValueError",
     sub="datetime.date(9998, 12, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=4),
+    @relativedelta.RelativeDelta(years=4),
     date(9999, 12, 31),
     add="ValueError",
     sub="datetime.date(9995, 12, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(leapdays=1, month=3),
+    @relativedelta.RelativeDelta(leapdays=1, month=3),
     date(9999, 12, 31),
     add="datetime.date(9999, 3, 31)",
     sub="datetime.date(9999, 3, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=60),
+    @relativedelta.RelativeDelta(yearday=60),
     date(9999, 12, 31),
     add="datetime.date(9999, 3, 1)",
     sub="datetime.date(9999, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(nlyearday=60),
+    @relativedelta.RelativeDelta(nlyearday=60),
     date(9999, 12, 31),
     add="datetime.date(9999, 3, 1)",
     sub="datetime.date(9999, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=366),
+    @relativedelta.RelativeDelta(yearday=366),
     date(9999, 12, 31),
     add="datetime.date(9999, 12, 31)",
     sub="datetime.date(9999, 12, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       day=31,
       weekday=@relativedelta.fr.nth(Some(-1)),
     ),
@@ -10300,7 +10136,7 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(9999, 12, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(weekday=@relativedelta.mo.nth(Some(0))),
     date(9999, 12, 31),
     add="OverflowError",
     sub="OverflowError",
@@ -10324,73 +10160,73 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(9999, 12, 27)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(hours=36),
+    @relativedelta.RelativeDelta(hours=36),
     date(9999, 12, 31),
     add="OverflowError",
     sub="datetime.datetime(9999, 12, 29, 12, 0)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=1),
+    @relativedelta.RelativeDelta(months=1),
     date(9999, 1, 31),
     add="datetime.date(9999, 2, 28)",
     sub="datetime.date(9998, 12, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-1),
+    @relativedelta.RelativeDelta(months=-1),
     date(9999, 1, 31),
     add="datetime.date(9998, 12, 31)",
     sub="datetime.date(9999, 2, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=1),
+    @relativedelta.RelativeDelta(years=1),
     date(9999, 1, 31),
     add="ValueError",
     sub="datetime.date(9998, 1, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=-1),
+    @relativedelta.RelativeDelta(years=-1),
     date(9999, 1, 31),
     add="datetime.date(9998, 1, 31)",
     sub="ValueError",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=12),
+    @relativedelta.RelativeDelta(months=12),
     date(9999, 1, 31),
     add="ValueError",
     sub="datetime.date(9998, 1, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=4),
+    @relativedelta.RelativeDelta(years=4),
     date(9999, 1, 31),
     add="ValueError",
     sub="datetime.date(9995, 1, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(leapdays=1, month=3),
+    @relativedelta.RelativeDelta(leapdays=1, month=3),
     date(9999, 1, 31),
     add="datetime.date(9999, 3, 31)",
     sub="datetime.date(9999, 3, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=60),
+    @relativedelta.RelativeDelta(yearday=60),
     date(9999, 1, 31),
     add="datetime.date(9999, 3, 1)",
     sub="datetime.date(9999, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(nlyearday=60),
+    @relativedelta.RelativeDelta(nlyearday=60),
     date(9999, 1, 31),
     add="datetime.date(9999, 3, 1)",
     sub="datetime.date(9999, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=366),
+    @relativedelta.RelativeDelta(yearday=366),
     date(9999, 1, 31),
     add="datetime.date(9999, 12, 31)",
     sub="datetime.date(9999, 12, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       day=31,
       weekday=@relativedelta.fr.nth(Some(-1)),
     ),
@@ -10399,7 +10235,7 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(9999, 1, 29)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(weekday=@relativedelta.mo.nth(Some(0))),
     date(9999, 1, 31),
     add="datetime.date(9999, 2, 1)",
     sub="datetime.date(9999, 2, 1)",
@@ -10423,73 +10259,73 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(9999, 1, 27)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(hours=36),
+    @relativedelta.RelativeDelta(hours=36),
     date(9999, 1, 31),
     add="datetime.datetime(9999, 2, 1, 12, 0)",
     sub="datetime.datetime(9999, 1, 29, 12, 0)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=1),
+    @relativedelta.RelativeDelta(months=1),
     date(2020, 4, 30),
     add="datetime.date(2020, 5, 30)",
     sub="datetime.date(2020, 3, 30)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-1),
+    @relativedelta.RelativeDelta(months=-1),
     date(2020, 4, 30),
     add="datetime.date(2020, 3, 30)",
     sub="datetime.date(2020, 5, 30)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=1),
+    @relativedelta.RelativeDelta(years=1),
     date(2020, 4, 30),
     add="datetime.date(2021, 4, 30)",
     sub="datetime.date(2019, 4, 30)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=-1),
+    @relativedelta.RelativeDelta(years=-1),
     date(2020, 4, 30),
     add="datetime.date(2019, 4, 30)",
     sub="datetime.date(2021, 4, 30)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=12),
+    @relativedelta.RelativeDelta(months=12),
     date(2020, 4, 30),
     add="datetime.date(2021, 4, 30)",
     sub="datetime.date(2019, 4, 30)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=4),
+    @relativedelta.RelativeDelta(years=4),
     date(2020, 4, 30),
     add="datetime.date(2024, 4, 30)",
     sub="datetime.date(2016, 4, 30)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(leapdays=1, month=3),
+    @relativedelta.RelativeDelta(leapdays=1, month=3),
     date(2020, 4, 30),
     add="datetime.date(2020, 3, 31)",
     sub="datetime.date(2020, 3, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=60),
+    @relativedelta.RelativeDelta(yearday=60),
     date(2020, 4, 30),
     add="datetime.date(2020, 2, 29)",
     sub="datetime.date(2020, 2, 29)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(nlyearday=60),
+    @relativedelta.RelativeDelta(nlyearday=60),
     date(2020, 4, 30),
     add="datetime.date(2020, 3, 1)",
     sub="datetime.date(2020, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=366),
+    @relativedelta.RelativeDelta(yearday=366),
     date(2020, 4, 30),
     add="datetime.date(2020, 12, 30)",
     sub="datetime.date(2020, 12, 30)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       day=31,
       weekday=@relativedelta.fr.nth(Some(-1)),
     ),
@@ -10498,7 +10334,7 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(2020, 4, 24)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(weekday=@relativedelta.mo.nth(Some(0))),
     date(2020, 4, 30),
     add="datetime.date(2020, 5, 4)",
     sub="datetime.date(2020, 5, 4)",
@@ -10522,73 +10358,73 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(2020, 4, 26)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(hours=36),
+    @relativedelta.RelativeDelta(hours=36),
     date(2020, 4, 30),
     add="datetime.datetime(2020, 5, 1, 12, 0)",
     sub="datetime.datetime(2020, 4, 28, 12, 0)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=1),
+    @relativedelta.RelativeDelta(months=1),
     date(2021, 5, 31),
     add="datetime.date(2021, 6, 30)",
     sub="datetime.date(2021, 4, 30)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=-1),
+    @relativedelta.RelativeDelta(months=-1),
     date(2021, 5, 31),
     add="datetime.date(2021, 4, 30)",
     sub="datetime.date(2021, 6, 30)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=1),
+    @relativedelta.RelativeDelta(years=1),
     date(2021, 5, 31),
     add="datetime.date(2022, 5, 31)",
     sub="datetime.date(2020, 5, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=-1),
+    @relativedelta.RelativeDelta(years=-1),
     date(2021, 5, 31),
     add="datetime.date(2020, 5, 31)",
     sub="datetime.date(2022, 5, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(months=12),
+    @relativedelta.RelativeDelta(months=12),
     date(2021, 5, 31),
     add="datetime.date(2022, 5, 31)",
     sub="datetime.date(2020, 5, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(years=4),
+    @relativedelta.RelativeDelta(years=4),
     date(2021, 5, 31),
     add="datetime.date(2025, 5, 31)",
     sub="datetime.date(2017, 5, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(leapdays=1, month=3),
+    @relativedelta.RelativeDelta(leapdays=1, month=3),
     date(2021, 5, 31),
     add="datetime.date(2021, 3, 31)",
     sub="datetime.date(2021, 3, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=60),
+    @relativedelta.RelativeDelta(yearday=60),
     date(2021, 5, 31),
     add="datetime.date(2021, 3, 1)",
     sub="datetime.date(2021, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(nlyearday=60),
+    @relativedelta.RelativeDelta(nlyearday=60),
     date(2021, 5, 31),
     add="datetime.date(2021, 3, 1)",
     sub="datetime.date(2021, 3, 1)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(yearday=366),
+    @relativedelta.RelativeDelta(yearday=366),
     date(2021, 5, 31),
     add="datetime.date(2021, 12, 31)",
     sub="datetime.date(2021, 12, 31)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       day=31,
       weekday=@relativedelta.fr.nth(Some(-1)),
     ),
@@ -10597,7 +10433,7 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(2021, 5, 28)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(weekday=@relativedelta.mo.nth(Some(0))),
     date(2021, 5, 31),
     add="datetime.date(2021, 5, 31)",
     sub="datetime.date(2021, 5, 31)",
@@ -10621,7 +10457,7 @@ test "python: apply month ends and leap years" {
     sub="datetime.date(2021, 5, 27)",
   )
   check_apply_date(
-    @relativedelta.RelativeDelta::new(hours=36),
+    @relativedelta.RelativeDelta(hours=36),
     date(2021, 5, 31),
     add="datetime.datetime(2021, 6, 1, 12, 0)",
     sub="datetime.datetime(2021, 5, 29, 12, 0)",
@@ -13062,8 +12898,8 @@ test "python: between aware" {
 ///|
 test "python: arithmetic" {
   check_arith(
-    @relativedelta.RelativeDelta::new(leapdays=-1, year=3571, hour=10),
-    @relativedelta.RelativeDelta::new(months=1, year=0),
+    @relativedelta.RelativeDelta(leapdays=-1, year=3571, hour=10),
+    @relativedelta.RelativeDelta(months=1, year=0),
     5.014727666880434,
     add="relativedelta(months=+1, leapdays=-1, year=0, hour=10)",
     sub="relativedelta(months=-1, leapdays=-1, year=3571, hour=10)",
@@ -13074,14 +12910,14 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=146,
       days=302,
       hours=7,
       minute=44,
       microsecond=877187,
     ),
-    @relativedelta.RelativeDelta::new(years=-260, weeks=7, seconds=-2513),
+    @relativedelta.RelativeDelta(years=-260, weeks=7, seconds=-2513),
     0.3333333333333333,
     add="relativedelta(years=-248, months=+2, days=+351, hours=+7, minutes=-41, seconds=-53, minute=44, microsecond=877187)",
     sub="relativedelta(years=+272, months=+2, days=+253, hours=+7, minutes=+41, seconds=+53, minute=44, microsecond=877187)",
@@ -13099,12 +12935,7 @@ test "python: arithmetic" {
       hours=29.0,
       leapdays=2,
     ),
-    @relativedelta.RelativeDelta::new(
-      years=92,
-      months=-146,
-      minutes=88,
-      second=52,
-    ),
+    @relativedelta.RelativeDelta(years=92, months=-146, minutes=88, second=52),
     -1.0,
     add="relativedelta(years=+80, months=+1, days=+5.604, leapdays=+2, hours=+6, minutes=+28, second=52)",
     sub="relativedelta(years=-80, months=+5, days=+5.604, leapdays=+2, hours=+4, minutes=-28, second=52)",
@@ -13115,8 +12946,8 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(minutes=-77),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(minutes=-77),
+    @relativedelta.RelativeDelta(
       years=30,
       months=-241,
       days=139,
@@ -13134,7 +12965,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=71,
       months=-44,
       microseconds=677303,
@@ -13156,7 +12987,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-52,
       months=63,
       second=19,
@@ -13179,12 +13010,8 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
-      days=-45,
-      seconds=414,
-      microseconds=-1370557,
-    ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(days=-45, seconds=414, microseconds=-1370557),
+    @relativedelta.RelativeDelta(
       years=224,
       months=-199,
       minutes=-101,
@@ -13201,8 +13028,8 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(microseconds=-227968),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(microseconds=-227968),
+    @relativedelta.RelativeDelta(
       microseconds=504596,
       leapdays=1,
       hour=22,
@@ -13218,7 +13045,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=3,
       months=-66,
       hours=-9,
@@ -13235,13 +13062,13 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-128,
       months=17,
       weeks=-47,
       seconds=-4097,
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-11,
       days=-126,
       hours=-27,
@@ -13259,7 +13086,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(minutes=119, year=1991),
+    @relativedelta.RelativeDelta(minutes=119, year=1991),
     @relativedelta.RelativeDelta::from_float(
       years=-204.0,
       months=54.0,
@@ -13280,12 +13107,7 @@ test "python: arithmetic" {
       months=368.0,
       microseconds=-278995.82,
     ),
-    @relativedelta.RelativeDelta::new(
-      months=8,
-      weeks=-25,
-      hours=4,
-      seconds=4185,
-    ),
+    @relativedelta.RelativeDelta(months=8, weeks=-25, hours=4, seconds=4185),
     28.0,
     add="relativedelta(years=+31, months=+4, days=-175, hours=+5, minutes=+9, seconds=+45, microseconds=-278996)",
     sub="relativedelta(years=+30, days=+175, hours=-5, minutes=-9, seconds=-45, microseconds=-278996)",
@@ -13313,7 +13135,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=150,
       weeks=20,
       microseconds=862738,
@@ -13336,8 +13158,8 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(hours=2, leapdays=2, year=2787, second=56),
-    @relativedelta.RelativeDelta::new(days=-14, seconds=-3337, hour=12),
+    @relativedelta.RelativeDelta(hours=2, leapdays=2, year=2787, second=56),
+    @relativedelta.RelativeDelta(days=-14, seconds=-3337, hour=12),
     -5.570597341587577,
     add="relativedelta(days=-14, leapdays=+2, hours=+2, minutes=-55, seconds=-37, year=2787, hour=12, second=56)",
     sub="relativedelta(days=+14, leapdays=+2, hours=+2, minutes=+55, seconds=+37, year=2787, hour=12, second=56)",
@@ -13348,8 +13170,8 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(days=-123, seconds=-321, leapdays=1),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(days=-123, seconds=-321, leapdays=1),
+    @relativedelta.RelativeDelta(
       seconds=-1516,
       year=0,
       weekday=@relativedelta.sa.nth(Some(5)),
@@ -13364,14 +13186,14 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=7,
       days=173,
       hours=-45,
       seconds=-4550,
       day=30,
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=6,
       months=-307,
       hours=-5,
@@ -13389,7 +13211,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=8,
       weeks=58,
       hours=-2,
@@ -13414,7 +13236,7 @@ test "python: arithmetic" {
   )
   check_arith(
     @relativedelta.RelativeDelta::from_float(months=1.0, weeks=1.92),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       hours=0,
       minutes=-121,
       seconds=-3943,
@@ -13438,7 +13260,7 @@ test "python: arithmetic" {
       minute=2,
       microsecond=125898,
     ),
-    @relativedelta.RelativeDelta::new(months=3, hours=-27),
+    @relativedelta.RelativeDelta(months=3, hours=-27),
     28.0,
     add="relativedelta(years=+27, months=+3, days=-15.8734, hours=-3, minutes=+9, seconds=+39.85, minute=2, microsecond=125898)",
     sub="relativedelta(years=+27, months=-3, days=-13.8734, hours=+3, minutes=+9, seconds=+39.85, minute=2, microsecond=125898)",
@@ -13449,7 +13271,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-236,
       days=35,
       weeks=50,
@@ -13457,7 +13279,7 @@ test "python: arithmetic" {
       seconds=-2654,
       microseconds=-2021362,
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-87,
       hours=-29,
       month=2,
@@ -13479,7 +13301,7 @@ test "python: arithmetic" {
       year=1999,
       month=0,
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-41,
       minutes=34,
       year=0,
@@ -13495,7 +13317,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=173,
       months=-4,
       days=278,
@@ -13505,7 +13327,7 @@ test "python: arithmetic" {
       minute=18,
       weekday=@relativedelta.sa.nth(Some(-3)),
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-53,
       months=-7,
       days=-385,
@@ -13528,11 +13350,7 @@ test "python: arithmetic" {
       seconds=-454.519,
       microseconds=-45927.705078,
     ),
-    @relativedelta.RelativeDelta::new(
-      months=-12,
-      weeks=-45,
-      microseconds=-85157,
-    ),
+    @relativedelta.RelativeDelta(months=-12, weeks=-45, microseconds=-85157),
     0.5,
     add="relativedelta(years=-3, days=-315, minutes=-7, seconds=-34.519, microseconds=-131085)",
     sub="relativedelta(years=-1, days=+315, minutes=-7, seconds=-34.519, microseconds=+39229.3)",
@@ -13544,7 +13362,7 @@ test "python: arithmetic" {
   )
   check_arith(
     @relativedelta.RelativeDelta::from_float(months=361.0, leapdays=1),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-191,
       days=194,
       minutes=129,
@@ -13560,8 +13378,8 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(years=0, months=-12, days=-107),
-    @relativedelta.RelativeDelta::new(years=3, minutes=41),
+    @relativedelta.RelativeDelta(years=0, months=-12, days=-107),
+    @relativedelta.RelativeDelta(years=3, minutes=41),
     0.3333333333333333,
     add="relativedelta(years=+2, days=-107, minutes=+41)",
     sub="relativedelta(years=-4, days=-107, minutes=-41)",
@@ -13595,13 +13413,13 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-295,
       day=-1,
       hour=23,
       weekday=@relativedelta.sa.nth(Some(-3)),
     ),
-    @relativedelta.RelativeDelta::new(years=2, weeks=40, minutes=-32, second=51),
+    @relativedelta.RelativeDelta(years=2, weeks=40, minutes=-32, second=51),
     -1.0,
     add="relativedelta(years=-293, days=+280, minutes=-32, day=-1, weekday=SA(-3), hour=23, second=51)",
     sub="relativedelta(years=-297, days=-280, minutes=+32, day=-1, weekday=SA(-3), hour=23, second=51)",
@@ -13612,13 +13430,13 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=286,
       hours=-4,
       seconds=2413,
       weekday=@relativedelta.we.nth(Some(3)),
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-139,
       months=-10,
       weeks=-42,
@@ -13637,13 +13455,13 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=101,
       minutes=-21,
       microseconds=-2796681,
       microsecond=776322,
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=3,
       days=342,
       seconds=2747,
@@ -13688,7 +13506,7 @@ test "python: arithmetic" {
       microseconds=138721.5,
       weekday=@relativedelta.tu.nth(Some(-2)),
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=251,
       minutes=174,
       minute=6,
@@ -13705,8 +13523,8 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(years=4, months=-13, day=0, minute=29),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(years=4, months=-13, day=0, minute=29),
+    @relativedelta.RelativeDelta(
       days=291,
       weeks=55,
       weekday=@relativedelta.we.nth(Some(-3)),
@@ -13727,7 +13545,7 @@ test "python: arithmetic" {
       minutes=111.0,
       weekday=@relativedelta.we.nth(Some(5)),
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=248,
       hours=-49,
       leapdays=2,
@@ -13743,7 +13561,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(days=205),
+    @relativedelta.RelativeDelta(days=205),
     @relativedelta.RelativeDelta::from_float(
       months=152.0,
       weeks=39.0,
@@ -13760,7 +13578,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       minutes=22,
       weekday=@relativedelta.sa.nth(Some(-2)),
     ),
@@ -13781,7 +13599,7 @@ test "python: arithmetic" {
       hours=-28.73,
       microsecond=108805,
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=119,
       days=330,
       minutes=137,
@@ -13798,12 +13616,8 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(days=396, weeks=2),
-    @relativedelta.RelativeDelta::new(
-      months=-250,
-      minutes=183,
-      microsecond=417437,
-    ),
+    @relativedelta.RelativeDelta(days=396, weeks=2),
+    @relativedelta.RelativeDelta(months=-250, minutes=183, microsecond=417437),
     3.0,
     add="relativedelta(years=-20, months=-10, days=+410, hours=+3, minutes=+3, microsecond=417437)",
     sub="relativedelta(years=+20, months=+10, days=+410, hours=-3, minutes=-3, microsecond=417437)",
@@ -13814,7 +13628,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-3,
       months=377,
       days=-23,
@@ -13822,7 +13636,7 @@ test "python: arithmetic" {
       seconds=919,
       microseconds=898930,
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       microseconds=1035113,
       leapdays=-1,
       weekday=@relativedelta.fr.nth(Some(-5)),
@@ -13837,13 +13651,13 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       weeks=-21,
       hours=-23,
       minutes=22,
       weekday=@relativedelta.fr,
     ),
-    @relativedelta.RelativeDelta::new(years=0, minute=12),
+    @relativedelta.RelativeDelta(years=0, minute=12),
     -9.455760729294587,
     add="relativedelta(days=-147, hours=-23, minutes=+22, weekday=FR, minute=12)",
     sub="relativedelta(days=-147, hours=-23, minutes=+22, weekday=FR, minute=12)",
@@ -13871,7 +13685,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       weeks=38,
       microseconds=653142,
       year=498,
@@ -13898,7 +13712,7 @@ test "python: arithmetic" {
       microsecond=283935,
       weekday=@relativedelta.tu.nth(Some(-3)),
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-3,
       months=-41,
       hours=39,
@@ -13921,7 +13735,7 @@ test "python: arithmetic" {
       hours=3.015509,
       weekday=@relativedelta.mo,
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=0,
       months=-388,
       days=70,
@@ -13938,14 +13752,14 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=47,
       days=378,
       minutes=-139,
       year=0,
       hour=2,
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-333,
       minutes=60,
       seconds=-937,
@@ -13969,7 +13783,7 @@ test "python: arithmetic" {
       seconds=73.34,
       microseconds=-1002605.95,
     ),
-    @relativedelta.RelativeDelta::new(days=-119, hours=-32),
+    @relativedelta.RelativeDelta(days=-119, hours=-32),
     2.0,
     add="relativedelta(years=+246, days=-443, hours=-7.91, minutes=+1, seconds=+12.34, microseconds=-2605.95)",
     sub="relativedelta(years=+246, days=-203, hours=+8.09, minutes=+1, seconds=+12.34, microseconds=-2605.95)",
@@ -13980,8 +13794,8 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(minutes=141, microseconds=2241381),
-    @relativedelta.RelativeDelta::new(years=-3, days=82, seconds=359, month=10),
+    @relativedelta.RelativeDelta(minutes=141, microseconds=2241381),
+    @relativedelta.RelativeDelta(years=-3, days=82, seconds=359, month=10),
     3.0,
     add="relativedelta(years=-3, days=+82, hours=+2, minutes=+27, seconds=+1, microseconds=+241381, month=10)",
     sub="relativedelta(years=+3, days=-82, hours=+2, minutes=+16, seconds=-57, microseconds=+241381, month=10)",
@@ -13992,7 +13806,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-293,
       months=-12,
       hours=-19,
@@ -14000,7 +13814,7 @@ test "python: arithmetic" {
       microsecond=710322,
       weekday=@relativedelta.th.nth(Some(5)),
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=12,
       days=221,
       hours=-3,
@@ -14024,7 +13838,7 @@ test "python: arithmetic" {
       second=11,
       weekday=@relativedelta.sa,
     ),
-    @relativedelta.RelativeDelta::new(years=1, weeks=5, hours=-17, second=32),
+    @relativedelta.RelativeDelta(years=1, weeks=5, hours=-17, second=32),
     28.0,
     add="relativedelta(years=+40, days=-294, hours=-17, day=0, weekday=SA, second=32)",
     sub="relativedelta(years=+38, days=-364, hours=+17, day=0, weekday=SA, second=11)",
@@ -14035,8 +13849,8 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(years=2, microsecond=15718),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(years=2, microsecond=15718),
+    @relativedelta.RelativeDelta(
       years=-188,
       months=-389,
       minutes=-23,
@@ -14052,7 +13866,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-149,
       days=183,
       weeks=40,
@@ -14076,14 +13890,14 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=0,
       months=-324,
       days=241,
       minutes=-168,
       hour=1,
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-3,
       months=-310,
       hours=-27,
@@ -14119,7 +13933,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=130,
       months=-189,
       hours=-45,
@@ -14127,7 +13941,7 @@ test "python: arithmetic" {
       microsecond=797677,
       weekday=@relativedelta.mo,
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-3,
       weeks=10,
       seconds=-2656,
@@ -14152,7 +13966,7 @@ test "python: arithmetic" {
       microseconds=916173.2,
       weekday=@relativedelta.we.nth(Some(3)),
     ),
-    @relativedelta.RelativeDelta::new(years=3, days=234, weeks=14, hours=-25),
+    @relativedelta.RelativeDelta(years=3, days=234, weeks=14, hours=-25),
     0.3333333333333333,
     add="relativedelta(years=+6, days=+583.42, hours=-1, minutes=-1, seconds=-59.93, microseconds=+916173, weekday=WE(+3))",
     sub="relativedelta(days=-78.58, hours=+1, minutes=-1, seconds=-59.93, microseconds=+916173, weekday=WE(+3))",
@@ -14163,7 +13977,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=67,
       microseconds=-2372722,
       weekday=@relativedelta.fr.nth(Some(1)),
@@ -14189,7 +14003,7 @@ test "python: arithmetic" {
       microseconds=-346325.333381,
       weekday=@relativedelta.mo.nth(Some(1)),
     ),
-    @relativedelta.RelativeDelta::new(months=-3, days=-394, hours=-45),
+    @relativedelta.RelativeDelta(months=-3, days=-394, hours=-45),
     -0.7363917381017657,
     add="relativedelta(months=-3, days=-216, hours=-21, minutes=+6.20256, microseconds=-346325, weekday=MO(+1))",
     sub="relativedelta(months=+3, days=+574, hours=+21, minutes=+6.20256, microseconds=-346325, weekday=MO(+1))",
@@ -14200,7 +14014,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-267,
       weeks=60,
       seconds=-4886,
@@ -14221,7 +14035,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=12,
       weeks=-20,
       seconds=-3772,
@@ -14229,7 +14043,7 @@ test "python: arithmetic" {
       hour=3,
       microsecond=316741,
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=13,
       microseconds=1173086,
       year=9482,
@@ -14253,7 +14067,7 @@ test "python: arithmetic" {
       weeks=-1.630706,
       seconds=-397.6,
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=2,
       months=3,
       days=337,
@@ -14270,7 +14084,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=2,
       weeks=39,
       weekday=@relativedelta.sa.nth(Some(3)),
@@ -14298,12 +14112,7 @@ test "python: arithmetic" {
       microseconds=-252884.820209,
       second=37,
     ),
-    @relativedelta.RelativeDelta::new(
-      years=-2,
-      days=-255,
-      weeks=48,
-      seconds=3211,
-    ),
+    @relativedelta.RelativeDelta(years=-2, days=-255, weeks=48, seconds=3211),
     2.0,
     add="relativedelta(years=-2, months=-1, days=+124.873, hours=+1, minutes=+45, seconds=+47.66, microseconds=-252885, second=37)",
     sub="relativedelta(years=+2, months=-1, days=-37.1274, minutes=-1, seconds=-14.34, microseconds=-252885, second=37)",
@@ -14314,12 +14123,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
-      years=-2,
-      months=-223,
-      seconds=-345,
-      second=37,
-    ),
+    @relativedelta.RelativeDelta(years=-2, months=-223, seconds=-345, second=37),
     @relativedelta.RelativeDelta::from_float(
       years=-284.0,
       months=11.0,
@@ -14338,13 +14142,13 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-182,
       months=-287,
       microseconds=-631357,
       microsecond=128484,
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=-175,
       weeks=48,
       minutes=-88,
@@ -14360,7 +14164,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(months=-3, weeks=-44, minutes=-123),
+    @relativedelta.RelativeDelta(months=-3, weeks=-44, minutes=-123),
     @relativedelta.RelativeDelta::from_float(
       years=-111.0,
       months=40.0,
@@ -14377,7 +14181,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-65,
       months=203,
       days=-194,
@@ -14387,7 +14191,7 @@ test "python: arithmetic" {
       hour=21,
       weekday=@relativedelta.su.nth(Some(0)),
     ),
-    @relativedelta.RelativeDelta::new(weeks=38),
+    @relativedelta.RelativeDelta(weeks=38),
     28.0,
     add="relativedelta(years=-49, months=+11, days=+71, hours=-4, month=0, day=28, weekday=SU, hour=21)",
     sub="relativedelta(years=-49, months=+11, days=-461, hours=-4, month=0, day=28, weekday=SU, hour=21)",
@@ -14398,13 +14202,8 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
-      years=-32,
-      hours=2,
-      minutes=66,
-      leapdays=1,
-    ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(years=-32, hours=2, minutes=66, leapdays=1),
+    @relativedelta.RelativeDelta(
       years=3,
       months=10,
       hours=-7,
@@ -14422,7 +14221,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=229,
       weeks=-36,
       microseconds=2201271,
@@ -14448,14 +14247,14 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=61,
       weeks=5,
       hours=7,
       seconds=35,
       year=9368,
     ),
-    @relativedelta.RelativeDelta::new(months=-72, minutes=-57),
+    @relativedelta.RelativeDelta(months=-72, minutes=-57),
     -1.5,
     add="relativedelta(years=-1, months=+1, days=+35, hours=+7, minutes=-57, seconds=+35, year=9368)",
     sub="relativedelta(years=+11, months=+1, days=+35, hours=+7, minutes=+57, seconds=+35, year=9368)",
@@ -14472,7 +14271,7 @@ test "python: arithmetic" {
       hours=-25.0,
       minutes=152.68,
     ),
-    @relativedelta.RelativeDelta::new(months=-9),
+    @relativedelta.RelativeDelta(months=-9),
     3.0,
     add="relativedelta(years=-2, months=-11, hours=-23, minutes=+32.68)",
     sub="relativedelta(years=-2, months=+7, hours=-23, minutes=+32.68)",
@@ -14506,7 +14305,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-3,
       days=39,
       weeks=50,
@@ -14537,7 +14336,7 @@ test "python: arithmetic" {
       minute=24,
       second=5,
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=361,
       days=359,
       hours=-33,
@@ -14554,13 +14353,13 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=387,
       minutes=66,
       microseconds=-1096662,
       microsecond=621039,
     ),
-    @relativedelta.RelativeDelta::new(leapdays=1, year=0),
+    @relativedelta.RelativeDelta(leapdays=1, year=0),
     0.3333333333333333,
     add="relativedelta(days=+387, leapdays=+1, hours=+1, minutes=+6, seconds=-1, microseconds=-96662, year=0, microsecond=621039)",
     sub="relativedelta(days=+387, leapdays=+1, hours=+1, minutes=+6, seconds=-1, microseconds=-96662, year=0, microsecond=621039)",
@@ -14571,7 +14370,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=3,
       weeks=-18,
       seconds=-2408,
@@ -14594,7 +14393,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=1,
       hours=-30,
       seconds=1241,
@@ -14602,7 +14401,7 @@ test "python: arithmetic" {
       month=6,
       weekday=@relativedelta.th.nth(Some(5)),
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-1,
       days=-120,
       hours=39,
@@ -14620,8 +14419,8 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(years=-2, months=395, seconds=2120),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(years=-2, months=395, seconds=2120),
+    @relativedelta.RelativeDelta(
       months=-131,
       weeks=45,
       hours=9,
@@ -14641,7 +14440,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=97,
       months=-246,
       hour=1,
@@ -14658,14 +14457,14 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-4,
       days=289,
       minutes=141,
       microseconds=316081,
       weekday=@relativedelta.sa,
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-219,
       weeks=8,
       seconds=1780,
@@ -14683,7 +14482,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(months=-13, days=-100, weeks=8),
+    @relativedelta.RelativeDelta(months=-13, days=-100, weeks=8),
     @relativedelta.RelativeDelta::from_float(years=-2.0, months=299.0, minute=1),
     28.0,
     add="relativedelta(years=+21, months=+10, days=-44, minute=1)",
@@ -14695,12 +14494,12 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-1,
       hours=-25,
       weekday=@relativedelta.we.nth(Some(1)),
     ),
-    @relativedelta.RelativeDelta::new(years=-282, year=5530),
+    @relativedelta.RelativeDelta(years=-282, year=5530),
     2.0,
     add="relativedelta(years=-283, days=-1, hours=-1, year=5530, weekday=WE(+1))",
     sub="relativedelta(years=+281, days=-1, hours=-1, year=5530, weekday=WE(+1))",
@@ -14712,7 +14511,7 @@ test "python: arithmetic" {
   )
   check_arith(
     @relativedelta.RelativeDelta::from_float(years=1.0, months=-9.0),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=42,
       weeks=-53,
       minutes=44,
@@ -14730,7 +14529,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=8,
       minutes=62,
       month=0,
@@ -14753,7 +14552,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(months=-54, weeks=29, seconds=-3667),
+    @relativedelta.RelativeDelta(months=-54, weeks=29, seconds=-3667),
     @relativedelta.RelativeDelta::from_float(years=66.0),
     0.5,
     add="relativedelta(years=+62, months=-6, days=+203, hours=-1, minutes=-1, seconds=-7)",
@@ -14770,7 +14569,7 @@ test "python: arithmetic" {
       seconds=-814.0,
       hour=9,
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=198,
       months=-162,
       weeks=-45,
@@ -14789,14 +14588,14 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=115,
       seconds=-2709,
       microseconds=2985748,
       microsecond=858737,
       weekday=@relativedelta.mo.nth(Some(-3)),
     ),
-    @relativedelta.RelativeDelta::new(years=3, months=10),
+    @relativedelta.RelativeDelta(years=3, months=10),
     3.0,
     add="relativedelta(years=+118, months=+10, minutes=-45, seconds=-7, microseconds=+985748, weekday=MO(-3), microsecond=858737)",
     sub="relativedelta(years=+112, months=-10, minutes=-45, seconds=-7, microseconds=+985748, weekday=MO(-3), microsecond=858737)",
@@ -14830,7 +14629,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(years=-3, months=11, minutes=133),
+    @relativedelta.RelativeDelta(years=-3, months=11, minutes=133),
     @relativedelta.RelativeDelta::from_float(
       months=8.0,
       days=-14.87,
@@ -14848,8 +14647,8 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(years=2, microseconds=-14393),
-    @relativedelta.RelativeDelta::new(years=-2, seconds=-4458),
+    @relativedelta.RelativeDelta(years=2, microseconds=-14393),
+    @relativedelta.RelativeDelta(years=-2, seconds=-4458),
     0.3333333333333333,
     add="relativedelta(hours=-1, minutes=-14, seconds=-18, microseconds=-14393)",
     sub="relativedelta(years=+4, hours=+1, minutes=+14, seconds=+18, microseconds=-14393)",
@@ -14860,14 +14659,14 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-384,
       weeks=-33,
       minutes=107,
       seconds=2141,
       second=32,
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-60,
       months=-307,
       days=183,
@@ -14886,18 +14685,8 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
-      years=-3,
-      months=-298,
-      hours=20,
-      seconds=4519,
-    ),
-    @relativedelta.RelativeDelta::new(
-      years=-3,
-      days=-396,
-      seconds=3082,
-      second=11,
-    ),
+    @relativedelta.RelativeDelta(years=-3, months=-298, hours=20, seconds=4519),
+    @relativedelta.RelativeDelta(years=-3, days=-396, seconds=3082, second=11),
     -1.5,
     add="relativedelta(years=-30, months=-10, days=-396, hours=+22, minutes=+6, seconds=+41, second=11)",
     sub="relativedelta(years=-24, months=-10, days=+396, hours=+21, minutes=-36, seconds=-3, second=11)",
@@ -14913,7 +14702,7 @@ test "python: arithmetic" {
       hours=36.46,
       microseconds=-532704.8,
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=91,
       months=262,
       minutes=86,
@@ -14929,7 +14718,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=0,
       days=-151,
       leapdays=-1,
@@ -14958,7 +14747,7 @@ test "python: arithmetic" {
       minutes=131.02,
       weekday=@relativedelta.we,
     ),
-    @relativedelta.RelativeDelta::new(years=-69, months=1, seconds=-1795),
+    @relativedelta.RelativeDelta(years=-69, months=1, seconds=-1795),
     3.0,
     add="relativedelta(years=-69, months=+1, days=+233, hours=-0.79, minutes=-17.98, seconds=-55, weekday=WE)",
     sub="relativedelta(years=+69, months=-1, days=+233, hours=-0.79, minutes=+40.02, seconds=+55, weekday=WE)",
@@ -14969,7 +14758,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(years=-24, seconds=-4408, year=900),
+    @relativedelta.RelativeDelta(years=-24, seconds=-4408, year=900),
     @relativedelta.RelativeDelta::from_float(days=-316.0),
     0.5,
     add="relativedelta(years=-24, days=-316, hours=-1, minutes=-13, seconds=-28, year=900)",
@@ -14981,7 +14770,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(hours=3, minutes=108, year=5725, hour=17),
+    @relativedelta.RelativeDelta(hours=3, minutes=108, year=5725, hour=17),
     @relativedelta.RelativeDelta::from_float(years=-228.0, hour=1, second=39),
     3.0,
     add="relativedelta(years=-228, hours=+4, minutes=+48, year=5725, hour=1, second=39)",
@@ -14993,13 +14782,8 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(weeks=-30, hours=17, second=50),
-    @relativedelta.RelativeDelta::new(
-      years=-191,
-      months=-6,
-      hours=24,
-      second=12,
-    ),
+    @relativedelta.RelativeDelta(weeks=-30, hours=17, second=50),
+    @relativedelta.RelativeDelta(years=-191, months=-6, hours=24, second=12),
     2.0,
     add="relativedelta(years=-191, months=-6, days=-209, hours=+17, second=12)",
     sub="relativedelta(years=+191, months=+6, days=-211, hours=+17, second=50)",
@@ -15010,13 +14794,13 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       weeks=-34,
       minutes=-35,
       microsecond=414202,
       weekday=@relativedelta.su.nth(Some(-1)),
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=1,
       seconds=-1291,
       microseconds=-1823399,
@@ -15033,8 +14817,8 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(years=250, hours=-35, year=2016, hour=19),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(years=250, hours=-35, year=2016, hour=19),
+    @relativedelta.RelativeDelta(
       months=7,
       weeks=4,
       hours=-44,
@@ -15072,7 +14856,7 @@ test "python: arithmetic" {
   )
   check_arith(
     @relativedelta.RelativeDelta::from_float(seconds=-2814.0, month=2, hour=11),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=1,
       months=1,
       days=253,
@@ -15097,7 +14881,7 @@ test "python: arithmetic" {
       seconds=117.0,
       microseconds=64469.97,
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-2,
       months=241,
       hours=-39,
@@ -15114,12 +14898,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
-      years=-1,
-      months=-13,
-      seconds=-1102,
-      minute=5,
-    ),
+    @relativedelta.RelativeDelta(years=-1, months=-13, seconds=-1102, minute=5),
     @relativedelta.RelativeDelta::from_float(
       years=-215.0,
       months=295.0,
@@ -15136,19 +14915,14 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=1,
       hours=33,
       seconds=-3548,
       year=0,
       microsecond=850731,
     ),
-    @relativedelta.RelativeDelta::new(
-      months=-351,
-      hours=45,
-      leapdays=-1,
-      year=0,
-    ),
+    @relativedelta.RelativeDelta(months=-351, hours=45, leapdays=-1, year=0),
     0.5,
     add="relativedelta(years=-28, months=-3, days=+3, leapdays=-1, hours=+6, minutes=-59, seconds=-8, year=0, microsecond=850731)",
     sub="relativedelta(years=+30, months=+3, leapdays=-1, hours=-12, minutes=-59, seconds=-8, year=0, microsecond=850731)",
@@ -15159,12 +14933,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
-      years=-168,
-      months=241,
-      weeks=-22,
-      hours=12,
-    ),
+    @relativedelta.RelativeDelta(years=-168, months=241, weeks=-22, hours=12),
     @relativedelta.RelativeDelta::from_float(
       seconds=259.034138,
       second=45,
@@ -15180,7 +14949,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-2,
       hours=27,
       seconds=-4830,
@@ -15198,7 +14967,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(minutes=153, seconds=963),
+    @relativedelta.RelativeDelta(minutes=153, seconds=963),
     @relativedelta.RelativeDelta::from_float(
       months=-135.0,
       hours=-20.883,
@@ -15216,13 +14985,13 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       seconds=4070,
       minute=55,
       microsecond=99978,
       weekday=@relativedelta.sa.nth(Some(1)),
     ),
-    @relativedelta.RelativeDelta::new(months=18, weeks=-25),
+    @relativedelta.RelativeDelta(months=18, weeks=-25),
     -1.0,
     add="relativedelta(years=+1, months=+6, days=-175, hours=+1, minutes=+7, seconds=+50, weekday=SA(+1), minute=55, microsecond=99978)",
     sub="relativedelta(years=-1, months=-6, days=+175, hours=+1, minutes=+7, seconds=+50, weekday=SA(+1), minute=55, microsecond=99978)",
@@ -15233,14 +15002,14 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-13,
       hours=-18,
       microseconds=1996482,
       minute=13,
       weekday=@relativedelta.tu.nth(Some(1)),
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-349,
       hours=-21,
       day=29,
@@ -15256,7 +15025,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-2,
       months=-2,
       days=-194,
@@ -15289,7 +15058,7 @@ test "python: arithmetic" {
       hour=1,
       weekday=@relativedelta.we,
     ),
-    @relativedelta.RelativeDelta::new(years=56, months=-226, weeks=19, month=2),
+    @relativedelta.RelativeDelta(years=56, months=-226, weeks=19, month=2),
     0.5,
     add="relativedelta(years=+41, months=-10, days=+133, leapdays=+1, month=2, weekday=WE, hour=1)",
     sub="relativedelta(years=-35, months=+10, days=-133, leapdays=+1, month=11, weekday=WE, hour=1)",
@@ -15309,7 +15078,7 @@ test "python: arithmetic" {
       second=20,
       weekday=@relativedelta.tu,
     ),
-    @relativedelta.RelativeDelta::new(months=6, minutes=-44, day=30),
+    @relativedelta.RelativeDelta(months=6, minutes=-44, day=30),
     -1.5,
     add="relativedelta(years=-29, months=-4, days=+3.934, hours=+0.859726, minutes=-34, seconds=+50.783, day=30, weekday=TU, second=20)",
     sub="relativedelta(years=-30, months=-4, days=+3.934, hours=+0.859726, minutes=+54, seconds=+50.783, day=30, weekday=TU, second=20)",
@@ -15320,13 +15089,8 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
-      years=-3,
-      months=-20,
-      weeks=-18,
-      minutes=5,
-    ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(years=-3, months=-20, weeks=-18, minutes=5),
+    @relativedelta.RelativeDelta(
       years=3,
       months=-5,
       days=56,
@@ -15353,7 +15117,7 @@ test "python: arithmetic" {
       second=46,
       weekday=@relativedelta.th,
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-1,
       months=331,
       days=280,
@@ -15372,7 +15136,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=294,
       hours=-15,
       seconds=4708,
@@ -15380,7 +15144,7 @@ test "python: arithmetic" {
       hour=17,
       minute=47,
     ),
-    @relativedelta.RelativeDelta::new(months=6, seconds=-3689, day=0),
+    @relativedelta.RelativeDelta(months=6, seconds=-3689, day=0),
     3.0,
     add="relativedelta(years=+25, leapdays=-1, hours=-15, minutes=+17, seconds=-1, day=0, hour=17, minute=47)",
     sub="relativedelta(years=+24, leapdays=-1, hours=-13, minutes=+19, seconds=+57, day=0, hour=17, minute=47)",
@@ -15391,7 +15155,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-10,
       days=302,
       minutes=100,
@@ -15414,13 +15178,13 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-203,
       days=-311,
       microsecond=315150,
       weekday=@relativedelta.tu,
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       hours=38,
       weekday=@relativedelta.we.nth(Some(1)),
     ),
@@ -15434,7 +15198,7 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(years=-1, weeks=-46, hours=47, minute=19),
+    @relativedelta.RelativeDelta(years=-1, weeks=-46, hours=47, minute=19),
     @relativedelta.RelativeDelta::from_float(
       months=0.0,
       weeks=-7.7,
@@ -15472,8 +15236,8 @@ test "python: arithmetic" {
     eq=false,
   )
   check_arith(
-    @relativedelta.RelativeDelta::new(days=-21, minutes=-4, microsecond=655312),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(days=-21, minutes=-4, microsecond=655312),
+    @relativedelta.RelativeDelta(
       years=106,
       months=-4,
       hours=-5,
@@ -15500,27 +15264,22 @@ test "python: add timedelta" {
       day=-1,
       weekday=@relativedelta.mo.nth(Some(0)),
     ),
-    @datetime.TimeDelta::new(days=238, seconds=22765, microseconds=239265),
+    @datetime.TimeDelta(days=238, seconds=22765, microseconds=239265),
     "relativedelta(years=+9, months=+8, days=+194.11, hours=+6, minutes=+18, seconds=+27.4372, microseconds=+239265, day=-1, weekday=MO)",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(
-      weeks=-18,
-      hours=45,
-      seconds=3077,
-      year=5547,
-    ),
-    @datetime.TimeDelta::new(days=-415, seconds=32128, microseconds=770809),
+    @relativedelta.RelativeDelta(weeks=-18, hours=45, seconds=3077, year=5547),
+    @datetime.TimeDelta(days=-415, seconds=32128, microseconds=770809),
     "relativedelta(days=-539, hours=+6, minutes=+46, seconds=+45, microseconds=+770809, year=5547)",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(hours=27, minutes=-38),
-    @datetime.TimeDelta::new(days=146, seconds=60725, microseconds=107768),
+    @relativedelta.RelativeDelta(hours=27, minutes=-38),
+    @datetime.TimeDelta(days=146, seconds=60725, microseconds=107768),
     "relativedelta(days=+147, hours=+19, minutes=+14, seconds=+5, microseconds=+107768)",
   )
   check_add_timedelta(
     @relativedelta.RelativeDelta::from_float(minutes=27.47),
-    @datetime.TimeDelta::new(days=325, seconds=65752, microseconds=533521),
+    @datetime.TimeDelta(days=325, seconds=65752, microseconds=533521),
     "relativedelta(days=+325, hours=+18, minutes=+42.47, seconds=+52, microseconds=+533521)",
   )
   check_add_timedelta(
@@ -15531,16 +15290,16 @@ test "python: add timedelta" {
       minutes=109.0,
       hour=21,
     ),
-    @datetime.TimeDelta::new(days=-381, seconds=49021, microseconds=239542),
+    @datetime.TimeDelta(days=-381, seconds=49021, microseconds=239542),
     "relativedelta(years=+30, months=+7, days=-371.89, hours=+22.5529, minutes=+26, seconds=+1, microseconds=+239542, hour=21)",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(months=0, days=-368, hours=22, minutes=6),
-    @datetime.TimeDelta::new(days=-497, seconds=63105, microseconds=817923),
+    @relativedelta.RelativeDelta(months=0, days=-368, hours=22, minutes=6),
+    @datetime.TimeDelta(days=-497, seconds=63105, microseconds=817923),
     "relativedelta(days=-864, hours=+15, minutes=+37, seconds=+45, microseconds=+817923)",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=8,
       days=3,
       seconds=-3748,
@@ -15548,7 +15307,7 @@ test "python: add timedelta" {
       microsecond=486041,
       weekday=@relativedelta.su.nth(Some(5)),
     ),
-    @datetime.TimeDelta::new(days=194, seconds=9011, microseconds=852626),
+    @datetime.TimeDelta(days=194, seconds=9011, microseconds=852626),
     "relativedelta(months=+8, days=+197, hours=+1, minutes=+27, seconds=+43, microseconds=+852626, year=2015, weekday=SU(+5), microsecond=486041)",
   )
   check_add_timedelta(
@@ -15557,12 +15316,12 @@ test "python: add timedelta" {
       year=4428,
       weekday=@relativedelta.th.nth(Some(-5)),
     ),
-    @datetime.TimeDelta::new(days=-255, seconds=12635, microseconds=498742),
+    @datetime.TimeDelta(days=-255, seconds=12635, microseconds=498742),
     "relativedelta(days=-114.2, hours=+3, minutes=+30, seconds=+35, microseconds=+498742, year=4428, weekday=TH(-5))",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(years=-1, months=-9, days=-233),
-    @datetime.TimeDelta::new(days=100, seconds=66433, microseconds=657892),
+    @relativedelta.RelativeDelta(years=-1, months=-9, days=-233),
+    @datetime.TimeDelta(days=100, seconds=66433, microseconds=657892),
     "relativedelta(years=-1, months=-9, days=-133, hours=+18, minutes=+27, seconds=+13, microseconds=+657892)",
   )
   check_add_timedelta(
@@ -15572,27 +15331,27 @@ test "python: add timedelta" {
       microseconds=2976450.7,
       weekday=@relativedelta.tu,
     ),
-    @datetime.TimeDelta::new(days=-384, seconds=78671, microseconds=15761),
+    @datetime.TimeDelta(days=-384, seconds=78671, microseconds=15761),
     "relativedelta(years=+20, months=+8, days=-384, hours=+5, minutes=+51, seconds=+13, microseconds=+992212, weekday=TU)",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(days=250, minutes=27, year=2011),
-    @datetime.TimeDelta::new(days=276, seconds=54442, microseconds=220763),
+    @relativedelta.RelativeDelta(days=250, minutes=27, year=2011),
+    @datetime.TimeDelta(days=276, seconds=54442, microseconds=220763),
     "relativedelta(days=+526, hours=+15, minutes=+34, seconds=+22, microseconds=+220763, year=2011)",
   )
   check_add_timedelta(
     @relativedelta.RelativeDelta::from_float(microseconds=-33591.0),
-    @datetime.TimeDelta::new(days=270, seconds=3249, microseconds=84992),
+    @datetime.TimeDelta(days=270, seconds=3249, microseconds=84992),
     "relativedelta(days=+270, minutes=+54, seconds=+9, microseconds=+51401)",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=111,
       minutes=-182,
       microseconds=-1491036,
       weekday=@relativedelta.mo.nth(Some(-3)),
     ),
-    @datetime.TimeDelta::new(days=-172, seconds=82683, microseconds=835943),
+    @datetime.TimeDelta(days=-172, seconds=82683, microseconds=835943),
     "relativedelta(years=+111, days=-172, hours=+19, minutes=+56, seconds=+2, microseconds=+344907, weekday=MO(-3))",
   )
   check_add_timedelta(
@@ -15603,17 +15362,12 @@ test "python: add timedelta" {
       microseconds=405576.004187,
       weekday=@relativedelta.su.nth(Some(2)),
     ),
-    @datetime.TimeDelta::new(days=328, seconds=52947, microseconds=230999),
+    @datetime.TimeDelta(days=328, seconds=52947, microseconds=230999),
     "relativedelta(months=+1, days=+323.5, hours=+14, minutes=+42, seconds=+27, microseconds=+636575, weekday=SU(+2))",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(
-      months=32,
-      weeks=57,
-      hours=6,
-      minutes=-197,
-    ),
-    @datetime.TimeDelta::new(days=394, seconds=45707, microseconds=498956),
+    @relativedelta.RelativeDelta(months=32, weeks=57, hours=6, minutes=-197),
+    @datetime.TimeDelta(days=394, seconds=45707, microseconds=498956),
     "relativedelta(years=+2, months=+8, days=+793, hours=+15, minutes=+24, seconds=+47, microseconds=+498956)",
   )
   check_add_timedelta(
@@ -15625,7 +15379,7 @@ test "python: add timedelta" {
       minute=37,
       weekday=@relativedelta.sa.nth(Some(2)),
     ),
-    @datetime.TimeDelta::new(days=467, seconds=43240, microseconds=602714),
+    @datetime.TimeDelta(days=467, seconds=43240, microseconds=602714),
     "relativedelta(days=+497.458, leapdays=-1, minutes=+58.655, seconds=+40, microseconds=+602714, weekday=SA(+2), minute=37)",
   )
   check_add_timedelta(
@@ -15636,7 +15390,7 @@ test "python: add timedelta" {
       weeks=-4.0,
       seconds=-123.1,
     ),
-    @datetime.TimeDelta::new(days=11, seconds=30896, microseconds=123706),
+    @datetime.TimeDelta(days=11, seconds=30896, microseconds=123706),
     "relativedelta(years=+11, months=+6, days=-12.719, hours=+8, minutes=+32, seconds=+52.9, microseconds=+123706)",
   )
   check_add_timedelta(
@@ -15646,17 +15400,12 @@ test "python: add timedelta" {
       day=-1,
       weekday=@relativedelta.th.nth(Some(-2)),
     ),
-    @datetime.TimeDelta::new(days=-80, seconds=19108, microseconds=291463),
+    @datetime.TimeDelta(days=-80, seconds=19108, microseconds=291463),
     "relativedelta(months=-2, days=-80, leapdays=-1, hours=+5, minutes=+18, seconds=+28, microseconds=+291463, day=-1, weekday=TH(-2))",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(
-      years=-46,
-      weeks=14,
-      seconds=-886,
-      leapdays=1,
-    ),
-    @datetime.TimeDelta::new(days=-38, seconds=4199, microseconds=16924),
+    @relativedelta.RelativeDelta(years=-46, weeks=14, seconds=-886, leapdays=1),
+    @datetime.TimeDelta(days=-38, seconds=4199, microseconds=16924),
     "relativedelta(years=-46, days=+60, leapdays=+1, minutes=+55, seconds=+13, microseconds=+16924)",
   )
   check_add_timedelta(
@@ -15669,7 +15418,7 @@ test "python: add timedelta" {
       hour=2,
       weekday=@relativedelta.fr.nth(Some(3)),
     ),
-    @datetime.TimeDelta::new(days=289, seconds=33696, microseconds=164181),
+    @datetime.TimeDelta(days=289, seconds=33696, microseconds=164181),
     "relativedelta(years=-292, months=+9, days=+245.276, hours=+9, minutes=+21, seconds=+36, microseconds=-34037.6, weekday=FR(+3), hour=2)",
   )
   check_add_timedelta(
@@ -15680,16 +15429,16 @@ test "python: add timedelta" {
       year=0,
       second=2,
     ),
-    @datetime.TimeDelta::new(days=427, seconds=35299, microseconds=63087),
+    @datetime.TimeDelta(days=427, seconds=35299, microseconds=63087),
     "relativedelta(years=+33, days=+427, hours=+9.2, minutes=+33, seconds=+15, microseconds=+63087, year=0, second=2)",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(second=17),
-    @datetime.TimeDelta::new(days=-189, seconds=30097, microseconds=480839),
+    @relativedelta.RelativeDelta(second=17),
+    @datetime.TimeDelta(days=-189, seconds=30097, microseconds=480839),
     "relativedelta(days=-189, hours=+8, minutes=+21, seconds=+37, microseconds=+480839, second=17)",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=1,
       months=12,
       weeks=56,
@@ -15697,12 +15446,12 @@ test "python: add timedelta" {
       seconds=3040,
       minute=1,
     ),
-    @datetime.TimeDelta::new(days=76, seconds=42993, microseconds=472104),
+    @datetime.TimeDelta(days=76, seconds=42993, microseconds=472104),
     "relativedelta(years=+2, days=+468, hours=+15, minutes=+48, seconds=+13, microseconds=+472104, minute=1)",
   )
   check_add_timedelta(
     @relativedelta.RelativeDelta::from_float(years=-1.0, months=-216.0, month=0),
-    @datetime.TimeDelta::new(days=-441, seconds=79520, microseconds=655498),
+    @datetime.TimeDelta(days=-441, seconds=79520, microseconds=655498),
     "relativedelta(years=-19, days=-441, hours=+22, minutes=+5, seconds=+20, microseconds=+655498, month=0)",
   )
   check_add_timedelta(
@@ -15714,38 +15463,38 @@ test "python: add timedelta" {
       day=-1,
       hour=5,
     ),
-    @datetime.TimeDelta::new(days=160, seconds=11541, microseconds=477677),
+    @datetime.TimeDelta(days=160, seconds=11541, microseconds=477677),
     "relativedelta(years=+32, days=+151.925, hours=+2.4, minutes=+12, seconds=+21, microseconds=+477677, day=-1, hour=5)",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(years=-3, months=11),
-    @datetime.TimeDelta::new(days=-278, seconds=61637, microseconds=981672),
+    @relativedelta.RelativeDelta(years=-3, months=11),
+    @datetime.TimeDelta(days=-278, seconds=61637, microseconds=981672),
     "relativedelta(years=-3, months=+11, days=-278, hours=+17, minutes=+7, seconds=+17, microseconds=+981672)",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=120,
       hours=35,
       microseconds=-1976883,
       month=11,
       weekday=@relativedelta.fr.nth(Some(1)),
     ),
-    @datetime.TimeDelta::new(days=94, seconds=79040, microseconds=643521),
+    @datetime.TimeDelta(days=94, seconds=79040, microseconds=643521),
     "relativedelta(years=+10, days=+96, hours=+8, minutes=+57, seconds=+19, microseconds=-333362, month=11, weekday=FR(+1))",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=1,
       months=-7,
       hours=-1,
       seconds=-4211,
       weekday=@relativedelta.tu,
     ),
-    @datetime.TimeDelta::new(days=62, seconds=58382, microseconds=193012),
+    @datetime.TimeDelta(days=62, seconds=58382, microseconds=193012),
     "relativedelta(years=+1, months=-7, days=+62, hours=+14, minutes=+2, seconds=+51, microseconds=+193012, weekday=TU)",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=0,
       months=6,
       weeks=23,
@@ -15753,22 +15502,22 @@ test "python: add timedelta" {
       microsecond=682428,
       weekday=@relativedelta.sa.nth(Some(5)),
     ),
-    @datetime.TimeDelta::new(days=-100, seconds=45484, microseconds=230279),
+    @datetime.TimeDelta(days=-100, seconds=45484, microseconds=230279),
     "relativedelta(months=+6, days=+61, hours=+12, minutes=+38, seconds=+4, microseconds=+230279, year=2008, weekday=SA(+5), microsecond=682428)",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=1,
       weeks=60,
       seconds=4045,
       microseconds=-1780852,
       hour=21,
     ),
-    @datetime.TimeDelta::new(days=-102, seconds=78090, microseconds=730226),
+    @datetime.TimeDelta(days=-102, seconds=78090, microseconds=730226),
     "relativedelta(years=+1, days=+318, hours=+22, minutes=+48, seconds=+54, microseconds=-50626, hour=21)",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-6,
       days=-2,
       hours=16,
@@ -15776,20 +15525,16 @@ test "python: add timedelta" {
       microseconds=1254343,
       year=0,
     ),
-    @datetime.TimeDelta::new(days=251, seconds=60538, microseconds=641971),
+    @datetime.TimeDelta(days=251, seconds=60538, microseconds=641971),
     "relativedelta(months=-6, days=+250, hours=+5, minutes=+55, seconds=+59, microseconds=+896314, year=0)",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(
-      weeks=6,
-      seconds=3714,
-      microseconds=690503,
-    ),
-    @datetime.TimeDelta::new(days=318, seconds=67943, microseconds=80484),
+    @relativedelta.RelativeDelta(weeks=6, seconds=3714, microseconds=690503),
+    @datetime.TimeDelta(days=318, seconds=67943, microseconds=80484),
     "relativedelta(days=+360, hours=+19, minutes=+54, seconds=+17, microseconds=+770987)",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=312,
       days=-318,
       weeks=-52,
@@ -15797,7 +15542,7 @@ test "python: add timedelta" {
       microseconds=1593233,
       weekday=@relativedelta.sa.nth(Some(-2)),
     ),
-    @datetime.TimeDelta::new(days=-74, seconds=2659, microseconds=26260),
+    @datetime.TimeDelta(days=-74, seconds=2659, microseconds=26260),
     "relativedelta(years=+26, days=-755, hours=+23, minutes=+44, seconds=+20, microseconds=+619493, weekday=SA(-2))",
   )
   check_add_timedelta(
@@ -15807,18 +15552,18 @@ test "python: add timedelta" {
       day=0,
       microsecond=499786,
     ),
-    @datetime.TimeDelta::new(days=466, seconds=1857, microseconds=2274),
+    @datetime.TimeDelta(days=466, seconds=1857, microseconds=2274),
     "relativedelta(years=-16, months=-9, days=+598.242, minutes=+30, seconds=+57, microseconds=+2274, day=0, microsecond=499786)",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-146,
       weeks=4,
       microseconds=1401119,
       day=0,
       weekday=@relativedelta.mo.nth(Some(0)),
     ),
-    @datetime.TimeDelta::new(days=-85, seconds=463, microseconds=249429),
+    @datetime.TimeDelta(days=-85, seconds=463, microseconds=249429),
     "relativedelta(years=-12, months=-2, days=-57, minutes=+7, seconds=+44, microseconds=+650548, day=0, weekday=MO)",
   )
   check_add_timedelta(
@@ -15828,27 +15573,27 @@ test "python: add timedelta" {
       microseconds=2314579.0,
       leapdays=-1,
     ),
-    @datetime.TimeDelta::new(days=457, seconds=62926, microseconds=716804),
+    @datetime.TimeDelta(days=457, seconds=62926, microseconds=716804),
     "relativedelta(days=+458, leapdays=-1, hours=+3.19201, minutes=+29.645, seconds=+49, microseconds=+31383)",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=2,
       microseconds=1496703,
       second=59,
       microsecond=551551,
       weekday=@relativedelta.th,
     ),
-    @datetime.TimeDelta::new(days=152, seconds=20143, microseconds=662353),
+    @datetime.TimeDelta(days=152, seconds=20143, microseconds=662353),
     "relativedelta(years=+2, days=+152, hours=+5, minutes=+35, seconds=+45, microseconds=+159056, weekday=TH, second=59, microsecond=551551)",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(years=2, hours=5, month=5),
-    @datetime.TimeDelta::new(days=-105, seconds=36255, microseconds=60074),
+    @relativedelta.RelativeDelta(years=2, hours=5, month=5),
+    @datetime.TimeDelta(days=-105, seconds=36255, microseconds=60074),
     "relativedelta(years=+2, days=-105, hours=+15, minutes=+4, seconds=+15, microseconds=+60074, month=5)",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       months=-6,
       hours=-21,
       seconds=-1568,
@@ -15857,11 +15602,11 @@ test "python: add timedelta" {
       minute=49,
       microsecond=375922,
     ),
-    @datetime.TimeDelta::new(days=103, seconds=2456, microseconds=501375),
+    @datetime.TimeDelta(days=103, seconds=2456, microseconds=501375),
     "relativedelta(months=-6, days=+103, leapdays=-1, hours=-21, minutes=+14, seconds=+48, microseconds=-179368, minute=49, microsecond=375922)",
   )
   check_add_timedelta(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       years=-165,
       months=13,
       minutes=-66,
@@ -15870,7 +15615,7 @@ test "python: add timedelta" {
       hour=17,
       weekday=@relativedelta.su.nth(Some(-1)),
     ),
-    @datetime.TimeDelta::new(days=65, seconds=80388, microseconds=661673),
+    @datetime.TimeDelta(days=65, seconds=80388, microseconds=661673),
     "relativedelta(years=-164, months=+1, days=+65, hours=+21, minutes=+13, seconds=+47, microseconds=+51603, month=0, weekday=SU(-1), hour=17)",
   )
 }
@@ -15878,493 +15623,313 @@ test "python: add timedelta" {
 ///|
 test "python: equality with weekdays" {
   check_eq(
-    @relativedelta.RelativeDelta::new(days=1, weekday=@relativedelta.mo),
-    @relativedelta.RelativeDelta::new(days=1, weekday=@relativedelta.mo),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo),
     true,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(days=1, weekday=@relativedelta.mo),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(0)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(0))),
     true,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(days=1, weekday=@relativedelta.mo),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(1)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(1))),
     true,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(days=1, weekday=@relativedelta.mo),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo),
+    @relativedelta.RelativeDelta(
       days=1,
       weekday=@relativedelta.mo.nth(Some(-1)),
     ),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(days=1, weekday=@relativedelta.mo),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(2)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(2))),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(0)),
-    ),
-    @relativedelta.RelativeDelta::new(days=1, weekday=@relativedelta.mo),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo),
     true,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(0)),
-    ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(0)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(0))),
     true,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(0)),
-    ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(1)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(1))),
     true,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(0)),
-    ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(
       days=1,
       weekday=@relativedelta.mo.nth(Some(-1)),
     ),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(0)),
-    ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(2)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(2))),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(1)),
-    ),
-    @relativedelta.RelativeDelta::new(days=1, weekday=@relativedelta.mo),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(1))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo),
     true,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(1)),
-    ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(0)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(1))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(0))),
     true,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(1)),
-    ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(1)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(1))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(1))),
     true,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(1)),
-    ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(1))),
+    @relativedelta.RelativeDelta(
       days=1,
       weekday=@relativedelta.mo.nth(Some(-1)),
     ),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(1)),
-    ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(2)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(1))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(2))),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=1,
       weekday=@relativedelta.mo.nth(Some(-1)),
     ),
-    @relativedelta.RelativeDelta::new(days=1, weekday=@relativedelta.mo),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=1,
       weekday=@relativedelta.mo.nth(Some(-1)),
     ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(0)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(0))),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=1,
       weekday=@relativedelta.mo.nth(Some(-1)),
     ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(1)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(1))),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=1,
       weekday=@relativedelta.mo.nth(Some(-1)),
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=1,
       weekday=@relativedelta.mo.nth(Some(-1)),
     ),
     true,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=1,
       weekday=@relativedelta.mo.nth(Some(-1)),
     ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(2)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(2))),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(2)),
-    ),
-    @relativedelta.RelativeDelta::new(days=1, weekday=@relativedelta.mo),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(2))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(2)),
-    ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(0)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(2))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(0))),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(2)),
-    ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(1)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(2))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(1))),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(2)),
-    ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(2))),
+    @relativedelta.RelativeDelta(
       days=1,
       weekday=@relativedelta.mo.nth(Some(-1)),
     ),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(2)),
-    ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(2)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(2))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(2))),
     true,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(days=1, weekday=@relativedelta.mo),
-    @relativedelta.RelativeDelta::new(days=1, weekday=@relativedelta.tu),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.tu),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(days=1, weekday=@relativedelta.mo),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.tu.nth(Some(0)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.tu.nth(Some(0))),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(days=1, weekday=@relativedelta.mo),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.tu.nth(Some(1)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.tu.nth(Some(1))),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(days=1, weekday=@relativedelta.mo),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo),
+    @relativedelta.RelativeDelta(
       days=1,
       weekday=@relativedelta.tu.nth(Some(-1)),
     ),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(days=1, weekday=@relativedelta.mo),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.tu.nth(Some(2)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.tu.nth(Some(2))),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(0)),
-    ),
-    @relativedelta.RelativeDelta::new(days=1, weekday=@relativedelta.tu),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.tu),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(0)),
-    ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.tu.nth(Some(0)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.tu.nth(Some(0))),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(0)),
-    ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.tu.nth(Some(1)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.tu.nth(Some(1))),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(0)),
-    ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(
       days=1,
       weekday=@relativedelta.tu.nth(Some(-1)),
     ),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(0)),
-    ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.tu.nth(Some(2)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(0))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.tu.nth(Some(2))),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(1)),
-    ),
-    @relativedelta.RelativeDelta::new(days=1, weekday=@relativedelta.tu),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(1))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.tu),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(1)),
-    ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.tu.nth(Some(0)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(1))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.tu.nth(Some(0))),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(1)),
-    ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.tu.nth(Some(1)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(1))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.tu.nth(Some(1))),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(1)),
-    ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(1))),
+    @relativedelta.RelativeDelta(
       days=1,
       weekday=@relativedelta.tu.nth(Some(-1)),
     ),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(1)),
-    ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.tu.nth(Some(2)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(1))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.tu.nth(Some(2))),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=1,
       weekday=@relativedelta.mo.nth(Some(-1)),
     ),
-    @relativedelta.RelativeDelta::new(days=1, weekday=@relativedelta.tu),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.tu),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=1,
       weekday=@relativedelta.mo.nth(Some(-1)),
     ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.tu.nth(Some(0)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.tu.nth(Some(0))),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=1,
       weekday=@relativedelta.mo.nth(Some(-1)),
     ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.tu.nth(Some(1)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.tu.nth(Some(1))),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=1,
       weekday=@relativedelta.mo.nth(Some(-1)),
     ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=1,
       weekday=@relativedelta.tu.nth(Some(-1)),
     ),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       days=1,
       weekday=@relativedelta.mo.nth(Some(-1)),
     ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.tu.nth(Some(2)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.tu.nth(Some(2))),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(2)),
-    ),
-    @relativedelta.RelativeDelta::new(days=1, weekday=@relativedelta.tu),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(2))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.tu),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(2)),
-    ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.tu.nth(Some(0)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(2))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.tu.nth(Some(0))),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(2)),
-    ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.tu.nth(Some(1)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(2))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.tu.nth(Some(1))),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(2)),
-    ),
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(2))),
+    @relativedelta.RelativeDelta(
       days=1,
       weekday=@relativedelta.tu.nth(Some(-1)),
     ),
     false,
   )
   check_eq(
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.mo.nth(Some(2)),
-    ),
-    @relativedelta.RelativeDelta::new(
-      days=1,
-      weekday=@relativedelta.tu.nth(Some(2)),
-    ),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.mo.nth(Some(2))),
+    @relativedelta.RelativeDelta(days=1, weekday=@relativedelta.tu.nth(Some(2))),
     false,
   )
 }

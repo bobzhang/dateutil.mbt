@@ -14,7 +14,7 @@ priv struct TzRule {
 }
 
 ///|
-fn TzRule::new() -> TzRule {
+fn TzRule::TzRule() -> TzRule {
   {
     month: None,
     week: None,
@@ -180,8 +180,8 @@ fn parse_tzstr(tzstr : String) -> TzStrParse? raise @datetime.DateTimeError {
     stdoffset: None,
     dstabbr: None,
     dstoffset: None,
-    start: TzRule::new(),
-    end: TzRule::new(),
+    start: TzRule(),
+    end: TzRule(),
     any_unused_tokens: false,
     type_error: false,
   }

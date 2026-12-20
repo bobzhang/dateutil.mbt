@@ -32,7 +32,7 @@ pub fn weekday(
   if wkday < 0 || wkday > 6 {
     raise @datetime.ValueError("weekday must be in 0..6")
   }
-  Weekday::new(wkday, n?)
+  Weekday(wkday, n?)
 }
 
 ///|

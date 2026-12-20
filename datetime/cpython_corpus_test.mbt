@@ -1923,13 +1923,13 @@ test "cpython: ordinals, weekdays, iso calendar" {
 ///|
 test "cpython: timedelta int constructor" {
   check_td(
-    @datetime.TimeDelta::new(milliseconds=4070, minutes=-45926, weeks=-766),
+    @datetime.TimeDelta(milliseconds=4070, minutes=-45926, weeks=-766),
     "-5394 days, 2:34:04.070000",
     "datetime.timedelta(days=-5394, seconds=9244, microseconds=70000)",
     -466032355.93,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       seconds=-7227896,
       microseconds=-23271826,
       milliseconds=-36055,
@@ -1941,13 +1941,13 @@ test "cpython: timedelta int constructor" {
     538501744.673174,
   )
   check_td(
-    @datetime.TimeDelta::new(milliseconds=9962, minutes=-29382),
+    @datetime.TimeDelta(milliseconds=9962, minutes=-29382),
     "-21 days, 14:18:09.962000",
     "datetime.timedelta(days=-21, seconds=51489, microseconds=962000)",
     -1762910.038,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       microseconds=-30806257,
       milliseconds=-47846,
       minutes=13094,
@@ -1957,17 +1957,13 @@ test "cpython: timedelta int constructor" {
     785561.347743,
   )
   check_td(
-    @datetime.TimeDelta::new(
-      seconds=-9264876,
-      milliseconds=39567,
-      minutes=38161,
-    ),
+    @datetime.TimeDelta(seconds=-9264876, milliseconds=39567, minutes=38161),
     "-81 days, 6:27:03.567000",
     "datetime.timedelta(days=-81, seconds=23223, microseconds=567000)",
     -6975176.433,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       seconds=-9166609,
       microseconds=-38062614,
       milliseconds=-19400,
@@ -1979,29 +1975,19 @@ test "cpython: timedelta int constructor" {
     -578241646.462614,
   )
   check_td(
-    @datetime.TimeDelta::new(
-      days=-903404,
-      seconds=175072,
-      minutes=67645,
-      hours=5953,
-    ),
+    @datetime.TimeDelta(days=-903404, seconds=175072, minutes=67645, hours=5953),
     "-903107 days, 1:02:52",
     "datetime.timedelta(days=-903107, seconds=3772)",
     -78028441028.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
-      seconds=-6158478,
-      minutes=18314,
-      hours=2267,
-      weeks=-868,
-    ),
+    @datetime.TimeDelta(seconds=-6158478, minutes=18314, hours=2267, weeks=-868),
     "-6041 days, 21:32:42",
     "datetime.timedelta(days=-6041, seconds=77562)",
     -521864838.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       seconds=-5456758,
       microseconds=97856166,
       milliseconds=8566,
@@ -2012,13 +1998,13 @@ test "cpython: timedelta int constructor" {
     -427451.577834,
   )
   check_td(
-    @datetime.TimeDelta::new(days=363932, minutes=-19128, weeks=-837),
+    @datetime.TimeDelta(days=363932, minutes=-19128, weeks=-837),
     "358059 days, 17:12:00",
     "datetime.timedelta(days=358059, seconds=61920)",
     30936359520.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=75459,
       microseconds=-17139161,
       milliseconds=-4394,
@@ -2029,7 +2015,7 @@ test "cpython: timedelta int constructor" {
     6515879438.466839,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       seconds=-5012303,
       microseconds=99932866,
       minutes=-43419,
@@ -2041,36 +2027,31 @@ test "cpython: timedelta int constructor" {
     501012256.932866,
   )
   check_td(
-    @datetime.TimeDelta::new(
-      days=678975,
-      seconds=7969462,
-      hours=-4478,
-      weeks=241,
-    ),
+    @datetime.TimeDelta(days=678975, seconds=7969462, hours=-4478, weeks=241),
     "680567 days, 15:44:22",
     "datetime.timedelta(days=680567, seconds=56662)",
     58801045462.0,
   )
   check_td(
-    @datetime.TimeDelta::new(minutes=49902, weeks=-703),
+    @datetime.TimeDelta(minutes=49902, weeks=-703),
     "-4887 days, 15:42:00",
     "datetime.timedelta(days=-4887, seconds=56520)",
     -422180280.0,
   )
   check_td(
-    @datetime.TimeDelta::new(microseconds=-18545528, hours=3817),
+    @datetime.TimeDelta(microseconds=-18545528, hours=3817),
     "159 days, 0:59:41.454472",
     "datetime.timedelta(days=159, seconds=3581, microseconds=454472)",
     13741181.454472,
   )
   check_td(
-    @datetime.TimeDelta::new(days=879210, seconds=5130164, milliseconds=45765),
+    @datetime.TimeDelta(days=879210, seconds=5130164, milliseconds=45765),
     "879269 days, 9:03:29.765000",
     "datetime.timedelta(days=879269, seconds=32609, microseconds=765000)",
     75968874209.765,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       seconds=-2580843,
       milliseconds=-30161,
       minutes=-62212,
@@ -2081,23 +2062,19 @@ test "cpython: timedelta int constructor" {
     -36251193.161,
   )
   check_td(
-    @datetime.TimeDelta::new(days=-89541, seconds=-2787575),
+    @datetime.TimeDelta(days=-89541, seconds=-2787575),
     "-89574 days, 17:40:25",
     "datetime.timedelta(days=-89574, seconds=63625)",
     -7739129975.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
-      days=-512954,
-      seconds=-8373553,
-      microseconds=59745849,
-    ),
+    @datetime.TimeDelta(days=-512954, seconds=-8373553, microseconds=59745849),
     "-513051 days, 2:01:46.745849",
     "datetime.timedelta(days=-513051, seconds=7306, microseconds=745849)",
     -44327599093.25415,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=266810,
       seconds=-3248317,
       microseconds=45818080,
@@ -2110,7 +2087,7 @@ test "cpython: timedelta int constructor" {
     23031939279.20908,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-441855,
       microseconds=89064205,
       milliseconds=27508,
@@ -2121,19 +2098,19 @@ test "cpython: timedelta int constructor" {
     -38174883183.427795,
   )
   check_td(
-    @datetime.TimeDelta::new(milliseconds=33223, weeks=-981),
+    @datetime.TimeDelta(milliseconds=33223, weeks=-981),
     "-6867 days, 0:00:33.223000",
     "datetime.timedelta(days=-6867, seconds=33, microseconds=223000)",
     -593308766.777,
   )
   check_td(
-    @datetime.TimeDelta::new(seconds=-9751463),
+    @datetime.TimeDelta(seconds=-9751463),
     "-113 days, 3:15:37",
     "datetime.timedelta(days=-113, seconds=11737)",
     -9751463.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-104252,
       milliseconds=77854,
       minutes=-50394,
@@ -2144,45 +2121,37 @@ test "cpython: timedelta int constructor" {
     -9010295562.146,
   )
   check_td(
-    @datetime.TimeDelta::new(days=953309, minutes=-76541, weeks=327),
+    @datetime.TimeDelta(days=953309, minutes=-76541, weeks=327),
     "955544 days, 20:19:00",
     "datetime.timedelta(days=955544, seconds=73140)",
     82559074740.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
-      microseconds=97649411,
-      milliseconds=-48918,
-      weeks=363,
-    ),
+    @datetime.TimeDelta(microseconds=97649411, milliseconds=-48918, weeks=363),
     "2541 days, 0:00:48.731411",
     "datetime.timedelta(days=2541, seconds=48, microseconds=731411)",
     219542448.731411,
   )
   check_td(
-    @datetime.TimeDelta::new(minutes=-76321, hours=2606, weeks=691),
+    @datetime.TimeDelta(minutes=-76321, hours=2606, weeks=691),
     "4892 days, 13:59:00",
     "datetime.timedelta(days=4892, seconds=50340)",
     422719140.0,
   )
   check_td(
-    @datetime.TimeDelta::new(microseconds=-27633822, minutes=-85562),
+    @datetime.TimeDelta(microseconds=-27633822, minutes=-85562),
     "-60 days, 13:57:32.366178",
     "datetime.timedelta(days=-60, seconds=50252, microseconds=366178)",
     -5133747.633822,
   )
   check_td(
-    @datetime.TimeDelta::new(
-      seconds=-4144113,
-      microseconds=12608773,
-      minutes=-35366,
-    ),
+    @datetime.TimeDelta(seconds=-4144113, microseconds=12608773, minutes=-35366),
     "-73 days, 11:25:39.608773",
     "datetime.timedelta(days=-73, seconds=41139, microseconds=608773)",
     -6266060.391227,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       seconds=-2801107,
       milliseconds=86537,
       minutes=-40156,
@@ -2194,7 +2163,7 @@ test "cpython: timedelta int constructor" {
     -617235580.463,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       microseconds=73975801,
       milliseconds=-61120,
       minutes=-91847,
@@ -2204,7 +2173,7 @@ test "cpython: timedelta int constructor" {
     -5510807.144199,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       seconds=-9296699,
       microseconds=-65224329,
       minutes=90428,
@@ -2215,7 +2184,7 @@ test "cpython: timedelta int constructor" {
     -854284.224329,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-168594,
       seconds=-884391,
       microseconds=-58299774,
@@ -2226,7 +2195,7 @@ test "cpython: timedelta int constructor" {
     -14744612449.299774,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=316196,
       seconds=-1582545,
       minutes=66972,
@@ -2237,18 +2206,13 @@ test "cpython: timedelta int constructor" {
     27301138575.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
-      days=719446,
-      minutes=25556,
-      hours=-3399,
-      weeks=-998,
-    ),
+    @datetime.TimeDelta(days=719446, minutes=25556, hours=-3399, weeks=-998),
     "712336 days, 2:56:00",
     "datetime.timedelta(days=712336, seconds=10560)",
     61545840960.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=417660,
       seconds=-425886,
       milliseconds=-19452,
@@ -2259,7 +2223,7 @@ test "cpython: timedelta int constructor" {
     36083448334.548,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       seconds=9193050,
       microseconds=-57870915,
       milliseconds=660,
@@ -2270,13 +2234,13 @@ test "cpython: timedelta int constructor" {
     6668132.789085,
   )
   check_td(
-    @datetime.TimeDelta::new(days=323596, hours=-9893),
+    @datetime.TimeDelta(days=323596, hours=-9893),
     "323183 days, 19:00:00",
     "datetime.timedelta(days=323183, seconds=68400)",
     27923079600.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=296024,
       microseconds=-88491298,
       hours=5409,
@@ -2287,13 +2251,13 @@ test "cpython: timedelta int constructor" {
     25229437111.5087,
   )
   check_td(
-    @datetime.TimeDelta::new(microseconds=87856382, weeks=-524),
+    @datetime.TimeDelta(microseconds=87856382, weeks=-524),
     "-3668 days, 0:01:27.856382",
     "datetime.timedelta(days=-3668, seconds=87, microseconds=856382)",
     -316915112.143618,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-890909,
       seconds=8874070,
       microseconds=73072849,
@@ -2304,25 +2268,25 @@ test "cpython: timedelta int constructor" {
     -76961626596.92715,
   )
   check_td(
-    @datetime.TimeDelta::new(weeks=320),
+    @datetime.TimeDelta(weeks=320),
     "2240 days, 0:00:00",
     "datetime.timedelta(days=2240)",
     193536000.0,
   )
   check_td(
-    @datetime.TimeDelta::new(milliseconds=4037, weeks=917),
+    @datetime.TimeDelta(milliseconds=4037, weeks=917),
     "6419 days, 0:00:04.037000",
     "datetime.timedelta(days=6419, seconds=4, microseconds=37000)",
     554601604.037,
   )
   check_td(
-    @datetime.TimeDelta::new(milliseconds=-62101),
+    @datetime.TimeDelta(milliseconds=-62101),
     "-1 day, 23:58:57.899000",
     "datetime.timedelta(days=-1, seconds=86337, microseconds=899000)",
     -62.101,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       seconds=-42499,
       microseconds=88294727,
       hours=-2915,
@@ -2333,13 +2297,13 @@ test "cpython: timedelta int constructor" {
     -533688410.705273,
   )
   check_td(
-    @datetime.TimeDelta::new(seconds=270896, minutes=-66803, hours=838),
+    @datetime.TimeDelta(seconds=270896, minutes=-66803, hours=838),
     "-9 days, 15:51:56",
     "datetime.timedelta(days=-9, seconds=57116)",
     -720484.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       microseconds=74752469,
       milliseconds=65997,
       minutes=-75861,
@@ -2350,17 +2314,13 @@ test "cpython: timedelta int constructor" {
     -4187919.250531,
   )
   check_td(
-    @datetime.TimeDelta::new(
-      seconds=6721658,
-      microseconds=-92423046,
-      minutes=-46865,
-    ),
+    @datetime.TimeDelta(seconds=6721658, microseconds=-92423046, minutes=-46865),
     "45 days, 6:01:05.576954",
     "datetime.timedelta(days=45, seconds=21665, microseconds=576954)",
     3909665.576954,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=799064,
       seconds=-1119878,
       microseconds=52497927,
@@ -2374,7 +2334,7 @@ test "cpython: timedelta int constructor" {
     69363691500.91193,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=377009,
       seconds=-8574321,
       microseconds=-64698670,
@@ -2386,13 +2346,13 @@ test "cpython: timedelta int constructor" {
     32234199214.30133,
   )
   check_td(
-    @datetime.TimeDelta::new(milliseconds=-3892, hours=8257),
+    @datetime.TimeDelta(milliseconds=-3892, hours=8257),
     "344 days, 0:59:56.108000",
     "datetime.timedelta(days=344, seconds=3596, microseconds=108000)",
     29725196.108,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-364164,
       seconds=-5541299,
       milliseconds=90600,
@@ -2403,31 +2363,31 @@ test "cpython: timedelta int constructor" {
     -31474644748.4,
   )
   check_td(
-    @datetime.TimeDelta::new(milliseconds=-3808, weeks=-978),
+    @datetime.TimeDelta(milliseconds=-3808, weeks=-978),
     "-6847 days, 23:59:56.192000",
     "datetime.timedelta(days=-6847, seconds=86396, microseconds=192000)",
     -591494403.808,
   )
   check_td(
-    @datetime.TimeDelta::new(days=-764628, seconds=-5984914, hours=2589),
+    @datetime.TimeDelta(days=-764628, seconds=-5984914, hours=2589),
     "-764590 days, 14:31:26",
     "datetime.timedelta(days=-764590, seconds=52286)",
     -66060523714.0,
   )
   check_td(
-    @datetime.TimeDelta::new(days=-190810, hours=8470, weeks=850),
+    @datetime.TimeDelta(days=-190810, hours=8470, weeks=850),
     "-184508 days, 22:00:00",
     "datetime.timedelta(days=-184508, seconds=79200)",
     -15941412000.0,
   )
   check_td(
-    @datetime.TimeDelta::new(seconds=1355668, microseconds=41919587),
+    @datetime.TimeDelta(seconds=1355668, microseconds=41919587),
     "15 days, 16:35:09.919587",
     "datetime.timedelta(days=15, seconds=59709, microseconds=919587)",
     1355709.919587,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       milliseconds=77645,
       minutes=-23712,
       hours=3515,
@@ -2438,19 +2398,19 @@ test "cpython: timedelta int constructor" {
     -414547842.355,
   )
   check_td(
-    @datetime.TimeDelta::new(days=-268550, milliseconds=30810, minutes=30509),
+    @datetime.TimeDelta(days=-268550, milliseconds=30810, minutes=30509),
     "-268529 days, 4:29:30.810000",
     "datetime.timedelta(days=-268529, seconds=16170, microseconds=810000)",
     -23200889429.19,
   )
   check_td(
-    @datetime.TimeDelta::new(hours=-3457),
+    @datetime.TimeDelta(hours=-3457),
     "-145 days, 23:00:00",
     "datetime.timedelta(days=-145, seconds=82800)",
     -12445200.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-203602,
       seconds=-7626149,
       microseconds=73874495,
@@ -2462,13 +2422,13 @@ test "cpython: timedelta int constructor" {
     -17440230375.125504,
   )
   check_td(
-    @datetime.TimeDelta::new(days=-304285, seconds=3933654, weeks=349),
+    @datetime.TimeDelta(days=-304285, seconds=3933654, weeks=349),
     "-301797 days, 12:40:54",
     "datetime.timedelta(days=-301797, seconds=45654)",
     -26075215146.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-407,
       seconds=7484748,
       milliseconds=-6286,
@@ -2481,7 +2441,7 @@ test "cpython: timedelta int constructor" {
     -552877158.286,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       microseconds=32808146,
       milliseconds=87788,
       minutes=-28660,
@@ -2492,41 +2452,37 @@ test "cpython: timedelta int constructor" {
     -558740279.403854,
   )
   check_td(
-    @datetime.TimeDelta::new(days=-505631, seconds=3602464, milliseconds=-16546),
+    @datetime.TimeDelta(days=-505631, seconds=3602464, milliseconds=-16546),
     "-505590 days, 16:40:47.454000",
     "datetime.timedelta(days=-505590, seconds=60047, microseconds=454000)",
     -43682915952.546,
   )
   check_td(
-    @datetime.TimeDelta::new(days=-639073, microseconds=23437403, weeks=668),
+    @datetime.TimeDelta(days=-639073, microseconds=23437403, weeks=668),
     "-634397 days, 0:00:23.437403",
     "datetime.timedelta(days=-634397, seconds=23, microseconds=437403)",
     -54811900776.5626,
   )
   check_td(
-    @datetime.TimeDelta::new(
-      seconds=4952079,
-      milliseconds=41233,
-      minutes=-97473,
-    ),
+    @datetime.TimeDelta(seconds=4952079, milliseconds=41233, minutes=-97473),
     "-11 days, 15:02:20.233000",
     "datetime.timedelta(days=-11, seconds=54140, microseconds=233000)",
     -896259.767,
   )
   check_td(
-    @datetime.TimeDelta::new(days=-442020, minutes=12171, hours=4941, weeks=-94),
+    @datetime.TimeDelta(days=-442020, minutes=12171, hours=4941, weeks=-94),
     "-442464 days, 7:51:00",
     "datetime.timedelta(days=-442464, seconds=28260)",
     -38228861340.0,
   )
   check_td(
-    @datetime.TimeDelta::new(seconds=2930806, milliseconds=74314),
+    @datetime.TimeDelta(seconds=2930806, milliseconds=74314),
     "33 days, 22:08:00.314000",
     "datetime.timedelta(days=33, seconds=79680, microseconds=314000)",
     2930880.314,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=996825,
       microseconds=58812687,
       milliseconds=-44526,
@@ -2538,7 +2494,7 @@ test "cpython: timedelta int constructor" {
     86153115554.28668,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-423789,
       seconds=-6152954,
       milliseconds=-99820,
@@ -2550,7 +2506,7 @@ test "cpython: timedelta int constructor" {
     -36645677453.82,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-678674,
       milliseconds=67540,
       hours=-4872,
@@ -2561,13 +2517,13 @@ test "cpython: timedelta int constructor" {
     -58903545532.46,
   )
   check_td(
-    @datetime.TimeDelta::new(microseconds=-16613870),
+    @datetime.TimeDelta(microseconds=-16613870),
     "-1 day, 23:59:43.386130",
     "datetime.timedelta(days=-1, seconds=86383, microseconds=386130)",
     -16.61387,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=895299,
       seconds=-8091431,
       microseconds=-97028688,
@@ -2580,23 +2536,19 @@ test "cpython: timedelta int constructor" {
     77376734231.97131,
   )
   check_td(
-    @datetime.TimeDelta::new(
-      seconds=4634433,
-      microseconds=-10130630,
-      weeks=-393,
-    ),
+    @datetime.TimeDelta(seconds=4634433, microseconds=-10130630, weeks=-393),
     "-2698 days, 15:20:22.869370",
     "datetime.timedelta(days=-2698, seconds=55222, microseconds=869370)",
     -233051977.13063,
   )
   check_td(
-    @datetime.TimeDelta::new(hours=-5955, weeks=-69),
+    @datetime.TimeDelta(hours=-5955, weeks=-69),
     "-732 days, 21:00:00",
     "datetime.timedelta(days=-732, seconds=75600)",
     -63169200.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=86427,
       seconds=-1627664,
       milliseconds=-90642,
@@ -2608,13 +2560,13 @@ test "cpython: timedelta int constructor" {
     7468797765.358,
   )
   check_td(
-    @datetime.TimeDelta::new(milliseconds=57437, hours=-7681),
+    @datetime.TimeDelta(milliseconds=57437, hours=-7681),
     "-321 days, 23:00:57.437000",
     "datetime.timedelta(days=-321, seconds=82857, microseconds=437000)",
     -27651542.563,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-39873,
       seconds=6759997,
       microseconds=-76798582,
@@ -2626,7 +2578,7 @@ test "cpython: timedelta int constructor" {
     -3508424144.771582,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=557271,
       microseconds=-49998403,
       minutes=-40938,
@@ -2637,17 +2589,13 @@ test "cpython: timedelta int constructor" {
     47892346870.001595,
   )
   check_td(
-    @datetime.TimeDelta::new(
-      seconds=6276464,
-      microseconds=-41122522,
-      minutes=54289,
-    ),
+    @datetime.TimeDelta(seconds=6276464, microseconds=-41122522, minutes=54289),
     "110 days, 8:16:02.877478",
     "datetime.timedelta(days=110, seconds=29762, microseconds=877478)",
     9533762.877478,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-649275,
       microseconds=55502747,
       milliseconds=37393,
@@ -2658,19 +2606,19 @@ test "cpython: timedelta int constructor" {
     -56132452707.104256,
   )
   check_td(
-    @datetime.TimeDelta::new(milliseconds=-81135, hours=-469),
+    @datetime.TimeDelta(milliseconds=-81135, hours=-469),
     "-20 days, 10:58:38.865000",
     "datetime.timedelta(days=-20, seconds=39518, microseconds=865000)",
     -1688481.135,
   )
   check_td(
-    @datetime.TimeDelta::new(microseconds=-92343566, minutes=98458, weeks=7),
+    @datetime.TimeDelta(microseconds=-92343566, minutes=98458, weeks=7),
     "117 days, 8:56:27.656434",
     "datetime.timedelta(days=117, seconds=32187, microseconds=656434)",
     10140987.656434,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       seconds=8081848,
       microseconds=-18650718,
       milliseconds=-67052,
@@ -2681,7 +2629,7 @@ test "cpython: timedelta int constructor" {
     13871042.297282,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-830929,
       seconds=-9718785,
       microseconds=74957904,
@@ -2693,7 +2641,7 @@ test "cpython: timedelta int constructor" {
     -71924153829.3841,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-940680,
       seconds=-4970662,
       microseconds=-93114985,
@@ -2705,13 +2653,13 @@ test "cpython: timedelta int constructor" {
     -81666190013.42198,
   )
   check_td(
-    @datetime.TimeDelta::new(microseconds=18981824, milliseconds=65259),
+    @datetime.TimeDelta(microseconds=18981824, milliseconds=65259),
     "0:01:24.240824",
     "datetime.timedelta(seconds=84, microseconds=240824)",
     84.240824,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=253568,
       microseconds=63476171,
       minutes=-65490,
@@ -2723,7 +2671,7 @@ test "cpython: timedelta int constructor" {
     21928098663.47617,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-154644,
       microseconds=-27642134,
       milliseconds=-58484,
@@ -2736,19 +2684,19 @@ test "cpython: timedelta int constructor" {
     -13456513166.126135,
   )
   check_td(
-    @datetime.TimeDelta::new(microseconds=-75777419, weeks=641),
+    @datetime.TimeDelta(microseconds=-75777419, weeks=641),
     "4486 days, 23:58:44.222581",
     "datetime.timedelta(days=4486, seconds=86324, microseconds=222581)",
     387676724.222581,
   )
   check_td(
-    @datetime.TimeDelta::new(seconds=8366960, minutes=-49071, hours=7657),
+    @datetime.TimeDelta(seconds=8366960, minutes=-49071, hours=7657),
     "381 days, 19:18:20",
     "datetime.timedelta(days=381, seconds=69500)",
     32987900.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       seconds=9761257,
       milliseconds=-59944,
       hours=5561,
@@ -2759,13 +2707,13 @@ test "cpython: timedelta int constructor" {
     -68196802.944,
   )
   check_td(
-    @datetime.TimeDelta::new(days=-705967, microseconds=29197070, minutes=52706),
+    @datetime.TimeDelta(days=-705967, microseconds=29197070, minutes=52706),
     "-705931 days, 14:26:29.197070",
     "datetime.timedelta(days=-705931, seconds=51989, microseconds=197070)",
     -60992386410.80293,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       seconds=2453804,
       microseconds=-50007215,
       milliseconds=81994,
@@ -2775,7 +2723,7 @@ test "cpython: timedelta int constructor" {
     2453835.986785,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-38643,
       seconds=-3294532,
       microseconds=-19917122,
@@ -2787,19 +2735,19 @@ test "cpython: timedelta int constructor" {
     -3364067426.643122,
   )
   check_td(
-    @datetime.TimeDelta::new(days=18926, minutes=-86243),
+    @datetime.TimeDelta(days=18926, minutes=-86243),
     "18866 days, 2:37:00",
     "datetime.timedelta(days=18866, seconds=9420)",
     1630031820.0,
   )
   check_td(
-    @datetime.TimeDelta::new(days=441405, seconds=-2575808, milliseconds=57998),
+    @datetime.TimeDelta(days=441405, seconds=-2575808, milliseconds=57998),
     "441375 days, 4:30:49.998000",
     "datetime.timedelta(days=441375, seconds=16249, microseconds=998000)",
     38134816249.998,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-23063,
       milliseconds=-3667,
       minutes=4102,
@@ -2811,7 +2759,7 @@ test "cpython: timedelta int constructor" {
     -1502631483.667,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=477942,
       microseconds=20929309,
       milliseconds=70532,
@@ -2822,29 +2770,25 @@ test "cpython: timedelta int constructor" {
     41649206491.46131,
   )
   check_td(
-    @datetime.TimeDelta::new(milliseconds=36556, hours=6105),
+    @datetime.TimeDelta(milliseconds=36556, hours=6105),
     "254 days, 9:00:36.556000",
     "datetime.timedelta(days=254, seconds=32436, microseconds=556000)",
     21978036.556,
   )
   check_td(
-    @datetime.TimeDelta::new(days=-648481, minutes=51674, weeks=-382),
+    @datetime.TimeDelta(days=-648481, minutes=51674, weeks=-382),
     "-651120 days, 21:14:00",
     "datetime.timedelta(days=-651120, seconds=76440)",
     -56256691560.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
-      seconds=9688898,
-      microseconds=66116074,
-      minutes=47461,
-    ),
+    @datetime.TimeDelta(seconds=9688898, microseconds=66116074, minutes=47461),
     "145 days, 2:23:44.116074",
     "datetime.timedelta(days=145, seconds=8624, microseconds=116074)",
     12536624.116074,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=292958,
       seconds=831244,
       microseconds=-67022993,
@@ -2857,13 +2801,13 @@ test "cpython: timedelta int constructor" {
     25279340217.171005,
   )
   check_td(
-    @datetime.TimeDelta::new(days=351972, seconds=7194557),
+    @datetime.TimeDelta(days=351972, seconds=7194557),
     "352055 days, 6:29:17",
     "datetime.timedelta(days=352055, seconds=23357)",
     30417575357.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=688127,
       milliseconds=-73035,
       minutes=28705,
@@ -2874,7 +2818,7 @@ test "cpython: timedelta int constructor" {
     59945783026.965,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-71646,
       seconds=2059852,
       microseconds=54166857,
@@ -2886,13 +2830,13 @@ test "cpython: timedelta int constructor" {
     -6596103853.833143,
   )
   check_td(
-    @datetime.TimeDelta::new(days=-223594),
+    @datetime.TimeDelta(days=-223594),
     "-223594 days, 0:00:00",
     "datetime.timedelta(days=-223594)",
     -19318521600.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=572291,
       milliseconds=-49169,
       minutes=95163,
@@ -2903,29 +2847,25 @@ test "cpython: timedelta int constructor" {
     49089981730.831,
   )
   check_td(
-    @datetime.TimeDelta::new(seconds=1663480, minutes=77805, hours=1815),
+    @datetime.TimeDelta(seconds=1663480, minutes=77805, hours=1815),
     "148 days, 21:49:40",
     "datetime.timedelta(days=148, seconds=78580)",
     12865780.0,
   )
   check_td(
-    @datetime.TimeDelta::new(minutes=49393),
+    @datetime.TimeDelta(minutes=49393),
     "34 days, 7:13:00",
     "datetime.timedelta(days=34, seconds=25980)",
     2963580.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
-      seconds=2030029,
-      microseconds=56615952,
-      hours=-7649,
-    ),
+    @datetime.TimeDelta(seconds=2030029, microseconds=56615952, hours=-7649),
     "-296 days, 18:54:45.615952",
     "datetime.timedelta(days=-296, seconds=68085, microseconds=615952)",
     -25506314.384048,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=412535,
       microseconds=-11275355,
       milliseconds=-30821,
@@ -2937,40 +2877,31 @@ test "cpython: timedelta int constructor" {
     35384208677.90365,
   )
   check_td(
-    @datetime.TimeDelta::new(seconds=-659673, weeks=-376),
+    @datetime.TimeDelta(seconds=-659673, weeks=-376),
     "-2640 days, 8:45:27",
     "datetime.timedelta(days=-2640, seconds=31527)",
     -228064473.0,
   )
   check_td(
-    @datetime.TimeDelta::new(seconds=5136515, microseconds=-64246513),
+    @datetime.TimeDelta(seconds=5136515, microseconds=-64246513),
     "59 days, 10:47:30.753487",
     "datetime.timedelta(days=59, seconds=38850, microseconds=753487)",
     5136450.753487,
   )
   check_td(
-    @datetime.TimeDelta::new(
-      seconds=9833895,
-      microseconds=-76699901,
-      hours=9961,
-    ),
+    @datetime.TimeDelta(seconds=9833895, microseconds=-76699901, hours=9961),
     "528 days, 20:36:58.300099",
     "datetime.timedelta(days=528, seconds=74218, microseconds=300099)",
     45693418.300099,
   )
   check_td(
-    @datetime.TimeDelta::new(
-      days=-628744,
-      seconds=7477308,
-      minutes=34373,
-      weeks=753,
-    ),
+    @datetime.TimeDelta(days=-628744, seconds=7477308, minutes=34373, weeks=753),
     "-623363 days, 9:54:48",
     "datetime.timedelta(days=-623363, seconds=35688)",
     -53858527512.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-562478,
       seconds=4814466,
       microseconds=36624305,
@@ -2982,13 +2913,13 @@ test "cpython: timedelta int constructor" {
     -48039678377.375694,
   )
   check_td(
-    @datetime.TimeDelta::new(days=325285, hours=6173, weeks=106),
+    @datetime.TimeDelta(days=325285, hours=6173, weeks=106),
     "326284 days, 5:00:00",
     "datetime.timedelta(days=326284, seconds=18000)",
     28190955600.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-434855,
       seconds=8667777,
       microseconds=-33475332,
@@ -2999,13 +2930,13 @@ test "cpython: timedelta int constructor" {
     -37562804261.84033,
   )
   check_td(
-    @datetime.TimeDelta::new(microseconds=-97722610, hours=-5753, weeks=-847),
+    @datetime.TimeDelta(microseconds=-97722610, hours=-5753, weeks=-847),
     "-6169 days, 6:58:22.277390",
     "datetime.timedelta(days=-6169, seconds=25102, microseconds=277390)",
     -532976497.72261,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=239357,
       seconds=9013182,
       microseconds=-5341809,
@@ -3016,13 +2947,13 @@ test "cpython: timedelta int constructor" {
     20651960376.65819,
   )
   check_td(
-    @datetime.TimeDelta::new(seconds=-5671556, minutes=-77647, hours=149),
+    @datetime.TimeDelta(seconds=-5671556, minutes=-77647, hours=149),
     "-114 days, 15:27:04",
     "datetime.timedelta(days=-114, seconds=55624)",
     -9793976.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       microseconds=-56082672,
       milliseconds=-52613,
       minutes=-97665,
@@ -3032,19 +2963,19 @@ test "cpython: timedelta int constructor" {
     -5860008.695672,
   )
   check_td(
-    @datetime.TimeDelta::new(days=-386042, milliseconds=7604, weeks=428),
+    @datetime.TimeDelta(days=-386042, milliseconds=7604, weeks=428),
     "-383046 days, 0:00:07.604000",
     "datetime.timedelta(days=-383046, seconds=7, microseconds=604000)",
     -33095174392.396,
   )
   check_td(
-    @datetime.TimeDelta::new(seconds=441949, weeks=454),
+    @datetime.TimeDelta(seconds=441949, weeks=454),
     "3183 days, 2:45:49",
     "datetime.timedelta(days=3183, seconds=9949)",
     275021149.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-675192,
       milliseconds=-4341,
       minutes=-79198,
@@ -3055,13 +2986,13 @@ test "cpython: timedelta int constructor" {
     -58027449484.341,
   )
   check_td(
-    @datetime.TimeDelta::new(milliseconds=15980, minutes=39552, hours=-7888),
+    @datetime.TimeDelta(milliseconds=15980, minutes=39552, hours=-7888),
     "-302 days, 19:12:15.980000",
     "datetime.timedelta(days=-302, seconds=69135, microseconds=980000)",
     -26023664.02,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       seconds=-9821870,
       microseconds=-66312500,
       milliseconds=5919,
@@ -3072,7 +3003,7 @@ test "cpython: timedelta int constructor" {
     8667669.6065,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       seconds=9105636,
       microseconds=-82558332,
       minutes=-73731,
@@ -3084,7 +3015,7 @@ test "cpython: timedelta int constructor" {
     -66659506.558332,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=560818,
       seconds=4891731,
       microseconds=-17556633,
@@ -3096,7 +3027,7 @@ test "cpython: timedelta int constructor" {
     48475306155.10737,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-106396,
       milliseconds=-66651,
       hours=-931,
@@ -3107,7 +3038,7 @@ test "cpython: timedelta int constructor" {
     -9108270066.651,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       microseconds=97679533,
       milliseconds=50905,
       hours=-9521,
@@ -3118,23 +3049,19 @@ test "cpython: timedelta int constructor" {
     95151748.584533,
   )
   check_td(
-    @datetime.TimeDelta::new(days=80611, minutes=-12118),
+    @datetime.TimeDelta(days=80611, minutes=-12118),
     "80602 days, 14:02:00",
     "datetime.timedelta(days=80602, seconds=50520)",
     6964063320.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
-      days=322586,
-      seconds=4239353,
-      microseconds=-85997511,
-    ),
+    @datetime.TimeDelta(days=322586, seconds=4239353, microseconds=-85997511),
     "322635 days, 1:34:27.002489",
     "datetime.timedelta(days=322635, seconds=5667, microseconds=2489)",
     27875669667.002487,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       microseconds=-76020807,
       milliseconds=62785,
       minutes=95090,
@@ -3146,19 +3073,19 @@ test "cpython: timedelta int constructor" {
     -365069413.235807,
   )
   check_td(
-    @datetime.TimeDelta::new(days=-801060, microseconds=-5290967, hours=4910),
+    @datetime.TimeDelta(days=-801060, microseconds=-5290967, hours=4910),
     "-800856 days, 13:59:54.709033",
     "datetime.timedelta(days=-800856, seconds=50394, microseconds=709033)",
     -69193908005.29097,
   )
   check_td(
-    @datetime.TimeDelta::new(milliseconds=-23195, minutes=-45336, hours=-8596),
+    @datetime.TimeDelta(milliseconds=-23195, minutes=-45336, hours=-8596),
     "-390 days, 8:23:36.805000",
     "datetime.timedelta(days=-390, seconds=30216, microseconds=805000)",
     -33665783.195,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=350421,
       microseconds=-61841894,
       milliseconds=-11714,
@@ -3170,13 +3097,13 @@ test "cpython: timedelta int constructor" {
     30251286526.444107,
   )
   check_td(
-    @datetime.TimeDelta::new(milliseconds=57975, minutes=49128, weeks=971),
+    @datetime.TimeDelta(milliseconds=57975, minutes=49128, weeks=971),
     "6831 days, 2:48:57.975000",
     "datetime.timedelta(days=6831, seconds=10137, microseconds=975000)",
     590208537.975,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-908385,
       seconds=-280695,
       microseconds=-76042881,
@@ -3188,13 +3115,13 @@ test "cpython: timedelta int constructor" {
     -78025366411.04288,
   )
   check_td(
-    @datetime.TimeDelta::new(microseconds=53964191, milliseconds=53247),
+    @datetime.TimeDelta(microseconds=53964191, milliseconds=53247),
     "0:01:47.211191",
     "datetime.timedelta(seconds=107, microseconds=211191)",
     107.211191,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       seconds=-2803753,
       microseconds=-32878502,
       milliseconds=13640,
@@ -3207,7 +3134,7 @@ test "cpython: timedelta int constructor" {
     -284006912.238502,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=650696,
       seconds=-4509313,
       microseconds=22495680,
@@ -3219,7 +3146,7 @@ test "cpython: timedelta int constructor" {
     55687029873.91468,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=49905,
       seconds=6266215,
       microseconds=10829508,
@@ -3231,43 +3158,43 @@ test "cpython: timedelta int constructor" {
     4591242485.829508,
   )
   check_td(
-    @datetime.TimeDelta::new(milliseconds=-93979, hours=4674, weeks=64),
+    @datetime.TimeDelta(milliseconds=-93979, hours=4674, weeks=64),
     "642 days, 17:58:26.021000",
     "datetime.timedelta(days=642, seconds=64706, microseconds=21000)",
     55533506.021,
   )
   check_td(
-    @datetime.TimeDelta::new(days=-585823, microseconds=41335383, minutes=3125),
+    @datetime.TimeDelta(days=-585823, microseconds=41335383, minutes=3125),
     "-585821 days, 4:05:41.335383",
     "datetime.timedelta(days=-585821, seconds=14741, microseconds=335383)",
     -50614919658.66462,
   )
   check_td(
-    @datetime.TimeDelta::new(minutes=72299, hours=4160, weeks=-756),
+    @datetime.TimeDelta(minutes=72299, hours=4160, weeks=-756),
     "-5069 days, 12:59:00",
     "datetime.timedelta(days=-5069, seconds=46740)",
     -437914860.0,
   )
   check_td(
-    @datetime.TimeDelta::new(microseconds=31639581, hours=8585),
+    @datetime.TimeDelta(microseconds=31639581, hours=8585),
     "357 days, 17:00:31.639581",
     "datetime.timedelta(days=357, seconds=61231, microseconds=639581)",
     30906031.639581,
   )
   check_td(
-    @datetime.TimeDelta::new(microseconds=80851974, minutes=-10253, hours=2182),
+    @datetime.TimeDelta(microseconds=80851974, minutes=-10253, hours=2182),
     "83 days, 19:08:20.851974",
     "datetime.timedelta(days=83, seconds=68900, microseconds=851974)",
     7240100.851974,
   )
   check_td(
-    @datetime.TimeDelta::new(days=-779019),
+    @datetime.TimeDelta(days=-779019),
     "-779019 days, 0:00:00",
     "datetime.timedelta(days=-779019)",
     -67307241600.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=47686,
       seconds=7285717,
       microseconds=-83565501,
@@ -3280,13 +3207,13 @@ test "cpython: timedelta int constructor" {
     3575770813.209499,
   )
   check_td(
-    @datetime.TimeDelta::new(seconds=9964042, minutes=-74959, hours=-2843),
+    @datetime.TimeDelta(seconds=9964042, minutes=-74959, hours=-2843),
     "-56 days, 19:28:22",
     "datetime.timedelta(days=-56, seconds=70102)",
     -4768298.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-136329,
       seconds=2963250,
       microseconds=53259135,
@@ -3298,13 +3225,13 @@ test "cpython: timedelta int constructor" {
     -11781470544.754866,
   )
   check_td(
-    @datetime.TimeDelta::new(milliseconds=-14044, minutes=-96571, hours=6616),
+    @datetime.TimeDelta(milliseconds=-14044, minutes=-96571, hours=6616),
     "208 days, 14:28:45.956000",
     "datetime.timedelta(days=208, seconds=52125, microseconds=956000)",
     18023325.956,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       microseconds=55193893,
       milliseconds=-94119,
       minutes=-57982,
@@ -3316,7 +3243,7 @@ test "cpython: timedelta int constructor" {
     363649041.074893,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       seconds=5380533,
       microseconds=85544754,
       minutes=10611,
@@ -3327,7 +3254,7 @@ test "cpython: timedelta int constructor" {
     21050878.544754,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=562293,
       seconds=-6925904,
       microseconds=-96700144,
@@ -3339,7 +3266,7 @@ test "cpython: timedelta int constructor" {
     48575842543.414856,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=737369,
       seconds=1568744,
       milliseconds=54153,
@@ -3350,7 +3277,7 @@ test "cpython: timedelta int constructor" {
     63715161218.153,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-645148,
       microseconds=-97595998,
       milliseconds=-63197,
@@ -3361,13 +3288,13 @@ test "cpython: timedelta int constructor" {
     -55256342560.793,
   )
   check_td(
-    @datetime.TimeDelta::new(days=467559, milliseconds=-31999, minutes=-22205),
+    @datetime.TimeDelta(days=467559, milliseconds=-31999, minutes=-22205),
     "467543 days, 13:54:28.001000",
     "datetime.timedelta(days=467543, seconds=50068, microseconds=1000)",
     40395765268.001,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       seconds=4955018,
       microseconds=-41706982,
       minutes=-41688,
@@ -3379,47 +3306,43 @@ test "cpython: timedelta int constructor" {
     -242742303.706982,
   )
   check_td(
-    @datetime.TimeDelta::new(days=-323734, weeks=549),
+    @datetime.TimeDelta(days=-323734, weeks=549),
     "-319891 days, 0:00:00",
     "datetime.timedelta(days=-319891)",
     -27638582400.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
-      microseconds=-3524185,
-      milliseconds=83881,
-      hours=-7526,
-    ),
+    @datetime.TimeDelta(microseconds=-3524185, milliseconds=83881, hours=-7526),
     "-314 days, 10:01:20.356815",
     "datetime.timedelta(days=-314, seconds=36080, microseconds=356815)",
     -27093519.643185,
   )
   check_td(
-    @datetime.TimeDelta::new(seconds=-7349182, microseconds=54433085, weeks=469),
+    @datetime.TimeDelta(seconds=-7349182, microseconds=54433085, weeks=469),
     "3197 days, 22:34:32.433085",
     "datetime.timedelta(days=3197, seconds=81272, microseconds=433085)",
     276302072.433085,
   )
   check_td(
-    @datetime.TimeDelta::new(days=760587, weeks=-232),
+    @datetime.TimeDelta(days=760587, weeks=-232),
     "758963 days, 0:00:00",
     "datetime.timedelta(days=758963)",
     65574403200.0,
   )
   check_td(
-    @datetime.TimeDelta::new(microseconds=-75967098, minutes=-46556, weeks=488),
+    @datetime.TimeDelta(microseconds=-75967098, minutes=-46556, weeks=488),
     "3383 days, 16:02:44.032902",
     "datetime.timedelta(days=3383, seconds=57764, microseconds=32902)",
     292348964.032902,
   )
   check_td(
-    @datetime.TimeDelta::new(microseconds=66418511, minutes=-33574, weeks=-983),
+    @datetime.TimeDelta(microseconds=66418511, minutes=-33574, weeks=-983),
     "-6905 days, 16:27:06.418511",
     "datetime.timedelta(days=-6905, seconds=59226, microseconds=418511)",
     -596532773.581489,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=726316,
       seconds=-8695162,
       microseconds=30788059,
@@ -3432,7 +3355,7 @@ test "cpython: timedelta int constructor" {
     63346713428.788055,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       seconds=-9289527,
       microseconds=-18032979,
       minutes=-41807,
@@ -3443,25 +3366,25 @@ test "cpython: timedelta int constructor" {
     123072434.967021,
   )
   check_td(
-    @datetime.TimeDelta::new(weeks=-537),
+    @datetime.TimeDelta(weeks=-537),
     "-3759 days, 0:00:00",
     "datetime.timedelta(days=-3759)",
     -324777600.0,
   )
   check_td(
-    @datetime.TimeDelta::new(seconds=-4752688, hours=-1285, weeks=240),
+    @datetime.TimeDelta(seconds=-4752688, hours=-1285, weeks=240),
     "1571 days, 10:48:32",
     "datetime.timedelta(days=1571, seconds=38912)",
     135773312.0,
   )
   check_td(
-    @datetime.TimeDelta::new(days=301041, hours=-9686, weeks=338),
+    @datetime.TimeDelta(days=301041, hours=-9686, weeks=338),
     "303003 days, 10:00:00",
     "datetime.timedelta(days=303003, seconds=36000)",
     26179495200.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-133686,
       microseconds=-31207130,
       minutes=-13108,
@@ -3472,25 +3395,25 @@ test "cpython: timedelta int constructor" {
     -11188981711.20713,
   )
   check_td(
-    @datetime.TimeDelta::new(seconds=-571988, minutes=-34932),
+    @datetime.TimeDelta(seconds=-571988, minutes=-34932),
     "-31 days, 2:54:52",
     "datetime.timedelta(days=-31, seconds=10492)",
     -2667908.0,
   )
   check_td(
-    @datetime.TimeDelta::new(seconds=-8298534, milliseconds=469, hours=310),
+    @datetime.TimeDelta(seconds=-8298534, milliseconds=469, hours=310),
     "-84 days, 20:51:06.469000",
     "datetime.timedelta(days=-84, seconds=75066, microseconds=469000)",
     -7182533.531,
   )
   check_td(
-    @datetime.TimeDelta::new(milliseconds=-8648, weeks=196),
+    @datetime.TimeDelta(milliseconds=-8648, weeks=196),
     "1371 days, 23:59:51.352000",
     "datetime.timedelta(days=1371, seconds=86391, microseconds=352000)",
     118540791.352,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       seconds=-5867459,
       microseconds=-89586182,
       minutes=27667,
@@ -3501,25 +3424,25 @@ test "cpython: timedelta int constructor" {
     -240079528.586182,
   )
   check_td(
-    @datetime.TimeDelta::new(seconds=-4108034),
+    @datetime.TimeDelta(seconds=-4108034),
     "-48 days, 10:52:46",
     "datetime.timedelta(days=-48, seconds=39166)",
     -4108034.0,
   )
   check_td(
-    @datetime.TimeDelta::new(seconds=-6636232, milliseconds=-24686, hours=2325),
+    @datetime.TimeDelta(seconds=-6636232, milliseconds=-24686, hours=2325),
     "20 days, 1:35:43.314000",
     "datetime.timedelta(days=20, seconds=5743, microseconds=314000)",
     1733743.314,
   )
   check_td(
-    @datetime.TimeDelta::new(days=-276812, milliseconds=85940),
+    @datetime.TimeDelta(days=-276812, milliseconds=85940),
     "-276812 days, 0:01:25.940000",
     "datetime.timedelta(days=-276812, seconds=85, microseconds=940000)",
     -23916556714.06,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       seconds=-8946621,
       microseconds=7630120,
       milliseconds=69086,
@@ -3531,13 +3454,13 @@ test "cpython: timedelta int constructor" {
     -20360584.28388,
   )
   check_td(
-    @datetime.TimeDelta::new(seconds=188710, milliseconds=63309, hours=-313),
+    @datetime.TimeDelta(seconds=188710, milliseconds=63309, hours=-313),
     "-11 days, 3:26:13.309000",
     "datetime.timedelta(days=-11, seconds=12373, microseconds=309000)",
     -938026.691,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-258515,
       seconds=2892465,
       milliseconds=14562,
@@ -3548,46 +3471,37 @@ test "cpython: timedelta int constructor" {
     -21907024320.438,
   )
   check_td(
-    @datetime.TimeDelta::new(minutes=-92193, hours=-5880, weeks=700),
+    @datetime.TimeDelta(minutes=-92193, hours=-5880, weeks=700),
     "4590 days, 23:27:00",
     "datetime.timedelta(days=4590, seconds=84420)",
     396660420.0,
   )
   check_td(
-    @datetime.TimeDelta::new(days=-5478, seconds=-1322455, milliseconds=-36529),
+    @datetime.TimeDelta(days=-5478, seconds=-1322455, milliseconds=-36529),
     "-5494 days, 16:38:28.471000",
     "datetime.timedelta(days=-5494, seconds=59908, microseconds=471000)",
     -474621691.529,
   )
   check_td(
-    @datetime.TimeDelta::new(
-      days=-382655,
-      seconds=229546,
-      hours=1386,
-      weeks=288,
-    ),
+    @datetime.TimeDelta(days=-382655, seconds=229546, hours=1386, weeks=288),
     "-380579 days, 9:45:46",
     "datetime.timedelta(days=-380579, seconds=35146)",
     -32881990454.0,
   )
   check_td(
-    @datetime.TimeDelta::new(seconds=-9550228, milliseconds=4715, hours=1597),
+    @datetime.TimeDelta(seconds=-9550228, milliseconds=4715, hours=1597),
     "-44 days, 0:09:36.715000",
     "datetime.timedelta(days=-44, seconds=576, microseconds=715000)",
     -3801023.285,
   )
   check_td(
-    @datetime.TimeDelta::new(
-      microseconds=-21732555,
-      milliseconds=-50598,
-      weeks=-870,
-    ),
+    @datetime.TimeDelta(microseconds=-21732555, milliseconds=-50598, weeks=-870),
     "-6091 days, 23:58:47.669445",
     "datetime.timedelta(days=-6091, seconds=86327, microseconds=669445)",
     -526176072.330555,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-294312,
       microseconds=-5939500,
       minutes=98544,
@@ -3598,19 +3512,19 @@ test "cpython: timedelta int constructor" {
     -25426694165.9395,
   )
   check_td(
-    @datetime.TimeDelta::new(days=12227, seconds=9326044),
+    @datetime.TimeDelta(days=12227, seconds=9326044),
     "12334 days, 22:34:04",
     "datetime.timedelta(days=12334, seconds=81244)",
     1065738844.0,
   )
   check_td(
-    @datetime.TimeDelta::new(days=-318450, milliseconds=57915, weeks=548),
+    @datetime.TimeDelta(days=-318450, milliseconds=57915, weeks=548),
     "-314614 days, 0:00:57.915000",
     "datetime.timedelta(days=-314614, seconds=57, microseconds=915000)",
     -27182649542.085,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-78705,
       seconds=-5294265,
       microseconds=33943247,
@@ -3621,19 +3535,19 @@ test "cpython: timedelta int constructor" {
     -6805406220.937753,
   )
   check_td(
-    @datetime.TimeDelta::new(days=408236, milliseconds=-65335, minutes=-50620),
+    @datetime.TimeDelta(days=408236, milliseconds=-65335, minutes=-50620),
     "408200 days, 20:18:54.665000",
     "datetime.timedelta(days=408200, seconds=73134, microseconds=665000)",
     35268553134.665,
   )
   check_td(
-    @datetime.TimeDelta::new(milliseconds=-92912),
+    @datetime.TimeDelta(milliseconds=-92912),
     "-1 day, 23:58:27.088000",
     "datetime.timedelta(days=-1, seconds=86307, microseconds=88000)",
     -92.912,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=-608401,
       seconds=-9335624,
       milliseconds=23184,
@@ -3645,13 +3559,13 @@ test "cpython: timedelta int constructor" {
     -52345871600.816,
   )
   check_td(
-    @datetime.TimeDelta::new(days=17395, seconds=-5987637, minutes=-95754),
+    @datetime.TimeDelta(days=17395, seconds=-5987637, minutes=-95754),
     "17259 days, 4:52:03",
     "datetime.timedelta(days=17259, seconds=17523)",
     1491195123.0,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       days=694187,
       microseconds=-48128494,
       milliseconds=4491,
@@ -3664,7 +3578,7 @@ test "cpython: timedelta int constructor" {
     60044982376.3625,
   )
   check_td(
-    @datetime.TimeDelta::new(
+    @datetime.TimeDelta(
       microseconds=4567776,
       milliseconds=90892,
       minutes=94627,
@@ -3675,18 +3589,13 @@ test "cpython: timedelta int constructor" {
     -370507884.540224,
   )
   check_td(
-    @datetime.TimeDelta::new(milliseconds=-36346, minutes=63887, hours=-8973),
+    @datetime.TimeDelta(milliseconds=-36346, minutes=63887, hours=-8973),
     "-330 days, 11:46:23.654000",
     "datetime.timedelta(days=-330, seconds=42383, microseconds=654000)",
     -28469616.346,
   )
   check_td(
-    @datetime.TimeDelta::new(
-      days=-954577,
-      minutes=-93578,
-      hours=-3650,
-      weeks=470,
-    ),
+    @datetime.TimeDelta(days=-954577, minutes=-93578, hours=-3650, weeks=470),
     "-951505 days, 22:22:00",
     "datetime.timedelta(days=-951505, seconds=80520)",
     -82209951480.0,
@@ -16869,7 +16778,7 @@ test "cpython: timedelta float constructor" {
 ///|
 test "cpython: datetime + timedelta" {
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       459,
       12,
       3,
@@ -16878,11 +16787,11 @@ test "cpython: datetime + timedelta" {
       second=4,
       microsecond=748537,
     ),
-    @datetime.TimeDelta::new(days=-2046, seconds=20701, microseconds=804618),
+    @datetime.TimeDelta(days=-2046, seconds=20701, microseconds=804618),
     Some("0454-04-27 08:12:06.553155"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3406,
       6,
       20,
@@ -16891,11 +16800,11 @@ test "cpython: datetime + timedelta" {
       second=36,
       microsecond=612009,
     ),
-    @datetime.TimeDelta::new(days=-4199, seconds=44533, microseconds=234288),
+    @datetime.TimeDelta(days=-4199, seconds=44533, microseconds=234288),
     Some("3394-12-20 16:46:49.846297"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5926,
       3,
       28,
@@ -16904,11 +16813,11 @@ test "cpython: datetime + timedelta" {
       second=52,
       microsecond=388196,
     ),
-    @datetime.TimeDelta::new(days=2278, seconds=35512, microseconds=636894),
+    @datetime.TimeDelta(days=2278, seconds=35512, microseconds=636894),
     Some("5932-06-22 22:00:45.025090"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2410,
       10,
       23,
@@ -16917,11 +16826,11 @@ test "cpython: datetime + timedelta" {
       second=20,
       microsecond=823536,
     ),
-    @datetime.TimeDelta::new(days=3387, seconds=38754, microseconds=526854),
+    @datetime.TimeDelta(days=3387, seconds=38754, microseconds=526854),
     Some("2420-01-31 17:59:15.350390"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9166,
       10,
       1,
@@ -16930,11 +16839,11 @@ test "cpython: datetime + timedelta" {
       second=10,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-713, seconds=47996, microseconds=223215),
+    @datetime.TimeDelta(days=-713, seconds=47996, microseconds=223215),
     Some("9164-10-19 08:03:06.223215"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7895,
       2,
       20,
@@ -16943,24 +16852,16 @@ test "cpython: datetime + timedelta" {
       second=15,
       microsecond=191358,
     ),
-    @datetime.TimeDelta::new(days=-4156, seconds=73201, microseconds=645057),
+    @datetime.TimeDelta(days=-4156, seconds=73201, microseconds=645057),
     Some("7883-10-06 09:15:16.836415"),
   )
   check_add(
-    @datetime.DateTime::new(
-      6687,
-      12,
-      3,
-      hour=4,
-      minute=56,
-      second=30,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-2356, seconds=40120, microseconds=985789),
+    @datetime.DateTime(6687, 12, 3, hour=4, minute=56, second=30, microsecond=0),
+    @datetime.TimeDelta(days=-2356, seconds=40120, microseconds=985789),
     Some("6681-06-21 16:05:10.985789"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7808,
       11,
       19,
@@ -16969,24 +16870,16 @@ test "cpython: datetime + timedelta" {
       second=29,
       microsecond=46189,
     ),
-    @datetime.TimeDelta::new(days=3022, seconds=71162, microseconds=837797),
+    @datetime.TimeDelta(days=3022, seconds=71162, microseconds=837797),
     Some("7817-02-28 05:26:31.883986"),
   )
   check_add(
-    @datetime.DateTime::new(
-      4072,
-      6,
-      9,
-      hour=20,
-      minute=18,
-      second=58,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-146, seconds=65215, microseconds=919328),
+    @datetime.DateTime(4072, 6, 9, hour=20, minute=18, second=58, microsecond=0),
+    @datetime.TimeDelta(days=-146, seconds=65215, microseconds=919328),
     Some("4072-01-16 14:25:53.919328"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4311,
       11,
       25,
@@ -16995,24 +16888,16 @@ test "cpython: datetime + timedelta" {
       second=33,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-330, seconds=70880, microseconds=569433),
+    @datetime.TimeDelta(days=-330, seconds=70880, microseconds=569433),
     Some("4310-12-31 11:56:53.569433"),
   )
   check_add(
-    @datetime.DateTime::new(
-      2725,
-      7,
-      17,
-      hour=9,
-      minute=13,
-      second=1,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=2533, seconds=84219, microseconds=762681),
+    @datetime.DateTime(2725, 7, 17, hour=9, minute=13, second=1, microsecond=0),
+    @datetime.TimeDelta(days=2533, seconds=84219, microseconds=762681),
     Some("2732-06-24 08:36:40.762681"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1344,
       9,
       24,
@@ -17021,11 +16906,11 @@ test "cpython: datetime + timedelta" {
       second=37,
       microsecond=747700,
     ),
-    @datetime.TimeDelta::new(days=2385, seconds=37901, microseconds=165179),
+    @datetime.TimeDelta(days=2385, seconds=37901, microseconds=165179),
     Some("1351-04-07 00:55:18.912879"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1476,
       7,
       17,
@@ -17034,11 +16919,11 @@ test "cpython: datetime + timedelta" {
       second=46,
       microsecond=948986,
     ),
-    @datetime.TimeDelta::new(days=1927, seconds=10217, microseconds=784128),
+    @datetime.TimeDelta(days=1927, seconds=10217, microseconds=784128),
     Some("1481-10-26 22:37:04.733114"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8090,
       8,
       20,
@@ -17047,11 +16932,11 @@ test "cpython: datetime + timedelta" {
       second=47,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-3797, seconds=23643, microseconds=151849),
+    @datetime.TimeDelta(days=-3797, seconds=23643, microseconds=151849),
     Some("8080-03-29 01:57:50.151849"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1903,
       1,
       18,
@@ -17060,24 +16945,16 @@ test "cpython: datetime + timedelta" {
       second=59,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-2971, seconds=56357, microseconds=34646),
+    @datetime.TimeDelta(days=-2971, seconds=56357, microseconds=34646),
     Some("1894-11-30 06:05:16.034646"),
   )
   check_add(
-    @datetime.DateTime::new(
-      6693,
-      12,
-      30,
-      hour=7,
-      minute=29,
-      second=0,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=165, seconds=45483, microseconds=682773),
+    @datetime.DateTime(6693, 12, 30, hour=7, minute=29, second=0, microsecond=0),
+    @datetime.TimeDelta(days=165, seconds=45483, microseconds=682773),
     Some("6694-06-13 20:07:03.682773"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4792,
       3,
       14,
@@ -17086,37 +16963,21 @@ test "cpython: datetime + timedelta" {
       second=53,
       microsecond=572715,
     ),
-    @datetime.TimeDelta::new(days=-4441, seconds=39893, microseconds=453294),
+    @datetime.TimeDelta(days=-4441, seconds=39893, microseconds=453294),
     Some("4780-01-16 17:57:47.026009"),
   )
   check_add(
-    @datetime.DateTime::new(
-      9960,
-      1,
-      1,
-      hour=15,
-      minute=5,
-      second=3,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-3480, seconds=33549, microseconds=523168),
+    @datetime.DateTime(9960, 1, 1, hour=15, minute=5, second=3, microsecond=0),
+    @datetime.TimeDelta(days=-3480, seconds=33549, microseconds=523168),
     Some("9950-06-23 00:24:12.523168"),
   )
   check_add(
-    @datetime.DateTime::new(
-      9384,
-      9,
-      20,
-      hour=1,
-      minute=17,
-      second=38,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-2162, seconds=7500, microseconds=958033),
+    @datetime.DateTime(9384, 9, 20, hour=1, minute=17, second=38, microsecond=0),
+    @datetime.TimeDelta(days=-2162, seconds=7500, microseconds=958033),
     Some("9378-10-20 03:22:38.958033"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1268,
       1,
       26,
@@ -17125,11 +16986,11 @@ test "cpython: datetime + timedelta" {
       second=26,
       microsecond=449559,
     ),
-    @datetime.TimeDelta::new(days=4289, seconds=5311, microseconds=600106),
+    @datetime.TimeDelta(days=4289, seconds=5311, microseconds=600106),
     Some("1279-10-24 10:41:58.049665"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2806,
       1,
       16,
@@ -17138,11 +16999,11 @@ test "cpython: datetime + timedelta" {
       second=55,
       microsecond=734902,
     ),
-    @datetime.TimeDelta::new(days=342, seconds=21616, microseconds=582929),
+    @datetime.TimeDelta(days=342, seconds=21616, microseconds=582929),
     Some("2806-12-24 18:45:12.317831"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1309,
       4,
       10,
@@ -17151,24 +17012,16 @@ test "cpython: datetime + timedelta" {
       second=56,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=3498, seconds=67953, microseconds=791734),
+    @datetime.TimeDelta(days=3498, seconds=67953, microseconds=791734),
     Some("1318-11-08 09:40:29.791734"),
   )
   check_add(
-    @datetime.DateTime::new(
-      9213,
-      11,
-      14,
-      hour=6,
-      minute=1,
-      second=23,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-3250, seconds=13365, microseconds=413746),
+    @datetime.DateTime(9213, 11, 14, hour=6, minute=1, second=23, microsecond=0),
+    @datetime.TimeDelta(days=-3250, seconds=13365, microseconds=413746),
     Some("9204-12-21 09:44:08.413746"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5210,
       10,
       10,
@@ -17177,11 +17030,11 @@ test "cpython: datetime + timedelta" {
       second=38,
       microsecond=459853,
     ),
-    @datetime.TimeDelta::new(days=-2793, seconds=2326, microseconds=204800),
+    @datetime.TimeDelta(days=-2793, seconds=2326, microseconds=204800),
     Some("5203-02-16 15:43:24.664653"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8227,
       1,
       31,
@@ -17190,11 +17043,11 @@ test "cpython: datetime + timedelta" {
       second=33,
       microsecond=526223,
     ),
-    @datetime.TimeDelta::new(days=4009, seconds=54650, microseconds=570529),
+    @datetime.TimeDelta(days=4009, seconds=54650, microseconds=570529),
     Some("8238-01-22 21:00:24.096752"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2035,
       8,
       23,
@@ -17203,24 +17056,16 @@ test "cpython: datetime + timedelta" {
       second=13,
       microsecond=910180,
     ),
-    @datetime.TimeDelta::new(days=2671, seconds=42013, microseconds=823603),
+    @datetime.TimeDelta(days=2671, seconds=42013, microseconds=823603),
     Some("2042-12-16 05:17:27.733783"),
   )
   check_add(
-    @datetime.DateTime::new(
-      1987,
-      3,
-      25,
-      hour=7,
-      minute=32,
-      second=22,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=852, seconds=68224, microseconds=224586),
+    @datetime.DateTime(1987, 3, 25, hour=7, minute=32, second=22, microsecond=0),
+    @datetime.TimeDelta(days=852, seconds=68224, microseconds=224586),
     Some("1989-07-25 02:29:26.224586"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3223,
       11,
       17,
@@ -17229,11 +17074,11 @@ test "cpython: datetime + timedelta" {
       second=39,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-857, seconds=69912, microseconds=558820),
+    @datetime.TimeDelta(days=-857, seconds=69912, microseconds=558820),
     Some("3221-07-14 00:09:51.558820"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1969,
       4,
       25,
@@ -17242,24 +17087,16 @@ test "cpython: datetime + timedelta" {
       second=19,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-1790, seconds=74297, microseconds=875473),
+    @datetime.TimeDelta(days=-1790, seconds=74297, microseconds=875473),
     Some("1964-06-01 12:16:36.875473"),
   )
   check_add(
-    @datetime.DateTime::new(
-      4336,
-      2,
-      1,
-      hour=5,
-      minute=8,
-      second=27,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-1848, seconds=3040, microseconds=435331),
+    @datetime.DateTime(4336, 2, 1, hour=5, minute=8, second=27, microsecond=0),
+    @datetime.TimeDelta(days=-1848, seconds=3040, microseconds=435331),
     Some("4331-01-10 05:59:07.435331"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9126,
       3,
       25,
@@ -17268,11 +17105,11 @@ test "cpython: datetime + timedelta" {
       second=18,
       microsecond=437701,
     ),
-    @datetime.TimeDelta::new(days=3358, seconds=83297, microseconds=282638),
+    @datetime.TimeDelta(days=3358, seconds=83297, microseconds=282638),
     Some("9135-06-05 19:01:35.720339"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1765,
       11,
       18,
@@ -17281,24 +17118,16 @@ test "cpython: datetime + timedelta" {
       second=11,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-4499, seconds=60105, microseconds=975295),
+    @datetime.TimeDelta(days=-4499, seconds=60105, microseconds=975295),
     Some("1753-07-25 21:19:56.975295"),
   )
   check_add(
-    @datetime.DateTime::new(
-      7780,
-      3,
-      16,
-      hour=3,
-      minute=43,
-      second=38,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=4780, seconds=77770, microseconds=773396),
+    @datetime.DateTime(7780, 3, 16, hour=3, minute=43, second=38, microsecond=0),
+    @datetime.TimeDelta(days=4780, seconds=77770, microseconds=773396),
     Some("7793-04-18 01:19:48.773396"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2623,
       11,
       2,
@@ -17307,11 +17136,11 @@ test "cpython: datetime + timedelta" {
       second=44,
       microsecond=572995,
     ),
-    @datetime.TimeDelta::new(days=123, seconds=51646, microseconds=93873),
+    @datetime.TimeDelta(days=123, seconds=51646, microseconds=93873),
     Some("2624-03-04 16:05:30.666868"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7514,
       4,
       15,
@@ -17320,11 +17149,11 @@ test "cpython: datetime + timedelta" {
       second=0,
       microsecond=954726,
     ),
-    @datetime.TimeDelta::new(days=-3948, seconds=80744, microseconds=443086),
+    @datetime.TimeDelta(days=-3948, seconds=80744, microseconds=443086),
     Some("7503-06-25 06:37:45.397812"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1440,
       3,
       1,
@@ -17333,11 +17162,11 @@ test "cpython: datetime + timedelta" {
       second=42,
       microsecond=124818,
     ),
-    @datetime.TimeDelta::new(days=4990, seconds=52400, microseconds=992786),
+    @datetime.TimeDelta(days=4990, seconds=52400, microseconds=992786),
     Some("1453-10-30 06:39:03.117604"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1946,
       8,
       1,
@@ -17346,11 +17175,11 @@ test "cpython: datetime + timedelta" {
       second=54,
       microsecond=62161,
     ),
-    @datetime.TimeDelta::new(days=825, seconds=76251, microseconds=453031),
+    @datetime.TimeDelta(days=825, seconds=76251, microseconds=453031),
     Some("1948-11-04 06:30:45.515192"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9632,
       4,
       24,
@@ -17359,11 +17188,11 @@ test "cpython: datetime + timedelta" {
       second=37,
       microsecond=737124,
     ),
-    @datetime.TimeDelta::new(days=-2936, seconds=67464, microseconds=212845),
+    @datetime.TimeDelta(days=-2936, seconds=67464, microseconds=212845),
     Some("9624-04-11 16:14:01.949969"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1909,
       11,
       3,
@@ -17372,11 +17201,11 @@ test "cpython: datetime + timedelta" {
       second=17,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=4454, seconds=31280, microseconds=304523),
+    @datetime.TimeDelta(days=4454, seconds=31280, microseconds=304523),
     Some("1922-01-14 07:29:37.304523"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4093,
       9,
       2,
@@ -17385,11 +17214,11 @@ test "cpython: datetime + timedelta" {
       second=54,
       microsecond=937416,
     ),
-    @datetime.TimeDelta::new(days=-279, seconds=43933, microseconds=875483),
+    @datetime.TimeDelta(days=-279, seconds=43933, microseconds=875483),
     Some("4092-11-27 18:44:08.812899"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1970,
       2,
       27,
@@ -17398,11 +17227,11 @@ test "cpython: datetime + timedelta" {
       second=48,
       microsecond=688402,
     ),
-    @datetime.TimeDelta::new(days=-2865, seconds=81694, microseconds=538338),
+    @datetime.TimeDelta(days=-2865, seconds=81694, microseconds=538338),
     Some("1962-04-26 08:35:23.226740"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2005,
       10,
       15,
@@ -17411,24 +17240,16 @@ test "cpython: datetime + timedelta" {
       second=31,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=4752, seconds=13657, microseconds=471325),
+    @datetime.TimeDelta(days=4752, seconds=13657, microseconds=471325),
     Some("2018-10-19 08:26:08.471325"),
   )
   check_add(
-    @datetime.DateTime::new(
-      2356,
-      8,
-      8,
-      hour=0,
-      minute=24,
-      second=3,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=4123, seconds=33978, microseconds=831312),
+    @datetime.DateTime(2356, 8, 8, hour=0, minute=24, second=3, microsecond=0),
+    @datetime.TimeDelta(days=4123, seconds=33978, microseconds=831312),
     Some("2367-11-22 09:50:21.831312"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1910,
       1,
       8,
@@ -17437,11 +17258,11 @@ test "cpython: datetime + timedelta" {
       second=0,
       microsecond=863956,
     ),
-    @datetime.TimeDelta::new(days=3018, seconds=53306, microseconds=192227),
+    @datetime.TimeDelta(days=3018, seconds=53306, microseconds=192227),
     Some("1918-04-15 00:18:27.056183"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7467,
       7,
       8,
@@ -17450,11 +17271,11 @@ test "cpython: datetime + timedelta" {
       second=9,
       microsecond=585784,
     ),
-    @datetime.TimeDelta::new(days=-4162, seconds=46221, microseconds=919806),
+    @datetime.TimeDelta(days=-4162, seconds=46221, microseconds=919806),
     Some("7456-02-15 08:42:31.505590"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       543,
       11,
       8,
@@ -17463,11 +17284,11 @@ test "cpython: datetime + timedelta" {
       second=55,
       microsecond=112112,
     ),
-    @datetime.TimeDelta::new(days=-2752, seconds=4808, microseconds=906932),
+    @datetime.TimeDelta(days=-2752, seconds=4808, microseconds=906932),
     Some("0536-04-26 17:11:04.019044"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1644,
       3,
       20,
@@ -17476,24 +17297,16 @@ test "cpython: datetime + timedelta" {
       second=24,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-1254, seconds=44086, microseconds=10513),
+    @datetime.TimeDelta(days=-1254, seconds=44086, microseconds=10513),
     Some("1640-10-14 07:40:10.010513"),
   )
   check_add(
-    @datetime.DateTime::new(
-      4897,
-      7,
-      28,
-      hour=2,
-      minute=3,
-      second=43,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-4513, seconds=11017, microseconds=417050),
+    @datetime.DateTime(4897, 7, 28, hour=2, minute=3, second=43, microsecond=0),
+    @datetime.TimeDelta(days=-4513, seconds=11017, microseconds=417050),
     Some("4885-03-20 05:07:20.417050"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2094,
       6,
       22,
@@ -17502,24 +17315,16 @@ test "cpython: datetime + timedelta" {
       second=33,
       microsecond=483019,
     ),
-    @datetime.TimeDelta::new(days=876, seconds=12513, microseconds=681641),
+    @datetime.TimeDelta(days=876, seconds=12513, microseconds=681641),
     Some("2096-11-14 19:18:07.164660"),
   )
   check_add(
-    @datetime.DateTime::new(
-      8797,
-      8,
-      14,
-      hour=3,
-      minute=56,
-      second=11,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=260, seconds=9796, microseconds=810214),
+    @datetime.DateTime(8797, 8, 14, hour=3, minute=56, second=11, microsecond=0),
+    @datetime.TimeDelta(days=260, seconds=9796, microseconds=810214),
     Some("8798-05-01 06:39:27.810214"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1962,
       12,
       5,
@@ -17528,11 +17333,11 @@ test "cpython: datetime + timedelta" {
       second=23,
       microsecond=777997,
     ),
-    @datetime.TimeDelta::new(days=2042, seconds=37263, microseconds=569015),
+    @datetime.TimeDelta(days=2042, seconds=37263, microseconds=569015),
     Some("1968-07-08 16:14:27.347012"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2043,
       10,
       14,
@@ -17541,24 +17346,16 @@ test "cpython: datetime + timedelta" {
       second=25,
       microsecond=720517,
     ),
-    @datetime.TimeDelta::new(days=-1243, seconds=29907, microseconds=430337),
+    @datetime.TimeDelta(days=-1243, seconds=29907, microseconds=430337),
     Some("2040-05-20 03:20:53.150854"),
   )
   check_add(
-    @datetime.DateTime::new(
-      6224,
-      1,
-      18,
-      hour=7,
-      minute=25,
-      second=13,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-859, seconds=41606, microseconds=116458),
+    @datetime.DateTime(6224, 1, 18, hour=7, minute=25, second=13, microsecond=0),
+    @datetime.TimeDelta(days=-859, seconds=41606, microseconds=116458),
     Some("6221-09-11 18:58:39.116458"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7947,
       10,
       14,
@@ -17567,11 +17364,11 @@ test "cpython: datetime + timedelta" {
       second=34,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-133, seconds=28544, microseconds=60214),
+    @datetime.TimeDelta(days=-133, seconds=28544, microseconds=60214),
     Some("7947-06-04 04:37:18.060214"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5147,
       10,
       18,
@@ -17580,11 +17377,11 @@ test "cpython: datetime + timedelta" {
       second=32,
       microsecond=54579,
     ),
-    @datetime.TimeDelta::new(days=-3134, seconds=16802, microseconds=391627),
+    @datetime.TimeDelta(days=-3134, seconds=16802, microseconds=391627),
     Some("5139-03-20 10:52:34.446206"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1921,
       10,
       3,
@@ -17593,11 +17390,11 @@ test "cpython: datetime + timedelta" {
       second=10,
       microsecond=492770,
     ),
-    @datetime.TimeDelta::new(days=-3767, seconds=16226, microseconds=287842),
+    @datetime.TimeDelta(days=-3767, seconds=16226, microseconds=287842),
     Some("1911-06-12 03:47:36.780612"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1947,
       6,
       3,
@@ -17606,63 +17403,31 @@ test "cpython: datetime + timedelta" {
       second=38,
       microsecond=621476,
     ),
-    @datetime.TimeDelta::new(days=4744, seconds=77689, microseconds=224246),
+    @datetime.TimeDelta(days=4744, seconds=77689, microseconds=224246),
     Some("1960-05-30 16:14:27.845722"),
   )
   check_add(
-    @datetime.DateTime::new(
-      4392,
-      8,
-      1,
-      hour=2,
-      minute=14,
-      second=45,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-1735, seconds=71509, microseconds=163860),
+    @datetime.DateTime(4392, 8, 1, hour=2, minute=14, second=45, microsecond=0),
+    @datetime.TimeDelta(days=-1735, seconds=71509, microseconds=163860),
     Some("4387-11-01 22:06:34.163860"),
   )
   check_add(
-    @datetime.DateTime::new(
-      2310,
-      5,
-      1,
-      hour=12,
-      minute=10,
-      second=6,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-295, seconds=63875, microseconds=282447),
+    @datetime.DateTime(2310, 5, 1, hour=12, minute=10, second=6, microsecond=0),
+    @datetime.TimeDelta(days=-295, seconds=63875, microseconds=282447),
     Some("2309-07-11 05:54:41.282447"),
   )
   check_add(
-    @datetime.DateTime::new(
-      9100,
-      10,
-      5,
-      hour=3,
-      minute=16,
-      second=49,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-3133, seconds=7127, microseconds=186790),
+    @datetime.DateTime(9100, 10, 5, hour=3, minute=16, second=49, microsecond=0),
+    @datetime.TimeDelta(days=-3133, seconds=7127, microseconds=186790),
     Some("9092-03-07 05:15:36.186790"),
   )
   check_add(
-    @datetime.DateTime::new(
-      1980,
-      6,
-      4,
-      hour=18,
-      minute=24,
-      second=28,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=4897, seconds=53049, microseconds=181825),
+    @datetime.DateTime(1980, 6, 4, hour=18, minute=24, second=28, microsecond=0),
+    @datetime.TimeDelta(days=4897, seconds=53049, microseconds=181825),
     Some("1993-11-01 09:08:37.181825"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3097,
       7,
       12,
@@ -17671,11 +17436,11 @@ test "cpython: datetime + timedelta" {
       second=24,
       microsecond=621039,
     ),
-    @datetime.TimeDelta::new(days=3781, seconds=34957, microseconds=870635),
+    @datetime.TimeDelta(days=3781, seconds=34957, microseconds=870635),
     Some("3107-11-20 07:43:02.491674"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2933,
       4,
       3,
@@ -17684,11 +17449,11 @@ test "cpython: datetime + timedelta" {
       second=51,
       microsecond=539770,
     ),
-    @datetime.TimeDelta::new(days=446, seconds=34686, microseconds=560194),
+    @datetime.TimeDelta(days=446, seconds=34686, microseconds=560194),
     Some("2934-06-24 06:54:58.099964"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2068,
       7,
       12,
@@ -17697,11 +17462,11 @@ test "cpython: datetime + timedelta" {
       second=56,
       microsecond=118131,
     ),
-    @datetime.TimeDelta::new(days=-2401, seconds=79945, microseconds=187214),
+    @datetime.TimeDelta(days=-2401, seconds=79945, microseconds=187214),
     Some("2061-12-16 00:35:21.305345"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       794,
       7,
       7,
@@ -17710,11 +17475,11 @@ test "cpython: datetime + timedelta" {
       second=50,
       microsecond=977418,
     ),
-    @datetime.TimeDelta::new(days=4940, seconds=24427, microseconds=784838),
+    @datetime.TimeDelta(days=4940, seconds=24427, microseconds=784838),
     Some("0808-01-15 14:39:58.762256"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8207,
       3,
       14,
@@ -17723,11 +17488,11 @@ test "cpython: datetime + timedelta" {
       second=27,
       microsecond=863994,
     ),
-    @datetime.TimeDelta::new(days=-4218, seconds=48666, microseconds=867676),
+    @datetime.TimeDelta(days=-4218, seconds=48666, microseconds=867676),
     Some("8195-08-25 22:37:34.731670"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2016,
       12,
       18,
@@ -17736,11 +17501,11 @@ test "cpython: datetime + timedelta" {
       second=26,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-2408, seconds=51607, microseconds=87026),
+    @datetime.TimeDelta(days=-2408, seconds=51607, microseconds=87026),
     Some("2010-05-17 06:11:33.087026"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5606,
       7,
       27,
@@ -17749,63 +17514,31 @@ test "cpython: datetime + timedelta" {
       second=50,
       microsecond=887007,
     ),
-    @datetime.TimeDelta::new(days=4440, seconds=12177, microseconds=879697),
+    @datetime.TimeDelta(days=4440, seconds=12177, microseconds=879697),
     Some("5618-09-22 13:17:48.766704"),
   )
   check_add(
-    @datetime.DateTime::new(
-      1777,
-      8,
-      23,
-      hour=1,
-      minute=22,
-      second=17,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=86, seconds=11934, microseconds=957928),
+    @datetime.DateTime(1777, 8, 23, hour=1, minute=22, second=17, microsecond=0),
+    @datetime.TimeDelta(days=86, seconds=11934, microseconds=957928),
     Some("1777-11-17 04:41:11.957928"),
   )
   check_add(
-    @datetime.DateTime::new(
-      1915,
-      4,
-      25,
-      hour=5,
-      minute=42,
-      second=3,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-4906, seconds=81223, microseconds=316145),
+    @datetime.DateTime(1915, 4, 25, hour=5, minute=42, second=3, microsecond=0),
+    @datetime.TimeDelta(days=-4906, seconds=81223, microseconds=316145),
     Some("1901-11-19 04:15:46.316145"),
   )
   check_add(
-    @datetime.DateTime::new(
-      6451,
-      2,
-      21,
-      hour=4,
-      minute=39,
-      second=9,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-3468, seconds=44283, microseconds=438076),
+    @datetime.DateTime(6451, 2, 21, hour=4, minute=39, second=9, microsecond=0),
+    @datetime.TimeDelta(days=-3468, seconds=44283, microseconds=438076),
     Some("6441-08-24 16:57:12.438076"),
   )
   check_add(
-    @datetime.DateTime::new(
-      1936,
-      2,
-      5,
-      hour=12,
-      minute=32,
-      second=13,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-2240, seconds=39183, microseconds=497652),
+    @datetime.DateTime(1936, 2, 5, hour=12, minute=32, second=13, microsecond=0),
+    @datetime.TimeDelta(days=-2240, seconds=39183, microseconds=497652),
     Some("1929-12-18 23:25:16.497652"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1999,
       7,
       31,
@@ -17814,11 +17547,11 @@ test "cpython: datetime + timedelta" {
       second=40,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=3980, seconds=32748, microseconds=974599),
+    @datetime.TimeDelta(days=3980, seconds=32748, microseconds=974599),
     Some("2010-06-24 06:16:28.974599"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9012,
       1,
       31,
@@ -17827,11 +17560,11 @@ test "cpython: datetime + timedelta" {
       second=17,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-122, seconds=30282, microseconds=934661),
+    @datetime.TimeDelta(days=-122, seconds=30282, microseconds=934661),
     Some("9011-10-02 02:55:59.934661"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4376,
       1,
       15,
@@ -17840,11 +17573,11 @@ test "cpython: datetime + timedelta" {
       second=22,
       microsecond=789041,
     ),
-    @datetime.TimeDelta::new(days=-4168, seconds=48597, microseconds=143432),
+    @datetime.TimeDelta(days=-4168, seconds=48597, microseconds=143432),
     Some("4364-08-17 18:16:19.932473"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8878,
       11,
       27,
@@ -17853,11 +17586,11 @@ test "cpython: datetime + timedelta" {
       second=55,
       microsecond=385449,
     ),
-    @datetime.TimeDelta::new(days=4591, seconds=54985, microseconds=775915),
+    @datetime.TimeDelta(days=4591, seconds=54985, microseconds=775915),
     Some("8891-06-24 00:45:21.161364"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1925,
       4,
       30,
@@ -17866,24 +17599,16 @@ test "cpython: datetime + timedelta" {
       second=20,
       microsecond=816196,
     ),
-    @datetime.TimeDelta::new(days=-4459, seconds=63765, microseconds=605151),
+    @datetime.TimeDelta(days=-4459, seconds=63765, microseconds=605151),
     Some("1913-02-14 13:32:06.421347"),
   )
   check_add(
-    @datetime.DateTime::new(
-      1954,
-      3,
-      23,
-      hour=8,
-      minute=31,
-      second=33,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=2091, seconds=65499, microseconds=781958),
+    @datetime.DateTime(1954, 3, 23, hour=8, minute=31, second=33, microsecond=0),
+    @datetime.TimeDelta(days=2091, seconds=65499, microseconds=781958),
     Some("1959-12-14 02:43:12.781958"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1915,
       1,
       30,
@@ -17892,11 +17617,11 @@ test "cpython: datetime + timedelta" {
       second=59,
       microsecond=347316,
     ),
-    @datetime.TimeDelta::new(days=3643, seconds=58763, microseconds=927439),
+    @datetime.TimeDelta(days=3643, seconds=58763, microseconds=927439),
     Some("1925-01-20 22:26:23.274755"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9247,
       7,
       30,
@@ -17905,11 +17630,11 @@ test "cpython: datetime + timedelta" {
       second=54,
       microsecond=559758,
     ),
-    @datetime.TimeDelta::new(days=2416, seconds=7727, microseconds=32027),
+    @datetime.TimeDelta(days=2416, seconds=7727, microseconds=32027),
     Some("9254-03-11 03:25:41.591785"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2086,
       12,
       1,
@@ -17918,11 +17643,11 @@ test "cpython: datetime + timedelta" {
       second=47,
       microsecond=361924,
     ),
-    @datetime.TimeDelta::new(days=3860, seconds=20290, microseconds=428822),
+    @datetime.TimeDelta(days=3860, seconds=20290, microseconds=428822),
     Some("2097-06-27 04:27:57.790746"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1290,
       10,
       18,
@@ -17931,11 +17656,11 @@ test "cpython: datetime + timedelta" {
       second=15,
       microsecond=14916,
     ),
-    @datetime.TimeDelta::new(days=-1697, seconds=59149, microseconds=856078),
+    @datetime.TimeDelta(days=-1697, seconds=59149, microseconds=856078),
     Some("1286-02-25 15:43:04.870994"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7408,
       3,
       5,
@@ -17944,37 +17669,21 @@ test "cpython: datetime + timedelta" {
       second=31,
       microsecond=878890,
     ),
-    @datetime.TimeDelta::new(days=2310, seconds=65926, microseconds=579313),
+    @datetime.TimeDelta(days=2310, seconds=65926, microseconds=579313),
     Some("7414-07-03 14:01:18.458203"),
   )
   check_add(
-    @datetime.DateTime::new(
-      4040,
-      12,
-      3,
-      hour=8,
-      minute=26,
-      second=20,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-4247, seconds=78070, microseconds=955320),
+    @datetime.DateTime(4040, 12, 3, hour=8, minute=26, second=20, microsecond=0),
+    @datetime.TimeDelta(days=-4247, seconds=78070, microseconds=955320),
     Some("4029-04-19 06:07:30.955320"),
   )
   check_add(
-    @datetime.DateTime::new(
-      1970,
-      9,
-      19,
-      hour=18,
-      minute=5,
-      second=41,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-1339, seconds=55933, microseconds=1046),
+    @datetime.DateTime(1970, 9, 19, hour=18, minute=5, second=41, microsecond=0),
+    @datetime.TimeDelta(days=-1339, seconds=55933, microseconds=1046),
     Some("1967-01-20 09:37:54.001046"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9259,
       10,
       12,
@@ -17983,11 +17692,11 @@ test "cpython: datetime + timedelta" {
       second=13,
       microsecond=77264,
     ),
-    @datetime.TimeDelta::new(days=528, seconds=78898, microseconds=853409),
+    @datetime.TimeDelta(days=528, seconds=78898, microseconds=853409),
     Some("9261-03-24 16:31:11.930673"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1981,
       6,
       20,
@@ -17996,11 +17705,11 @@ test "cpython: datetime + timedelta" {
       second=40,
       microsecond=225454,
     ),
-    @datetime.TimeDelta::new(days=-3987, seconds=46604, microseconds=12819),
+    @datetime.TimeDelta(days=-3987, seconds=46604, microseconds=12819),
     Some("1970-07-21 19:54:24.238273"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4803,
       4,
       29,
@@ -18009,11 +17718,11 @@ test "cpython: datetime + timedelta" {
       second=24,
       microsecond=784177,
     ),
-    @datetime.TimeDelta::new(days=-4527, seconds=81339, microseconds=631076),
+    @datetime.TimeDelta(days=-4527, seconds=81339, microseconds=631076),
     Some("4790-12-07 12:11:04.415253"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3938,
       1,
       19,
@@ -18022,11 +17731,11 @@ test "cpython: datetime + timedelta" {
       second=32,
       microsecond=678471,
     ),
-    @datetime.TimeDelta::new(days=2564, seconds=2034, microseconds=78321),
+    @datetime.TimeDelta(days=2564, seconds=2034, microseconds=78321),
     Some("3945-01-26 11:55:26.756792"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6565,
       11,
       12,
@@ -18035,37 +17744,21 @@ test "cpython: datetime + timedelta" {
       second=40,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-4777, seconds=63233, microseconds=167410),
+    @datetime.TimeDelta(days=-4777, seconds=63233, microseconds=167410),
     Some("6552-10-15 16:16:33.167410"),
   )
   check_add(
-    @datetime.DateTime::new(
-      621,
-      8,
-      6,
-      hour=3,
-      minute=31,
-      second=44,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-2615, seconds=22043, microseconds=848825),
+    @datetime.DateTime(621, 8, 6, hour=3, minute=31, second=44, microsecond=0),
+    @datetime.TimeDelta(days=-2615, seconds=22043, microseconds=848825),
     Some("0614-06-09 09:39:07.848825"),
   )
   check_add(
-    @datetime.DateTime::new(
-      629,
-      5,
-      15,
-      hour=16,
-      minute=55,
-      second=58,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=981, seconds=48119, microseconds=214024),
+    @datetime.DateTime(629, 5, 15, hour=16, minute=55, second=58, microsecond=0),
+    @datetime.TimeDelta(days=981, seconds=48119, microseconds=214024),
     Some("0632-01-22 06:17:57.214024"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8265,
       12,
       24,
@@ -18074,11 +17767,11 @@ test "cpython: datetime + timedelta" {
       second=55,
       microsecond=315409,
     ),
-    @datetime.TimeDelta::new(days=3016, seconds=67171, microseconds=167803),
+    @datetime.TimeDelta(days=3016, seconds=67171, microseconds=167803),
     Some("8274-03-29 03:25:26.483212"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6576,
       3,
       31,
@@ -18087,24 +17780,16 @@ test "cpython: datetime + timedelta" {
       second=28,
       microsecond=661564,
     ),
-    @datetime.TimeDelta::new(days=-3161, seconds=20027, microseconds=829019),
+    @datetime.TimeDelta(days=-3161, seconds=20027, microseconds=829019),
     Some("6567-08-06 01:22:16.490583"),
   )
   check_add(
-    @datetime.DateTime::new(
-      5745,
-      8,
-      11,
-      hour=5,
-      minute=15,
-      second=18,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-2149, seconds=31033, microseconds=323417),
+    @datetime.DateTime(5745, 8, 11, hour=5, minute=15, second=18, microsecond=0),
+    @datetime.TimeDelta(days=-2149, seconds=31033, microseconds=323417),
     Some("5739-09-23 13:52:31.323417"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7736,
       9,
       16,
@@ -18113,24 +17798,16 @@ test "cpython: datetime + timedelta" {
       second=6,
       microsecond=994340,
     ),
-    @datetime.TimeDelta::new(days=913, seconds=7255, microseconds=27504),
+    @datetime.TimeDelta(days=913, seconds=7255, microseconds=27504),
     Some("7739-03-19 01:55:02.021844"),
   )
   check_add(
-    @datetime.DateTime::new(
-      6654,
-      6,
-      16,
-      hour=10,
-      minute=1,
-      second=29,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=92, seconds=50743, microseconds=630148),
+    @datetime.DateTime(6654, 6, 16, hour=10, minute=1, second=29, microsecond=0),
+    @datetime.TimeDelta(days=92, seconds=50743, microseconds=630148),
     Some("6654-09-17 00:07:12.630148"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1902,
       3,
       27,
@@ -18139,11 +17816,11 @@ test "cpython: datetime + timedelta" {
       second=52,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=3329, seconds=50480, microseconds=744615),
+    @datetime.TimeDelta(days=3329, seconds=50480, microseconds=744615),
     Some("1911-05-09 09:47:12.744615"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6621,
       11,
       25,
@@ -18152,24 +17829,16 @@ test "cpython: datetime + timedelta" {
       second=7,
       microsecond=123088,
     ),
-    @datetime.TimeDelta::new(days=2016, seconds=16677, microseconds=660239),
+    @datetime.TimeDelta(days=2016, seconds=16677, microseconds=660239),
     Some("6627-06-03 19:03:04.783327"),
   )
   check_add(
-    @datetime.DateTime::new(
-      1491,
-      12,
-      30,
-      hour=2,
-      minute=36,
-      second=8,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-283, seconds=45653, microseconds=387979),
+    @datetime.DateTime(1491, 12, 30, hour=2, minute=36, second=8, microsecond=0),
+    @datetime.TimeDelta(days=-283, seconds=45653, microseconds=387979),
     Some("1491-03-22 15:17:01.387979"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8707,
       9,
       23,
@@ -18178,11 +17847,11 @@ test "cpython: datetime + timedelta" {
       second=49,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=1551, seconds=78372, microseconds=553755),
+    @datetime.TimeDelta(days=1551, seconds=78372, microseconds=553755),
     Some("8711-12-23 08:23:01.553755"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       776,
       12,
       13,
@@ -18191,11 +17860,11 @@ test "cpython: datetime + timedelta" {
       second=53,
       microsecond=825561,
     ),
-    @datetime.TimeDelta::new(days=-4549, seconds=82953, microseconds=969967),
+    @datetime.TimeDelta(days=-4549, seconds=82953, microseconds=969967),
     Some("0764-07-01 05:42:27.795528"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5691,
       8,
       30,
@@ -18204,11 +17873,11 @@ test "cpython: datetime + timedelta" {
       second=19,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-3502, seconds=59529, microseconds=911181),
+    @datetime.TimeDelta(days=-3502, seconds=59529, microseconds=911181),
     Some("5682-01-28 15:09:28.911181"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       76,
       3,
       20,
@@ -18217,24 +17886,16 @@ test "cpython: datetime + timedelta" {
       second=34,
       microsecond=788663,
     ),
-    @datetime.TimeDelta::new(days=4544, seconds=22556, microseconds=538860),
+    @datetime.TimeDelta(days=4544, seconds=22556, microseconds=538860),
     Some("0088-08-28 07:22:31.327523"),
   )
   check_add(
-    @datetime.DateTime::new(
-      9732,
-      11,
-      22,
-      hour=0,
-      minute=17,
-      second=3,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-1743, seconds=72300, microseconds=913435),
+    @datetime.DateTime(9732, 11, 22, hour=0, minute=17, second=3, microsecond=0),
+    @datetime.TimeDelta(days=-1743, seconds=72300, microseconds=913435),
     Some("9728-02-14 20:22:03.913435"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9685,
       10,
       13,
@@ -18243,11 +17904,11 @@ test "cpython: datetime + timedelta" {
       second=40,
       microsecond=338431,
     ),
-    @datetime.TimeDelta::new(days=-3730, seconds=78550, microseconds=208080),
+    @datetime.TimeDelta(days=-3730, seconds=78550, microseconds=208080),
     Some("9675-07-29 14:18:50.546511"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6310,
       10,
       24,
@@ -18256,11 +17917,11 @@ test "cpython: datetime + timedelta" {
       second=29,
       microsecond=449193,
     ),
-    @datetime.TimeDelta::new(days=201, seconds=24104, microseconds=417760),
+    @datetime.TimeDelta(days=201, seconds=24104, microseconds=417760),
     Some("6311-05-13 06:53:13.866953"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3489,
       5,
       10,
@@ -18269,24 +17930,16 @@ test "cpython: datetime + timedelta" {
       second=36,
       microsecond=4127,
     ),
-    @datetime.TimeDelta::new(days=-966, seconds=36269, microseconds=528554),
+    @datetime.TimeDelta(days=-966, seconds=36269, microseconds=528554),
     Some("3486-09-18 06:52:05.532681"),
   )
   check_add(
-    @datetime.DateTime::new(
-      3701,
-      11,
-      6,
-      hour=10,
-      minute=44,
-      second=6,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=1640, seconds=161, microseconds=808951),
+    @datetime.DateTime(3701, 11, 6, hour=10, minute=44, second=6, microsecond=0),
+    @datetime.TimeDelta(days=1640, seconds=161, microseconds=808951),
     Some("3706-05-04 10:46:47.808951"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4245,
       8,
       15,
@@ -18295,11 +17948,11 @@ test "cpython: datetime + timedelta" {
       second=53,
       microsecond=102645,
     ),
-    @datetime.TimeDelta::new(days=632, seconds=77812, microseconds=838176),
+    @datetime.TimeDelta(days=632, seconds=77812, microseconds=838176),
     Some("4247-05-10 04:23:45.940821"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2003,
       12,
       4,
@@ -18308,11 +17961,11 @@ test "cpython: datetime + timedelta" {
       second=25,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-1718, seconds=43389, microseconds=690704),
+    @datetime.TimeDelta(days=-1718, seconds=43389, microseconds=690704),
     Some("1999-03-23 04:41:34.690704"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1903,
       1,
       10,
@@ -18321,11 +17974,11 @@ test "cpython: datetime + timedelta" {
       second=59,
       microsecond=121056,
     ),
-    @datetime.TimeDelta::new(days=381, seconds=63338, microseconds=332030),
+    @datetime.TimeDelta(days=381, seconds=63338, microseconds=332030),
     Some("1904-01-26 22:10:37.453086"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6394,
       1,
       20,
@@ -18334,11 +17987,11 @@ test "cpython: datetime + timedelta" {
       second=9,
       microsecond=717089,
     ),
-    @datetime.TimeDelta::new(days=-1847, seconds=7322, microseconds=498667),
+    @datetime.TimeDelta(days=-1847, seconds=7322, microseconds=498667),
     Some("6388-12-30 23:21:12.215756"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2098,
       3,
       7,
@@ -18347,11 +18000,11 @@ test "cpython: datetime + timedelta" {
       second=15,
       microsecond=985984,
     ),
-    @datetime.TimeDelta::new(days=4636, seconds=16462, microseconds=767721),
+    @datetime.TimeDelta(days=4636, seconds=16462, microseconds=767721),
     Some("2110-11-16 19:22:38.753705"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3950,
       10,
       29,
@@ -18360,11 +18013,11 @@ test "cpython: datetime + timedelta" {
       second=31,
       microsecond=33393,
     ),
-    @datetime.TimeDelta::new(days=530, seconds=13992, microseconds=608991),
+    @datetime.TimeDelta(days=530, seconds=13992, microseconds=608991),
     Some("3952-04-11 20:14:43.642384"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3313,
       6,
       24,
@@ -18373,11 +18026,11 @@ test "cpython: datetime + timedelta" {
       second=7,
       microsecond=462567,
     ),
-    @datetime.TimeDelta::new(days=3173, seconds=82139, microseconds=417590),
+    @datetime.TimeDelta(days=3173, seconds=82139, microseconds=417590),
     Some("3322-03-03 06:44:06.880157"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1912,
       12,
       29,
@@ -18386,24 +18039,16 @@ test "cpython: datetime + timedelta" {
       second=4,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=30, seconds=49026, microseconds=882680),
+    @datetime.TimeDelta(days=30, seconds=49026, microseconds=882680),
     Some("1913-01-29 06:09:10.882680"),
   )
   check_add(
-    @datetime.DateTime::new(
-      8633,
-      8,
-      12,
-      hour=16,
-      minute=7,
-      second=54,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=2686, seconds=61261, microseconds=808028),
+    @datetime.DateTime(8633, 8, 12, hour=16, minute=7, second=54, microsecond=0),
+    @datetime.TimeDelta(days=2686, seconds=61261, microseconds=808028),
     Some("8640-12-20 09:08:55.808028"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9910,
       5,
       14,
@@ -18412,11 +18057,11 @@ test "cpython: datetime + timedelta" {
       second=37,
       microsecond=727222,
     ),
-    @datetime.TimeDelta::new(days=-4098, seconds=766, microseconds=873957),
+    @datetime.TimeDelta(days=-4098, seconds=766, microseconds=873957),
     Some("9899-02-22 07:24:24.601179"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4063,
       6,
       19,
@@ -18425,11 +18070,11 @@ test "cpython: datetime + timedelta" {
       second=49,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=2895, seconds=64150, microseconds=193029),
+    @datetime.TimeDelta(days=2895, seconds=64150, microseconds=193029),
     Some("4071-05-24 12:20:59.193029"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4958,
       12,
       16,
@@ -18438,50 +18083,26 @@ test "cpython: datetime + timedelta" {
       second=0,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=2988, seconds=36177, microseconds=345759),
+    @datetime.TimeDelta(days=2988, seconds=36177, microseconds=345759),
     Some("4967-02-21 09:20:57.345759"),
   )
   check_add(
-    @datetime.DateTime::new(
-      9467,
-      11,
-      14,
-      hour=8,
-      minute=1,
-      second=37,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-2955, seconds=82056, microseconds=832147),
+    @datetime.DateTime(9467, 11, 14, hour=8, minute=1, second=37, microsecond=0),
+    @datetime.TimeDelta(days=-2955, seconds=82056, microseconds=832147),
     Some("9459-10-13 06:49:13.832147"),
   )
   check_add(
-    @datetime.DateTime::new(
-      414,
-      5,
-      23,
-      hour=14,
-      minute=21,
-      second=38,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-3880, seconds=37049, microseconds=491739),
+    @datetime.DateTime(414, 5, 23, hour=14, minute=21, second=38, microsecond=0),
+    @datetime.TimeDelta(days=-3880, seconds=37049, microseconds=491739),
     Some("0403-10-09 00:39:07.491739"),
   )
   check_add(
-    @datetime.DateTime::new(
-      7261,
-      7,
-      2,
-      hour=18,
-      minute=53,
-      second=41,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=4460, seconds=55994, microseconds=762117),
+    @datetime.DateTime(7261, 7, 2, hour=18, minute=53, second=41, microsecond=0),
+    @datetime.TimeDelta(days=4460, seconds=55994, microseconds=762117),
     Some("7273-09-18 10:26:55.762117"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7775,
       10,
       25,
@@ -18490,24 +18111,16 @@ test "cpython: datetime + timedelta" {
       second=58,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-1620, seconds=68772, microseconds=882041),
+    @datetime.TimeDelta(days=-1620, seconds=68772, microseconds=882041),
     Some("7771-05-20 16:14:10.882041"),
   )
   check_add(
-    @datetime.DateTime::new(
-      1072,
-      5,
-      22,
-      hour=0,
-      minute=23,
-      second=33,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-4056, seconds=3165, microseconds=634033),
+    @datetime.DateTime(1072, 5, 22, hour=0, minute=23, second=33, microsecond=0),
+    @datetime.TimeDelta(days=-4056, seconds=3165, microseconds=634033),
     Some("1061-04-14 01:16:18.634033"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1926,
       2,
       17,
@@ -18516,24 +18129,16 @@ test "cpython: datetime + timedelta" {
       second=32,
       microsecond=718669,
     ),
-    @datetime.TimeDelta::new(days=-812, seconds=20019, microseconds=448220),
+    @datetime.TimeDelta(days=-812, seconds=20019, microseconds=448220),
     Some("1923-11-28 13:03:12.166889"),
   )
   check_add(
-    @datetime.DateTime::new(
-      4581,
-      5,
-      25,
-      hour=3,
-      minute=22,
-      second=14,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-3452, seconds=64812, microseconds=526881),
+    @datetime.DateTime(4581, 5, 25, hour=3, minute=22, second=14, microsecond=0),
+    @datetime.TimeDelta(days=-3452, seconds=64812, microseconds=526881),
     Some("4571-12-12 21:22:26.526881"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7598,
       4,
       30,
@@ -18542,11 +18147,11 @@ test "cpython: datetime + timedelta" {
       second=25,
       microsecond=856899,
     ),
-    @datetime.TimeDelta::new(days=867, seconds=22429, microseconds=368699),
+    @datetime.TimeDelta(days=867, seconds=22429, microseconds=368699),
     Some("7600-09-13 16:58:15.225598"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1927,
       10,
       2,
@@ -18555,11 +18160,11 @@ test "cpython: datetime + timedelta" {
       second=56,
       microsecond=622516,
     ),
-    @datetime.TimeDelta::new(days=-4994, seconds=1585, microseconds=892530),
+    @datetime.TimeDelta(days=-4994, seconds=1585, microseconds=892530),
     Some("1914-01-29 14:24:22.515046"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9823,
       8,
       10,
@@ -18568,11 +18173,11 @@ test "cpython: datetime + timedelta" {
       second=12,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-3662, seconds=80434, microseconds=488192),
+    @datetime.TimeDelta(days=-3662, seconds=80434, microseconds=488192),
     Some("9813-08-01 17:51:46.488192"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4482,
       5,
       9,
@@ -18581,11 +18186,11 @@ test "cpython: datetime + timedelta" {
       second=57,
       microsecond=287071,
     ),
-    @datetime.TimeDelta::new(days=-2801, seconds=60096, microseconds=419089),
+    @datetime.TimeDelta(days=-2801, seconds=60096, microseconds=419089),
     Some("4474-09-08 04:30:33.706160"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3415,
       6,
       6,
@@ -18594,11 +18199,11 @@ test "cpython: datetime + timedelta" {
       second=44,
       microsecond=591473,
     ),
-    @datetime.TimeDelta::new(days=-4807, seconds=30694, microseconds=677385),
+    @datetime.TimeDelta(days=-4807, seconds=30694, microseconds=677385),
     Some("3402-04-08 10:48:19.268858"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       935,
       10,
       21,
@@ -18607,24 +18212,16 @@ test "cpython: datetime + timedelta" {
       second=49,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-1679, seconds=10269, microseconds=301704),
+    @datetime.TimeDelta(days=-1679, seconds=10269, microseconds=301704),
     Some("0931-03-18 00:50:58.301704"),
   )
   check_add(
-    @datetime.DateTime::new(
-      3394,
-      8,
-      17,
-      hour=9,
-      minute=16,
-      second=37,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=702, seconds=10457, microseconds=288801),
+    @datetime.DateTime(3394, 8, 17, hour=9, minute=16, second=37, microsecond=0),
+    @datetime.TimeDelta(days=702, seconds=10457, microseconds=288801),
     Some("3396-07-19 12:10:54.288801"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3532,
       7,
       20,
@@ -18633,24 +18230,16 @@ test "cpython: datetime + timedelta" {
       second=45,
       microsecond=222548,
     ),
-    @datetime.TimeDelta::new(days=4304, seconds=23658, microseconds=14094),
+    @datetime.TimeDelta(days=4304, seconds=23658, microseconds=14094),
     Some("3544-05-03 06:05:03.236642"),
   )
   check_add(
-    @datetime.DateTime::new(
-      1492,
-      2,
-      1,
-      hour=18,
-      minute=56,
-      second=14,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-1945, seconds=61893, microseconds=259079),
+    @datetime.DateTime(1492, 2, 1, hour=18, minute=56, second=14, microsecond=0),
+    @datetime.TimeDelta(days=-1945, seconds=61893, microseconds=259079),
     Some("1486-10-06 12:07:47.259079"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2095,
       6,
       26,
@@ -18659,37 +18248,21 @@ test "cpython: datetime + timedelta" {
       second=41,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=3422, seconds=45193, microseconds=572296),
+    @datetime.TimeDelta(days=3422, seconds=45193, microseconds=572296),
     Some("2104-11-09 01:28:54.572296"),
   )
   check_add(
-    @datetime.DateTime::new(
-      8639,
-      7,
-      14,
-      hour=6,
-      minute=43,
-      second=4,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-2700, seconds=81505, microseconds=520737),
+    @datetime.DateTime(8639, 7, 14, hour=6, minute=43, second=4, microsecond=0),
+    @datetime.TimeDelta(days=-2700, seconds=81505, microseconds=520737),
     Some("8632-02-22 05:21:29.520737"),
   )
   check_add(
-    @datetime.DateTime::new(
-      3574,
-      7,
-      26,
-      hour=4,
-      minute=59,
-      second=26,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-813, seconds=48060, microseconds=342258),
+    @datetime.DateTime(3574, 7, 26, hour=4, minute=59, second=26, microsecond=0),
+    @datetime.TimeDelta(days=-813, seconds=48060, microseconds=342258),
     Some("3572-05-04 18:20:26.342258"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2668,
       12,
       10,
@@ -18698,11 +18271,11 @@ test "cpython: datetime + timedelta" {
       second=53,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=1997, seconds=47912, microseconds=185330),
+    @datetime.TimeDelta(days=1997, seconds=47912, microseconds=185330),
     Some("2674-05-30 13:42:25.185330"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3751,
       5,
       30,
@@ -18711,11 +18284,11 @@ test "cpython: datetime + timedelta" {
       second=21,
       microsecond=846004,
     ),
-    @datetime.TimeDelta::new(days=-3265, seconds=61798, microseconds=4161),
+    @datetime.TimeDelta(days=-3265, seconds=61798, microseconds=4161),
     Some("3742-06-21 22:55:19.850165"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7505,
       6,
       29,
@@ -18724,11 +18297,11 @@ test "cpython: datetime + timedelta" {
       second=34,
       microsecond=406360,
     ),
-    @datetime.TimeDelta::new(days=63, seconds=8376, microseconds=866465),
+    @datetime.TimeDelta(days=63, seconds=8376, microseconds=866465),
     Some("7505-08-31 22:51:11.272825"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5724,
       10,
       4,
@@ -18737,11 +18310,11 @@ test "cpython: datetime + timedelta" {
       second=7,
       microsecond=891999,
     ),
-    @datetime.TimeDelta::new(days=-1218, seconds=6279, microseconds=875438),
+    @datetime.TimeDelta(days=-1218, seconds=6279, microseconds=875438),
     Some("5721-06-04 04:37:47.767437"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1988,
       1,
       20,
@@ -18750,11 +18323,11 @@ test "cpython: datetime + timedelta" {
       second=6,
       microsecond=756151,
     ),
-    @datetime.TimeDelta::new(days=274, seconds=35523, microseconds=310322),
+    @datetime.TimeDelta(days=274, seconds=35523, microseconds=310322),
     Some("1988-10-21 02:53:10.066473"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2032,
       2,
       16,
@@ -18763,24 +18336,16 @@ test "cpython: datetime + timedelta" {
       second=5,
       microsecond=825179,
     ),
-    @datetime.TimeDelta::new(days=-4121, seconds=51045, microseconds=490667),
+    @datetime.TimeDelta(days=-4121, seconds=51045, microseconds=490667),
     Some("2020-11-05 08:33:51.315846"),
   )
   check_add(
-    @datetime.DateTime::new(
-      3219,
-      5,
-      16,
-      hour=9,
-      minute=51,
-      second=15,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=1651, seconds=54220, microseconds=474797),
+    @datetime.DateTime(3219, 5, 16, hour=9, minute=51, second=15, microsecond=0),
+    @datetime.TimeDelta(days=1651, seconds=54220, microseconds=474797),
     Some("3223-11-23 00:54:55.474797"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3962,
       8,
       13,
@@ -18789,11 +18354,11 @@ test "cpython: datetime + timedelta" {
       second=22,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-1767, seconds=65930, microseconds=565682),
+    @datetime.TimeDelta(days=-1767, seconds=65930, microseconds=565682),
     Some("3957-10-12 17:07:12.565682"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2046,
       1,
       16,
@@ -18802,11 +18367,11 @@ test "cpython: datetime + timedelta" {
       second=25,
       microsecond=880020,
     ),
-    @datetime.TimeDelta::new(days=-1989, seconds=26672, microseconds=901663),
+    @datetime.TimeDelta(days=-1989, seconds=26672, microseconds=901663),
     Some("2040-08-07 05:50:58.781683"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1936,
       11,
       26,
@@ -18815,11 +18380,11 @@ test "cpython: datetime + timedelta" {
       second=12,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=3208, seconds=50530, microseconds=775434),
+    @datetime.TimeDelta(days=3208, seconds=50530, microseconds=775434),
     Some("1945-09-08 14:54:22.775434"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7514,
       10,
       8,
@@ -18828,11 +18393,11 @@ test "cpython: datetime + timedelta" {
       second=59,
       microsecond=770309,
     ),
-    @datetime.TimeDelta::new(days=-4787, seconds=22030, microseconds=646419),
+    @datetime.TimeDelta(days=-4787, seconds=22030, microseconds=646419),
     Some("7501-08-30 09:28:10.416728"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6646,
       5,
       15,
@@ -18841,11 +18406,11 @@ test "cpython: datetime + timedelta" {
       second=56,
       microsecond=695013,
     ),
-    @datetime.TimeDelta::new(days=3471, seconds=49057, microseconds=336841),
+    @datetime.TimeDelta(days=3471, seconds=49057, microseconds=336841),
     Some("6655-11-16 04:12:34.031854"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6739,
       10,
       14,
@@ -18854,24 +18419,16 @@ test "cpython: datetime + timedelta" {
       second=10,
       microsecond=995029,
     ),
-    @datetime.TimeDelta::new(days=1989, seconds=39584, microseconds=840247),
+    @datetime.TimeDelta(days=1989, seconds=39584, microseconds=840247),
     Some("6745-03-25 14:44:55.835276"),
   )
   check_add(
-    @datetime.DateTime::new(
-      1980,
-      1,
-      13,
-      hour=14,
-      minute=9,
-      second=27,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=1821, seconds=40753, microseconds=826428),
+    @datetime.DateTime(1980, 1, 13, hour=14, minute=9, second=27, microsecond=0),
+    @datetime.TimeDelta(days=1821, seconds=40753, microseconds=826428),
     Some("1985-01-08 01:28:40.826428"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9082,
       10,
       31,
@@ -18880,50 +18437,26 @@ test "cpython: datetime + timedelta" {
       second=43,
       microsecond=950252,
     ),
-    @datetime.TimeDelta::new(days=-3089, seconds=61001, microseconds=987187),
+    @datetime.TimeDelta(days=-3089, seconds=61001, microseconds=987187),
     Some("9074-05-17 20:27:25.937439"),
   )
   check_add(
-    @datetime.DateTime::new(
-      1950,
-      11,
-      4,
-      hour=14,
-      minute=18,
-      second=5,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=245, seconds=4722, microseconds=509553),
+    @datetime.DateTime(1950, 11, 4, hour=14, minute=18, second=5, microsecond=0),
+    @datetime.TimeDelta(days=245, seconds=4722, microseconds=509553),
     Some("1951-07-07 15:36:47.509553"),
   )
   check_add(
-    @datetime.DateTime::new(
-      412,
-      3,
-      19,
-      hour=17,
-      minute=5,
-      second=23,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=968, seconds=60487, microseconds=169444),
+    @datetime.DateTime(412, 3, 19, hour=17, minute=5, second=23, microsecond=0),
+    @datetime.TimeDelta(days=968, seconds=60487, microseconds=169444),
     Some("0414-11-13 09:53:30.169444"),
   )
   check_add(
-    @datetime.DateTime::new(
-      7537,
-      7,
-      13,
-      hour=20,
-      minute=5,
-      second=52,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=4946, seconds=6265, microseconds=17874),
+    @datetime.DateTime(7537, 7, 13, hour=20, minute=5, second=52, microsecond=0),
+    @datetime.TimeDelta(days=4946, seconds=6265, microseconds=17874),
     Some("7551-01-27 21:50:17.017874"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4697,
       8,
       20,
@@ -18932,11 +18465,11 @@ test "cpython: datetime + timedelta" {
       second=14,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-1170, seconds=35743, microseconds=610829),
+    @datetime.TimeDelta(days=-1170, seconds=35743, microseconds=610829),
     Some("4694-06-08 06:08:57.610829"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4582,
       11,
       19,
@@ -18945,11 +18478,11 @@ test "cpython: datetime + timedelta" {
       second=3,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=2007, seconds=73588, microseconds=797444),
+    @datetime.TimeDelta(days=2007, seconds=73588, microseconds=797444),
     Some("4588-05-19 20:04:31.797444"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1308,
       12,
       27,
@@ -18958,24 +18491,16 @@ test "cpython: datetime + timedelta" {
       second=29,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=3165, seconds=60015, microseconds=22038),
+    @datetime.TimeDelta(days=3165, seconds=60015, microseconds=22038),
     Some("1317-08-28 08:47:44.022038"),
   )
   check_add(
-    @datetime.DateTime::new(
-      7204,
-      6,
-      18,
-      hour=1,
-      minute=19,
-      second=1,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-3172, seconds=23480, microseconds=801542),
+    @datetime.DateTime(7204, 6, 18, hour=1, minute=19, second=1, microsecond=0),
+    @datetime.TimeDelta(days=-3172, seconds=23480, microseconds=801542),
     Some("7195-10-12 07:50:21.801542"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1975,
       12,
       25,
@@ -18984,11 +18509,11 @@ test "cpython: datetime + timedelta" {
       second=35,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=4593, seconds=1375, microseconds=883767),
+    @datetime.TimeDelta(days=4593, seconds=1375, microseconds=883767),
     Some("1988-07-22 01:48:30.883767"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1930,
       11,
       8,
@@ -18997,11 +18522,11 @@ test "cpython: datetime + timedelta" {
       second=24,
       microsecond=726040,
     ),
-    @datetime.TimeDelta::new(days=1855, seconds=63376, microseconds=603746),
+    @datetime.TimeDelta(days=1855, seconds=63376, microseconds=603746),
     Some("1935-12-08 02:49:41.329786"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8653,
       7,
       26,
@@ -19010,11 +18535,11 @@ test "cpython: datetime + timedelta" {
       second=22,
       microsecond=532556,
     ),
-    @datetime.TimeDelta::new(days=2869, seconds=37179, microseconds=857307),
+    @datetime.TimeDelta(days=2869, seconds=37179, microseconds=857307),
     Some("8661-06-03 14:27:02.389863"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9967,
       11,
       13,
@@ -19023,24 +18548,16 @@ test "cpython: datetime + timedelta" {
       second=7,
       microsecond=589605,
     ),
-    @datetime.TimeDelta::new(days=1059, seconds=57668, microseconds=282438),
+    @datetime.TimeDelta(days=1059, seconds=57668, microseconds=282438),
     Some("9970-10-08 08:10:15.872043"),
   )
   check_add(
-    @datetime.DateTime::new(
-      7016,
-      3,
-      4,
-      hour=6,
-      minute=34,
-      second=48,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=2248, seconds=33228, microseconds=738567),
+    @datetime.DateTime(7016, 3, 4, hour=6, minute=34, second=48, microsecond=0),
+    @datetime.TimeDelta(days=2248, seconds=33228, microseconds=738567),
     Some("7022-04-30 15:48:36.738567"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1942,
       6,
       14,
@@ -19049,24 +18566,16 @@ test "cpython: datetime + timedelta" {
       second=27,
       microsecond=121161,
     ),
-    @datetime.TimeDelta::new(days=1550, seconds=47189, microseconds=20297),
+    @datetime.TimeDelta(days=1550, seconds=47189, microseconds=20297),
     Some("1946-09-11 14:02:56.141458"),
   )
   check_add(
-    @datetime.DateTime::new(
-      7957,
-      3,
-      30,
-      hour=9,
-      minute=22,
-      second=16,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-3827, seconds=28192, microseconds=627858),
+    @datetime.DateTime(7957, 3, 30, hour=9, minute=22, second=16, microsecond=0),
+    @datetime.TimeDelta(days=-3827, seconds=28192, microseconds=627858),
     Some("7946-10-07 17:12:08.627858"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2843,
       4,
       18,
@@ -19075,24 +18584,16 @@ test "cpython: datetime + timedelta" {
       second=45,
       microsecond=998483,
     ),
-    @datetime.TimeDelta::new(days=1555, seconds=22741, microseconds=666628),
+    @datetime.TimeDelta(days=1555, seconds=22741, microseconds=666628),
     Some("2847-07-21 15:24:47.665111"),
   )
   check_add(
-    @datetime.DateTime::new(
-      8276,
-      5,
-      11,
-      hour=3,
-      minute=47,
-      second=57,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=2285, seconds=62365, microseconds=246274),
+    @datetime.DateTime(8276, 5, 11, hour=3, minute=47, second=57, microsecond=0),
+    @datetime.TimeDelta(days=2285, seconds=62365, microseconds=246274),
     Some("8282-08-13 21:07:22.246274"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7096,
       9,
       26,
@@ -19101,11 +18602,11 @@ test "cpython: datetime + timedelta" {
       second=34,
       microsecond=899284,
     ),
-    @datetime.TimeDelta::new(days=1921, seconds=52703, microseconds=61842),
+    @datetime.TimeDelta(days=1921, seconds=52703, microseconds=61842),
     Some("7102-01-01 01:51:57.961126"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1999,
       8,
       6,
@@ -19114,24 +18615,16 @@ test "cpython: datetime + timedelta" {
       second=24,
       microsecond=831466,
     ),
-    @datetime.TimeDelta::new(days=4142, seconds=47893, microseconds=225363),
+    @datetime.TimeDelta(days=4142, seconds=47893, microseconds=225363),
     Some("2010-12-09 11:51:38.056829"),
   )
   check_add(
-    @datetime.DateTime::new(
-      270,
-      5,
-      9,
-      hour=4,
-      minute=55,
-      second=40,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-3777, seconds=17143, microseconds=769490),
+    @datetime.DateTime(270, 5, 9, hour=4, minute=55, second=40, microsecond=0),
+    @datetime.TimeDelta(days=-3777, seconds=17143, microseconds=769490),
     Some("0260-01-05 09:41:23.769490"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4046,
       7,
       22,
@@ -19140,11 +18633,11 @@ test "cpython: datetime + timedelta" {
       second=17,
       microsecond=251890,
     ),
-    @datetime.TimeDelta::new(days=-4457, seconds=38281, microseconds=713353),
+    @datetime.TimeDelta(days=-4457, seconds=38281, microseconds=713353),
     Some("4034-05-10 00:00:18.965243"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7130,
       5,
       22,
@@ -19153,11 +18646,11 @@ test "cpython: datetime + timedelta" {
       second=57,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=2835, seconds=50033, microseconds=689638),
+    @datetime.TimeDelta(days=2835, seconds=50033, microseconds=689638),
     Some("7138-02-25 04:40:50.689638"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1966,
       6,
       21,
@@ -19166,11 +18659,11 @@ test "cpython: datetime + timedelta" {
       second=52,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=4976, seconds=51809, microseconds=68167),
+    @datetime.TimeDelta(days=4976, seconds=51809, microseconds=68167),
     Some("1980-02-05 09:48:21.068167"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4478,
       10,
       20,
@@ -19179,37 +18672,21 @@ test "cpython: datetime + timedelta" {
       second=13,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=4846, seconds=44092, microseconds=305402),
+    @datetime.TimeDelta(days=4846, seconds=44092, microseconds=305402),
     Some("4492-01-26 20:48:05.305402"),
   )
   check_add(
-    @datetime.DateTime::new(
-      5006,
-      4,
-      12,
-      hour=13,
-      minute=55,
-      second=5,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=457, seconds=41712, microseconds=453031),
+    @datetime.DateTime(5006, 4, 12, hour=13, minute=55, second=5, microsecond=0),
+    @datetime.TimeDelta(days=457, seconds=41712, microseconds=453031),
     Some("5007-07-14 01:30:17.453031"),
   )
   check_add(
-    @datetime.DateTime::new(
-      2081,
-      7,
-      26,
-      hour=8,
-      minute=3,
-      second=30,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-2660, seconds=2576, microseconds=986502),
+    @datetime.DateTime(2081, 7, 26, hour=8, minute=3, second=30, microsecond=0),
+    @datetime.TimeDelta(days=-2660, seconds=2576, microseconds=986502),
     Some("2074-04-14 08:46:26.986502"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7417,
       11,
       30,
@@ -19218,11 +18695,11 @@ test "cpython: datetime + timedelta" {
       second=17,
       microsecond=118424,
     ),
-    @datetime.TimeDelta::new(days=-3507, seconds=23922, microseconds=15384),
+    @datetime.TimeDelta(days=-3507, seconds=23922, microseconds=15384),
     Some("7408-04-25 01:53:59.133808"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5032,
       12,
       22,
@@ -19231,11 +18708,11 @@ test "cpython: datetime + timedelta" {
       second=22,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=685, seconds=61987, microseconds=249083),
+    @datetime.TimeDelta(days=685, seconds=61987, microseconds=249083),
     Some("5034-11-08 01:55:29.249083"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2051,
       11,
       22,
@@ -19244,24 +18721,16 @@ test "cpython: datetime + timedelta" {
       second=23,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-3552, seconds=37245, microseconds=198599),
+    @datetime.TimeDelta(days=-3552, seconds=37245, microseconds=198599),
     Some("2042-03-02 12:07:08.198599"),
   )
   check_add(
-    @datetime.DateTime::new(
-      4984,
-      5,
-      24,
-      hour=20,
-      minute=4,
-      second=2,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=2313, seconds=69651, microseconds=790428),
+    @datetime.DateTime(4984, 5, 24, hour=20, minute=4, second=2, microsecond=0),
+    @datetime.TimeDelta(days=2313, seconds=69651, microseconds=790428),
     Some("4990-09-24 15:24:53.790428"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1960,
       9,
       7,
@@ -19270,37 +18739,21 @@ test "cpython: datetime + timedelta" {
       second=20,
       microsecond=105377,
     ),
-    @datetime.TimeDelta::new(days=1485, seconds=10983, microseconds=10102),
+    @datetime.TimeDelta(days=1485, seconds=10983, microseconds=10102),
     Some("1964-10-01 03:30:23.115479"),
   )
   check_add(
-    @datetime.DateTime::new(
-      2606,
-      3,
-      12,
-      hour=21,
-      minute=16,
-      second=4,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-2502, seconds=5060, microseconds=146094),
+    @datetime.DateTime(2606, 3, 12, hour=21, minute=16, second=4, microsecond=0),
+    @datetime.TimeDelta(days=-2502, seconds=5060, microseconds=146094),
     Some("2599-05-05 22:40:24.146094"),
   )
   check_add(
-    @datetime.DateTime::new(
-      4592,
-      8,
-      20,
-      hour=12,
-      minute=37,
-      second=9,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=3101, seconds=84815, microseconds=756312),
+    @datetime.DateTime(4592, 8, 20, hour=12, minute=37, second=9, microsecond=0),
+    @datetime.TimeDelta(days=3101, seconds=84815, microseconds=756312),
     Some("4601-02-17 12:10:44.756312"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2013,
       7,
       30,
@@ -19309,50 +18762,26 @@ test "cpython: datetime + timedelta" {
       second=0,
       microsecond=522009,
     ),
-    @datetime.TimeDelta::new(days=-3267, seconds=49352, microseconds=350938),
+    @datetime.TimeDelta(days=-3267, seconds=49352, microseconds=350938),
     Some("2004-08-19 21:29:32.872947"),
   )
   check_add(
-    @datetime.DateTime::new(
-      7556,
-      6,
-      11,
-      hour=23,
-      minute=54,
-      second=8,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-2689, seconds=75712, microseconds=895512),
+    @datetime.DateTime(7556, 6, 11, hour=23, minute=54, second=8, microsecond=0),
+    @datetime.TimeDelta(days=-2689, seconds=75712, microseconds=895512),
     Some("7549-01-31 20:56:00.895512"),
   )
   check_add(
-    @datetime.DateTime::new(
-      6110,
-      2,
-      13,
-      hour=0,
-      minute=18,
-      second=11,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=922, seconds=1217, microseconds=797587),
+    @datetime.DateTime(6110, 2, 13, hour=0, minute=18, second=11, microsecond=0),
+    @datetime.TimeDelta(days=922, seconds=1217, microseconds=797587),
     Some("6112-08-23 00:38:28.797587"),
   )
   check_add(
-    @datetime.DateTime::new(
-      1900,
-      6,
-      9,
-      hour=6,
-      minute=25,
-      second=46,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-3509, seconds=47649, microseconds=518133),
+    @datetime.DateTime(1900, 6, 9, hour=6, minute=25, second=46, microsecond=0),
+    @datetime.TimeDelta(days=-3509, seconds=47649, microseconds=518133),
     Some("1890-10-30 19:39:55.518133"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2030,
       10,
       8,
@@ -19361,24 +18790,16 @@ test "cpython: datetime + timedelta" {
       second=58,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=736, seconds=56515, microseconds=833828),
+    @datetime.TimeDelta(days=736, seconds=56515, microseconds=833828),
     Some("2032-10-14 05:14:53.833828"),
   )
   check_add(
-    @datetime.DateTime::new(
-      4723,
-      4,
-      1,
-      hour=20,
-      minute=54,
-      second=7,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-1350, seconds=43346, microseconds=653699),
+    @datetime.DateTime(4723, 4, 1, hour=20, minute=54, second=7, microsecond=0),
+    @datetime.TimeDelta(days=-1350, seconds=43346, microseconds=653699),
     Some("4719-07-22 08:56:33.653699"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8209,
       8,
       23,
@@ -19387,24 +18808,16 @@ test "cpython: datetime + timedelta" {
       second=59,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=1618, seconds=21239, microseconds=584218),
+    @datetime.TimeDelta(days=1618, seconds=21239, microseconds=584218),
     Some("8214-01-27 16:21:58.584218"),
   )
   check_add(
-    @datetime.DateTime::new(
-      106,
-      6,
-      1,
-      hour=22,
-      minute=57,
-      second=18,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=1189, seconds=53784, microseconds=753502),
+    @datetime.DateTime(106, 6, 1, hour=22, minute=57, second=18, microsecond=0),
+    @datetime.TimeDelta(days=1189, seconds=53784, microseconds=753502),
     Some("0109-09-03 13:53:42.753502"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4458,
       8,
       16,
@@ -19413,11 +18826,11 @@ test "cpython: datetime + timedelta" {
       second=9,
       microsecond=585781,
     ),
-    @datetime.TimeDelta::new(days=695, seconds=47401, microseconds=172062),
+    @datetime.TimeDelta(days=695, seconds=47401, microseconds=172062),
     Some("4460-07-11 17:14:10.757843"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9846,
       1,
       18,
@@ -19426,50 +18839,26 @@ test "cpython: datetime + timedelta" {
       second=24,
       microsecond=758161,
     ),
-    @datetime.TimeDelta::new(days=37, seconds=61749, microseconds=883501),
+    @datetime.TimeDelta(days=37, seconds=61749, microseconds=883501),
     Some("9846-02-25 13:02:34.641662"),
   )
   check_add(
-    @datetime.DateTime::new(
-      6740,
-      6,
-      14,
-      hour=5,
-      minute=35,
-      second=25,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=1635, seconds=21505, microseconds=258931),
+    @datetime.DateTime(6740, 6, 14, hour=5, minute=35, second=25, microsecond=0),
+    @datetime.TimeDelta(days=1635, seconds=21505, microseconds=258931),
     Some("6744-12-05 11:33:50.258931"),
   )
   check_add(
-    @datetime.DateTime::new(
-      1175,
-      5,
-      17,
-      hour=2,
-      minute=29,
-      second=57,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=1547, seconds=52516, microseconds=439830),
+    @datetime.DateTime(1175, 5, 17, hour=2, minute=29, second=57, microsecond=0),
+    @datetime.TimeDelta(days=1547, seconds=52516, microseconds=439830),
     Some("1179-08-11 17:05:13.439830"),
   )
   check_add(
-    @datetime.DateTime::new(
-      9725,
-      9,
-      18,
-      hour=16,
-      minute=7,
-      second=52,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-2369, seconds=35555, microseconds=286335),
+    @datetime.DateTime(9725, 9, 18, hour=16, minute=7, second=52, microsecond=0),
+    @datetime.TimeDelta(days=-2369, seconds=35555, microseconds=286335),
     Some("9719-03-26 02:00:27.286335"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1900,
       2,
       14,
@@ -19478,11 +18867,11 @@ test "cpython: datetime + timedelta" {
       second=34,
       microsecond=77748,
     ),
-    @datetime.TimeDelta::new(days=1188, seconds=79005, microseconds=207101),
+    @datetime.TimeDelta(days=1188, seconds=79005, microseconds=207101),
     Some("1903-05-19 07:57:19.284849"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4826,
       10,
       28,
@@ -19491,37 +18880,21 @@ test "cpython: datetime + timedelta" {
       second=37,
       microsecond=799106,
     ),
-    @datetime.TimeDelta::new(days=-1480, seconds=63455, microseconds=109330),
+    @datetime.TimeDelta(days=-1480, seconds=63455, microseconds=109330),
     Some("4822-10-10 05:56:12.908436"),
   )
   check_add(
-    @datetime.DateTime::new(
-      7405,
-      1,
-      24,
-      hour=1,
-      minute=47,
-      second=28,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=1119, seconds=59728, microseconds=712992),
+    @datetime.DateTime(7405, 1, 24, hour=1, minute=47, second=28, microsecond=0),
+    @datetime.TimeDelta(days=1119, seconds=59728, microseconds=712992),
     Some("7408-02-17 18:22:56.712992"),
   )
   check_add(
-    @datetime.DateTime::new(
-      1571,
-      9,
-      14,
-      hour=1,
-      minute=32,
-      second=46,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=1502, seconds=7517, microseconds=927091),
+    @datetime.DateTime(1571, 9, 14, hour=1, minute=32, second=46, microsecond=0),
+    @datetime.TimeDelta(days=1502, seconds=7517, microseconds=927091),
     Some("1575-10-25 03:38:03.927091"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1919,
       11,
       9,
@@ -19530,11 +18903,11 @@ test "cpython: datetime + timedelta" {
       second=49,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=3205, seconds=85678, microseconds=805995),
+    @datetime.TimeDelta(days=3205, seconds=85678, microseconds=805995),
     Some("1928-08-19 11:26:47.805995"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6905,
       12,
       29,
@@ -19543,11 +18916,11 @@ test "cpython: datetime + timedelta" {
       second=18,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=4422, seconds=28720, microseconds=652152),
+    @datetime.TimeDelta(days=4422, seconds=28720, microseconds=652152),
     Some("6918-02-06 22:19:58.652152"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       134,
       8,
       27,
@@ -19556,11 +18929,11 @@ test "cpython: datetime + timedelta" {
       second=17,
       microsecond=303580,
     ),
-    @datetime.TimeDelta::new(days=402, seconds=49397, microseconds=345702),
+    @datetime.TimeDelta(days=402, seconds=49397, microseconds=345702),
     Some("0135-10-04 09:33:34.649282"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7957,
       1,
       25,
@@ -19569,63 +18942,31 @@ test "cpython: datetime + timedelta" {
       second=12,
       microsecond=146651,
     ),
-    @datetime.TimeDelta::new(days=-640, seconds=71582, microseconds=641126),
+    @datetime.TimeDelta(days=-640, seconds=71582, microseconds=641126),
     Some("7955-04-27 17:29:14.787777"),
   )
   check_add(
-    @datetime.DateTime::new(
-      2027,
-      4,
-      2,
-      hour=22,
-      minute=25,
-      second=50,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=1367, seconds=20851, microseconds=212705),
+    @datetime.DateTime(2027, 4, 2, hour=22, minute=25, second=50, microsecond=0),
+    @datetime.TimeDelta(days=1367, seconds=20851, microseconds=212705),
     Some("2030-12-30 04:13:21.212705"),
   )
   check_add(
-    @datetime.DateTime::new(
-      9501,
-      8,
-      11,
-      hour=5,
-      minute=39,
-      second=48,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-4582, seconds=60573, microseconds=465592),
+    @datetime.DateTime(9501, 8, 11, hour=5, minute=39, second=48, microsecond=0),
+    @datetime.TimeDelta(days=-4582, seconds=60573, microseconds=465592),
     Some("9489-01-23 22:29:21.465592"),
   )
   check_add(
-    @datetime.DateTime::new(
-      787,
-      2,
-      18,
-      hour=5,
-      minute=57,
-      second=56,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=2842, seconds=41465, microseconds=376106),
+    @datetime.DateTime(787, 2, 18, hour=5, minute=57, second=56, microsecond=0),
+    @datetime.TimeDelta(days=2842, seconds=41465, microseconds=376106),
     Some("0794-11-30 17:29:01.376106"),
   )
   check_add(
-    @datetime.DateTime::new(
-      5252,
-      4,
-      24,
-      hour=6,
-      minute=50,
-      second=15,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-1400, seconds=31688, microseconds=729301),
+    @datetime.DateTime(5252, 4, 24, hour=6, minute=50, second=15, microsecond=0),
+    @datetime.TimeDelta(days=-1400, seconds=31688, microseconds=729301),
     Some("5248-06-24 15:38:23.729301"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2247,
       10,
       14,
@@ -19634,24 +18975,16 @@ test "cpython: datetime + timedelta" {
       second=4,
       microsecond=404629,
     ),
-    @datetime.TimeDelta::new(days=380, seconds=45370, microseconds=332107),
+    @datetime.TimeDelta(days=380, seconds=45370, microseconds=332107),
     Some("2248-10-29 09:01:14.736736"),
   )
   check_add(
-    @datetime.DateTime::new(
-      9447,
-      1,
-      5,
-      hour=13,
-      minute=28,
-      second=39,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=4006, seconds=25405, microseconds=218122),
+    @datetime.DateTime(9447, 1, 5, hour=13, minute=28, second=39, microsecond=0),
+    @datetime.TimeDelta(days=4006, seconds=25405, microseconds=218122),
     Some("9457-12-24 20:32:04.218122"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2046,
       8,
       25,
@@ -19660,11 +18993,11 @@ test "cpython: datetime + timedelta" {
       second=17,
       microsecond=317621,
     ),
-    @datetime.TimeDelta::new(days=-184, seconds=34285, microseconds=657230),
+    @datetime.TimeDelta(days=-184, seconds=34285, microseconds=657230),
     Some("2046-02-23 05:29:42.974851"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2039,
       4,
       21,
@@ -19673,11 +19006,11 @@ test "cpython: datetime + timedelta" {
       second=2,
       microsecond=897558,
     ),
-    @datetime.TimeDelta::new(days=1459, seconds=29458, microseconds=487861),
+    @datetime.TimeDelta(days=1459, seconds=29458, microseconds=487861),
     Some("2043-04-19 13:17:01.385419"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2022,
       12,
       24,
@@ -19686,11 +19019,11 @@ test "cpython: datetime + timedelta" {
       second=59,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-3970, seconds=7483, microseconds=295164),
+    @datetime.TimeDelta(days=-3970, seconds=7483, microseconds=295164),
     Some("2012-02-10 19:15:42.295164"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7237,
       10,
       17,
@@ -19699,37 +19032,21 @@ test "cpython: datetime + timedelta" {
       second=33,
       microsecond=940646,
     ),
-    @datetime.TimeDelta::new(days=3660, seconds=56029, microseconds=690531),
+    @datetime.TimeDelta(days=3660, seconds=56029, microseconds=690531),
     Some("7247-10-26 09:34:23.631177"),
   )
   check_add(
-    @datetime.DateTime::new(
-      1965,
-      7,
-      3,
-      hour=8,
-      minute=43,
-      second=36,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=2935, seconds=77655, microseconds=705999),
+    @datetime.DateTime(1965, 7, 3, hour=8, minute=43, second=36, microsecond=0),
+    @datetime.TimeDelta(days=2935, seconds=77655, microseconds=705999),
     Some("1973-07-17 06:17:51.705999"),
   )
   check_add(
-    @datetime.DateTime::new(
-      2072,
-      3,
-      19,
-      hour=6,
-      minute=11,
-      second=44,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=930, seconds=17862, microseconds=748515),
+    @datetime.DateTime(2072, 3, 19, hour=6, minute=11, second=44, microsecond=0),
+    @datetime.TimeDelta(days=930, seconds=17862, microseconds=748515),
     Some("2074-10-05 11:09:26.748515"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5541,
       5,
       12,
@@ -19738,11 +19055,11 @@ test "cpython: datetime + timedelta" {
       second=19,
       microsecond=548127,
     ),
-    @datetime.TimeDelta::new(days=4671, seconds=67734, microseconds=842907),
+    @datetime.TimeDelta(days=4671, seconds=67734, microseconds=842907),
     Some("5554-02-25 16:29:14.391034"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2047,
       9,
       18,
@@ -19751,11 +19068,11 @@ test "cpython: datetime + timedelta" {
       second=38,
       microsecond=552201,
     ),
-    @datetime.TimeDelta::new(days=3741, seconds=20152, microseconds=146781),
+    @datetime.TimeDelta(days=3741, seconds=20152, microseconds=146781),
     Some("2057-12-15 10:28:30.698982"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2548,
       3,
       12,
@@ -19764,11 +19081,11 @@ test "cpython: datetime + timedelta" {
       second=18,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-4134, seconds=7235, microseconds=219166),
+    @datetime.TimeDelta(days=-4134, seconds=7235, microseconds=219166),
     Some("2536-11-16 12:54:53.219166"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       755,
       12,
       20,
@@ -19777,37 +19094,21 @@ test "cpython: datetime + timedelta" {
       second=33,
       microsecond=7028,
     ),
-    @datetime.TimeDelta::new(days=368, seconds=10324, microseconds=125573),
+    @datetime.TimeDelta(days=368, seconds=10324, microseconds=125573),
     Some("0756-12-22 17:20:37.132601"),
   )
   check_add(
-    @datetime.DateTime::new(
-      808,
-      8,
-      27,
-      hour=14,
-      minute=41,
-      second=36,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-4813, seconds=86252, microseconds=710820),
+    @datetime.DateTime(808, 8, 27, hour=14, minute=41, second=36, microsecond=0),
+    @datetime.TimeDelta(days=-4813, seconds=86252, microseconds=710820),
     Some("0795-06-25 14:39:08.710820"),
   )
   check_add(
-    @datetime.DateTime::new(
-      5592,
-      5,
-      11,
-      hour=5,
-      minute=24,
-      second=25,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=2816, seconds=1428, microseconds=791764),
+    @datetime.DateTime(5592, 5, 11, hour=5, minute=24, second=25, microsecond=0),
+    @datetime.TimeDelta(days=2816, seconds=1428, microseconds=791764),
     Some("5600-01-26 05:48:13.791764"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2083,
       5,
       21,
@@ -19816,11 +19117,11 @@ test "cpython: datetime + timedelta" {
       second=39,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-2248, seconds=77827, microseconds=905530),
+    @datetime.TimeDelta(days=-2248, seconds=77827, microseconds=905530),
     Some("2077-03-26 09:25:46.905530"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9840,
       8,
       26,
@@ -19829,11 +19130,11 @@ test "cpython: datetime + timedelta" {
       second=50,
       microsecond=247802,
     ),
-    @datetime.TimeDelta::new(days=3643, seconds=8177, microseconds=969902),
+    @datetime.TimeDelta(days=3643, seconds=8177, microseconds=969902),
     Some("9850-08-17 07:34:08.217704"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3720,
       3,
       12,
@@ -19842,11 +19143,11 @@ test "cpython: datetime + timedelta" {
       second=17,
       microsecond=790597,
     ),
-    @datetime.TimeDelta::new(days=2913, seconds=82376, microseconds=244591),
+    @datetime.TimeDelta(days=2913, seconds=82376, microseconds=244591),
     Some("3728-03-04 21:39:14.035188"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1569,
       8,
       27,
@@ -19855,24 +19156,16 @@ test "cpython: datetime + timedelta" {
       second=50,
       microsecond=677705,
     ),
-    @datetime.TimeDelta::new(days=3674, seconds=66053, microseconds=985658),
+    @datetime.TimeDelta(days=3674, seconds=66053, microseconds=985658),
     Some("1579-09-18 22:10:44.663363"),
   )
   check_add(
-    @datetime.DateTime::new(
-      6097,
-      8,
-      6,
-      hour=3,
-      minute=43,
-      second=32,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-2373, seconds=3980, microseconds=531869),
+    @datetime.DateTime(6097, 8, 6, hour=3, minute=43, second=32, microsecond=0),
+    @datetime.TimeDelta(days=-2373, seconds=3980, microseconds=531869),
     Some("6091-02-06 04:49:52.531869"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1151,
       4,
       29,
@@ -19881,50 +19174,26 @@ test "cpython: datetime + timedelta" {
       second=37,
       microsecond=613395,
     ),
-    @datetime.TimeDelta::new(days=2102, seconds=74661, microseconds=31661),
+    @datetime.TimeDelta(days=2102, seconds=74661, microseconds=31661),
     Some("1157-01-30 03:59:58.645056"),
   )
   check_add(
-    @datetime.DateTime::new(
-      6029,
-      4,
-      7,
-      hour=22,
-      minute=6,
-      second=34,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-1283, seconds=65764, microseconds=234369),
+    @datetime.DateTime(6029, 4, 7, hour=22, minute=6, second=34, microsecond=0),
+    @datetime.TimeDelta(days=-1283, seconds=65764, microseconds=234369),
     Some("6025-10-03 16:22:38.234369"),
   )
   check_add(
-    @datetime.DateTime::new(
-      2312,
-      6,
-      29,
-      hour=15,
-      minute=0,
-      second=6,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=2720, seconds=39438, microseconds=310895),
+    @datetime.DateTime(2312, 6, 29, hour=15, minute=0, second=6, microsecond=0),
+    @datetime.TimeDelta(days=2720, seconds=39438, microseconds=310895),
     Some("2319-12-11 01:57:24.310895"),
   )
   check_add(
-    @datetime.DateTime::new(
-      9415,
-      7,
-      30,
-      hour=0,
-      minute=58,
-      second=13,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-567, seconds=55869, microseconds=615608),
+    @datetime.DateTime(9415, 7, 30, hour=0, minute=58, second=13, microsecond=0),
+    @datetime.TimeDelta(days=-567, seconds=55869, microseconds=615608),
     Some("9414-01-09 16:29:22.615608"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7679,
       12,
       15,
@@ -19933,11 +19202,11 @@ test "cpython: datetime + timedelta" {
       second=20,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=3146, seconds=19864, microseconds=631255),
+    @datetime.TimeDelta(days=3146, seconds=19864, microseconds=631255),
     Some("7688-07-26 20:24:24.631255"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6970,
       12,
       23,
@@ -19946,11 +19215,11 @@ test "cpython: datetime + timedelta" {
       second=25,
       microsecond=119193,
     ),
-    @datetime.TimeDelta::new(days=-1430, seconds=25823, microseconds=30286),
+    @datetime.TimeDelta(days=-1430, seconds=25823, microseconds=30286),
     Some("6967-01-23 09:52:48.149479"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6527,
       2,
       15,
@@ -19959,24 +19228,16 @@ test "cpython: datetime + timedelta" {
       second=13,
       microsecond=731208,
     ),
-    @datetime.TimeDelta::new(days=1824, seconds=71747, microseconds=97953),
+    @datetime.TimeDelta(days=1824, seconds=71747, microseconds=97953),
     Some("6532-02-13 21:28:00.829161"),
   )
   check_add(
-    @datetime.DateTime::new(
-      5238,
-      5,
-      12,
-      hour=14,
-      minute=8,
-      second=37,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-2704, seconds=70559, microseconds=437724),
+    @datetime.DateTime(5238, 5, 12, hour=14, minute=8, second=37, microsecond=0),
+    @datetime.TimeDelta(days=-2704, seconds=70559, microseconds=437724),
     Some("5230-12-17 09:44:36.437724"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2475,
       11,
       18,
@@ -19985,11 +19246,11 @@ test "cpython: datetime + timedelta" {
       second=11,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=4989, seconds=19377, microseconds=670232),
+    @datetime.TimeDelta(days=4989, seconds=19377, microseconds=670232),
     Some("2489-07-16 05:48:08.670232"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1943,
       4,
       15,
@@ -19998,11 +19259,11 @@ test "cpython: datetime + timedelta" {
       second=43,
       microsecond=683492,
     ),
-    @datetime.TimeDelta::new(days=2677, seconds=48781, microseconds=703324),
+    @datetime.TimeDelta(days=2677, seconds=48781, microseconds=703324),
     Some("1950-08-14 13:03:45.386816"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2012,
       5,
       7,
@@ -20011,11 +19272,11 @@ test "cpython: datetime + timedelta" {
       second=36,
       microsecond=523071,
     ),
-    @datetime.TimeDelta::new(days=-816, seconds=31172, microseconds=500602),
+    @datetime.TimeDelta(days=-816, seconds=31172, microseconds=500602),
     Some("2010-02-12 08:21:09.023673"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3925,
       1,
       21,
@@ -20024,11 +19285,11 @@ test "cpython: datetime + timedelta" {
       second=30,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-850, seconds=77747, microseconds=452133),
+    @datetime.TimeDelta(days=-850, seconds=77747, microseconds=452133),
     Some("3922-09-25 09:34:17.452133"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4743,
       12,
       29,
@@ -20037,11 +19298,11 @@ test "cpython: datetime + timedelta" {
       second=41,
       microsecond=944647,
     ),
-    @datetime.TimeDelta::new(days=-740, seconds=61607, microseconds=782529),
+    @datetime.TimeDelta(days=-740, seconds=61607, microseconds=782529),
     Some("4741-12-19 18:14:29.727176"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7498,
       6,
       23,
@@ -20050,24 +19311,16 @@ test "cpython: datetime + timedelta" {
       second=47,
       microsecond=283167,
     ),
-    @datetime.TimeDelta::new(days=-1434, seconds=86218, microseconds=177205),
+    @datetime.TimeDelta(days=-1434, seconds=86218, microseconds=177205),
     Some("7494-07-21 11:35:45.460372"),
   )
   check_add(
-    @datetime.DateTime::new(
-      2080,
-      5,
-      19,
-      hour=8,
-      minute=34,
-      second=3,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-1146, seconds=41738, microseconds=275077),
+    @datetime.DateTime(2080, 5, 19, hour=8, minute=34, second=3, microsecond=0),
+    @datetime.TimeDelta(days=-1146, seconds=41738, microseconds=275077),
     Some("2077-03-30 20:09:41.275077"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1494,
       3,
       23,
@@ -20076,24 +19329,16 @@ test "cpython: datetime + timedelta" {
       second=18,
       microsecond=547304,
     ),
-    @datetime.TimeDelta::new(days=-3326, seconds=56249, microseconds=221426),
+    @datetime.TimeDelta(days=-3326, seconds=56249, microseconds=221426),
     Some("1485-02-12 21:21:47.768730"),
   )
   check_add(
-    @datetime.DateTime::new(
-      4268,
-      9,
-      8,
-      hour=13,
-      minute=44,
-      second=35,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=189, seconds=13382, microseconds=881326),
+    @datetime.DateTime(4268, 9, 8, hour=13, minute=44, second=35, microsecond=0),
+    @datetime.TimeDelta(days=189, seconds=13382, microseconds=881326),
     Some("4269-03-16 17:27:37.881326"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8125,
       3,
       12,
@@ -20102,11 +19347,11 @@ test "cpython: datetime + timedelta" {
       second=54,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-2344, seconds=77192, microseconds=536365),
+    @datetime.TimeDelta(days=-2344, seconds=77192, microseconds=536365),
     Some("8118-10-12 16:41:26.536365"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2037,
       12,
       25,
@@ -20115,11 +19360,11 @@ test "cpython: datetime + timedelta" {
       second=56,
       microsecond=384283,
     ),
-    @datetime.TimeDelta::new(days=-3872, seconds=26008, microseconds=583927),
+    @datetime.TimeDelta(days=-3872, seconds=26008, microseconds=583927),
     Some("2027-05-21 04:15:24.968210"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5511,
       12,
       29,
@@ -20128,11 +19373,11 @@ test "cpython: datetime + timedelta" {
       second=16,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=2723, seconds=27934, microseconds=966101),
+    @datetime.TimeDelta(days=2723, seconds=27934, microseconds=966101),
     Some("5519-06-14 00:50:50.966101"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2004,
       5,
       11,
@@ -20141,24 +19386,16 @@ test "cpython: datetime + timedelta" {
       second=31,
       microsecond=733246,
     ),
-    @datetime.TimeDelta::new(days=2337, seconds=73814, microseconds=702184),
+    @datetime.TimeDelta(days=2337, seconds=73814, microseconds=702184),
     Some("2010-10-05 14:24:46.435430"),
   )
   check_add(
-    @datetime.DateTime::new(
-      5271,
-      3,
-      17,
-      hour=3,
-      minute=50,
-      second=52,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-2334, seconds=72251, microseconds=343885),
+    @datetime.DateTime(5271, 3, 17, hour=3, minute=50, second=52, microsecond=0),
+    @datetime.TimeDelta(days=-2334, seconds=72251, microseconds=343885),
     Some("5264-10-25 23:55:03.343885"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2066,
       4,
       18,
@@ -20167,11 +19404,11 @@ test "cpython: datetime + timedelta" {
       second=35,
       microsecond=540519,
     ),
-    @datetime.TimeDelta::new(days=-3264, seconds=39081, microseconds=638436),
+    @datetime.TimeDelta(days=-3264, seconds=39081, microseconds=638436),
     Some("2057-05-11 22:56:57.178955"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8964,
       9,
       3,
@@ -20180,11 +19417,11 @@ test "cpython: datetime + timedelta" {
       second=36,
       microsecond=722271,
     ),
-    @datetime.TimeDelta::new(days=2015, seconds=3060, microseconds=395219),
+    @datetime.TimeDelta(days=2015, seconds=3060, microseconds=395219),
     Some("8970-03-11 02:32:37.117490"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1783,
       10,
       3,
@@ -20193,24 +19430,16 @@ test "cpython: datetime + timedelta" {
       second=35,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=4177, seconds=44134, microseconds=198076),
+    @datetime.TimeDelta(days=4177, seconds=44134, microseconds=198076),
     Some("1795-03-12 05:10:09.198076"),
   )
   check_add(
-    @datetime.DateTime::new(
-      2047,
-      3,
-      3,
-      hour=22,
-      minute=59,
-      second=17,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=2075, seconds=4633, microseconds=203143),
+    @datetime.DateTime(2047, 3, 3, hour=22, minute=59, second=17, microsecond=0),
+    @datetime.TimeDelta(days=2075, seconds=4633, microseconds=203143),
     Some("2052-11-07 00:16:30.203143"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7219,
       2,
       7,
@@ -20219,11 +19448,11 @@ test "cpython: datetime + timedelta" {
       second=30,
       microsecond=279719,
     ),
-    @datetime.TimeDelta::new(days=2307, seconds=83346, microseconds=397928),
+    @datetime.TimeDelta(days=2307, seconds=83346, microseconds=397928),
     Some("7225-06-03 04:03:36.677647"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1053,
       11,
       9,
@@ -20232,11 +19461,11 @@ test "cpython: datetime + timedelta" {
       second=24,
       microsecond=372870,
     ),
-    @datetime.TimeDelta::new(days=4712, seconds=41061, microseconds=999056),
+    @datetime.TimeDelta(days=4712, seconds=41061, microseconds=999056),
     Some("1066-10-05 06:29:46.371926"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5167,
       10,
       20,
@@ -20245,50 +19474,26 @@ test "cpython: datetime + timedelta" {
       second=58,
       microsecond=547321,
     ),
-    @datetime.TimeDelta::new(days=3504, seconds=74438, microseconds=737891),
+    @datetime.TimeDelta(days=3504, seconds=74438, microseconds=737891),
     Some("5177-05-24 20:59:37.285212"),
   )
   check_add(
-    @datetime.DateTime::new(
-      6873,
-      9,
-      21,
-      hour=3,
-      minute=9,
-      second=17,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=2873, seconds=86175, microseconds=357935),
+    @datetime.DateTime(6873, 9, 21, hour=3, minute=9, second=17, microsecond=0),
+    @datetime.TimeDelta(days=2873, seconds=86175, microseconds=357935),
     Some("6881-08-04 03:05:32.357935"),
   )
   check_add(
-    @datetime.DateTime::new(
-      1967,
-      4,
-      20,
-      hour=1,
-      minute=8,
-      second=4,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-2505, seconds=12636, microseconds=783803),
+    @datetime.DateTime(1967, 4, 20, hour=1, minute=8, second=4, microsecond=0),
+    @datetime.TimeDelta(days=-2505, seconds=12636, microseconds=783803),
     Some("1960-06-10 04:38:40.783803"),
   )
   check_add(
-    @datetime.DateTime::new(
-      1931,
-      4,
-      11,
-      hour=2,
-      minute=35,
-      second=29,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=3341, seconds=59855, microseconds=711607),
+    @datetime.DateTime(1931, 4, 11, hour=2, minute=35, second=29, microsecond=0),
+    @datetime.TimeDelta(days=3341, seconds=59855, microseconds=711607),
     Some("1940-06-03 19:13:04.711607"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9700,
       9,
       26,
@@ -20297,11 +19502,11 @@ test "cpython: datetime + timedelta" {
       second=14,
       microsecond=722204,
     ),
-    @datetime.TimeDelta::new(days=1143, seconds=78272, microseconds=647207),
+    @datetime.TimeDelta(days=1143, seconds=78272, microseconds=647207),
     Some("9703-11-14 06:14:47.369411"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9669,
       4,
       17,
@@ -20310,11 +19515,11 @@ test "cpython: datetime + timedelta" {
       second=45,
       microsecond=765484,
     ),
-    @datetime.TimeDelta::new(days=-963, seconds=71401, microseconds=116052),
+    @datetime.TimeDelta(days=-963, seconds=71401, microseconds=116052),
     Some("9666-08-29 10:33:46.881536"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2874,
       6,
       4,
@@ -20323,24 +19528,16 @@ test "cpython: datetime + timedelta" {
       second=45,
       microsecond=10996,
     ),
-    @datetime.TimeDelta::new(days=-3066, seconds=37191, microseconds=325410),
+    @datetime.TimeDelta(days=-3066, seconds=37191, microseconds=325410),
     Some("2866-01-12 10:18:36.336406"),
   )
   check_add(
-    @datetime.DateTime::new(
-      1986,
-      1,
-      23,
-      hour=12,
-      minute=9,
-      second=13,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-1847, seconds=54353, microseconds=673603),
+    @datetime.DateTime(1986, 1, 23, hour=12, minute=9, second=13, microsecond=0),
+    @datetime.TimeDelta(days=-1847, seconds=54353, microseconds=673603),
     Some("1981-01-03 03:15:06.673603"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6348,
       1,
       17,
@@ -20349,11 +19546,11 @@ test "cpython: datetime + timedelta" {
       second=32,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=1437, seconds=41453, microseconds=695362),
+    @datetime.TimeDelta(days=1437, seconds=41453, microseconds=695362),
     Some("6351-12-25 09:55:25.695362"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1969,
       6,
       17,
@@ -20362,11 +19559,11 @@ test "cpython: datetime + timedelta" {
       second=8,
       microsecond=246456,
     ),
-    @datetime.TimeDelta::new(days=-2248, seconds=2858, microseconds=216662),
+    @datetime.TimeDelta(days=-2248, seconds=2858, microseconds=216662),
     Some("1963-04-22 21:55:46.463118"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1901,
       12,
       14,
@@ -20375,24 +19572,16 @@ test "cpython: datetime + timedelta" {
       second=3,
       microsecond=259036,
     ),
-    @datetime.TimeDelta::new(days=-821, seconds=55034, microseconds=557326),
+    @datetime.TimeDelta(days=-821, seconds=55034, microseconds=557326),
     Some("1899-09-14 23:56:17.816362"),
   )
   check_add(
-    @datetime.DateTime::new(
-      2006,
-      3,
-      26,
-      hour=4,
-      minute=37,
-      second=22,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=417, seconds=6511, microseconds=961720),
+    @datetime.DateTime(2006, 3, 26, hour=4, minute=37, second=22, microsecond=0),
+    @datetime.TimeDelta(days=417, seconds=6511, microseconds=961720),
     Some("2007-05-17 06:25:53.961720"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2021,
       1,
       8,
@@ -20401,37 +19590,21 @@ test "cpython: datetime + timedelta" {
       second=42,
       microsecond=26179,
     ),
-    @datetime.TimeDelta::new(days=-4351, seconds=37818, microseconds=56451),
+    @datetime.TimeDelta(days=-4351, seconds=37818, microseconds=56451),
     Some("2009-02-09 15:38:00.082630"),
   )
   check_add(
-    @datetime.DateTime::new(
-      9706,
-      4,
-      15,
-      hour=6,
-      minute=33,
-      second=49,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=3391, seconds=47476, microseconds=919294),
+    @datetime.DateTime(9706, 4, 15, hour=6, minute=33, second=49, microsecond=0),
+    @datetime.TimeDelta(days=3391, seconds=47476, microseconds=919294),
     Some("9715-07-28 19:45:05.919294"),
   )
   check_add(
-    @datetime.DateTime::new(
-      1979,
-      2,
-      15,
-      hour=2,
-      minute=37,
-      second=5,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=3903, seconds=25321, microseconds=357174),
+    @datetime.DateTime(1979, 2, 15, hour=2, minute=37, second=5, microsecond=0),
+    @datetime.TimeDelta(days=3903, seconds=25321, microseconds=357174),
     Some("1989-10-23 09:39:06.357174"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2016,
       9,
       19,
@@ -20440,24 +19613,16 @@ test "cpython: datetime + timedelta" {
       second=5,
       microsecond=873401,
     ),
-    @datetime.TimeDelta::new(days=143, seconds=51695, microseconds=378976),
+    @datetime.TimeDelta(days=143, seconds=51695, microseconds=378976),
     Some("2017-02-09 18:08:41.252377"),
   )
   check_add(
-    @datetime.DateTime::new(
-      7796,
-      8,
-      2,
-      hour=22,
-      minute=41,
-      second=43,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-1892, seconds=61876, microseconds=343219),
+    @datetime.DateTime(7796, 8, 2, hour=22, minute=41, second=43, microsecond=0),
+    @datetime.TimeDelta(days=-1892, seconds=61876, microseconds=343219),
     Some("7791-05-30 15:52:59.343219"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1948,
       10,
       2,
@@ -20466,11 +19631,11 @@ test "cpython: datetime + timedelta" {
       second=33,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=-3682, seconds=19017, microseconds=882080),
+    @datetime.TimeDelta(days=-3682, seconds=19017, microseconds=882080),
     Some("1938-09-04 04:08:30.882080"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3996,
       8,
       28,
@@ -20479,11 +19644,11 @@ test "cpython: datetime + timedelta" {
       second=12,
       microsecond=709832,
     ),
-    @datetime.TimeDelta::new(days=292, seconds=43079, microseconds=982001),
+    @datetime.TimeDelta(days=292, seconds=43079, microseconds=982001),
     Some("3997-06-17 09:14:12.691833"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7613,
       8,
       17,
@@ -20492,11 +19657,11 @@ test "cpython: datetime + timedelta" {
       second=39,
       microsecond=279552,
     ),
-    @datetime.TimeDelta::new(days=4840, seconds=13348, microseconds=537817),
+    @datetime.TimeDelta(days=4840, seconds=13348, microseconds=537817),
     Some("7626-11-17 23:55:07.817369"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8512,
       10,
       10,
@@ -20505,11 +19670,11 @@ test "cpython: datetime + timedelta" {
       second=39,
       microsecond=823969,
     ),
-    @datetime.TimeDelta::new(days=1669, seconds=31768, microseconds=495090),
+    @datetime.TimeDelta(days=1669, seconds=31768, microseconds=495090),
     Some("8517-05-06 17:59:08.319059"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3346,
       2,
       24,
@@ -20518,24 +19683,16 @@ test "cpython: datetime + timedelta" {
       second=15,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=1160, seconds=11014, microseconds=664828),
+    @datetime.TimeDelta(days=1160, seconds=11014, microseconds=664828),
     Some("3349-04-29 23:29:49.664828"),
   )
   check_add(
-    @datetime.DateTime::new(
-      1039,
-      1,
-      9,
-      hour=22,
-      minute=0,
-      second=59,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=1921, seconds=61489, microseconds=499871),
+    @datetime.DateTime(1039, 1, 9, hour=22, minute=0, second=59, microsecond=0),
+    @datetime.TimeDelta(days=1921, seconds=61489, microseconds=499871),
     Some("1044-04-14 15:05:48.499871"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2073,
       5,
       8,
@@ -20544,11 +19701,11 @@ test "cpython: datetime + timedelta" {
       second=49,
       microsecond=75670,
     ),
-    @datetime.TimeDelta::new(days=1258, seconds=72643, microseconds=203790),
+    @datetime.TimeDelta(days=1258, seconds=72643, microseconds=203790),
     Some("2076-10-18 11:12:32.279460"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2048,
       10,
       27,
@@ -20557,11 +19714,11 @@ test "cpython: datetime + timedelta" {
       second=7,
       microsecond=687380,
     ),
-    @datetime.TimeDelta::new(days=-1142, seconds=53857, microseconds=614621),
+    @datetime.TimeDelta(days=-1142, seconds=53857, microseconds=614621),
     Some("2045-09-12 13:23:45.302001"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1512,
       5,
       5,
@@ -20570,11 +19727,11 @@ test "cpython: datetime + timedelta" {
       second=50,
       microsecond=878540,
     ),
-    @datetime.TimeDelta::new(days=-4682, seconds=69814, microseconds=766614),
+    @datetime.TimeDelta(days=-4682, seconds=69814, microseconds=766614),
     Some("1499-07-11 00:27:25.645154"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8031,
       11,
       26,
@@ -20583,11 +19740,11 @@ test "cpython: datetime + timedelta" {
       second=10,
       microsecond=865286,
     ),
-    @datetime.TimeDelta::new(days=-3571, seconds=67388, microseconds=128279),
+    @datetime.TimeDelta(days=-3571, seconds=67388, microseconds=128279),
     Some("8022-02-16 06:58:18.993565"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4279,
       8,
       28,
@@ -20596,24 +19753,16 @@ test "cpython: datetime + timedelta" {
       second=8,
       microsecond=639661,
     ),
-    @datetime.TimeDelta::new(days=-1460, seconds=41860, microseconds=601451),
+    @datetime.TimeDelta(days=-1460, seconds=41860, microseconds=601451),
     Some("4275-08-30 09:37:49.241112"),
   )
   check_add(
-    @datetime.DateTime::new(
-      105,
-      7,
-      10,
-      hour=19,
-      minute=46,
-      second=43,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-2524, seconds=57347, microseconds=246940),
+    @datetime.DateTime(105, 7, 10, hour=19, minute=46, second=43, microsecond=0),
+    @datetime.TimeDelta(days=-2524, seconds=57347, microseconds=246940),
     Some("0098-08-12 11:42:30.246940"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2010,
       3,
       22,
@@ -20622,11 +19771,11 @@ test "cpython: datetime + timedelta" {
       second=32,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=397, seconds=21999, microseconds=592357),
+    @datetime.TimeDelta(days=397, seconds=21999, microseconds=592357),
     Some("2011-04-23 17:26:11.592357"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3982,
       6,
       11,
@@ -20635,11 +19784,11 @@ test "cpython: datetime + timedelta" {
       second=2,
       microsecond=507812,
     ),
-    @datetime.TimeDelta::new(days=3394, seconds=83933, microseconds=58126),
+    @datetime.TimeDelta(days=3394, seconds=83933, microseconds=58126),
     Some("3991-09-27 16:54:55.565938"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6499,
       7,
       22,
@@ -20648,11 +19797,11 @@ test "cpython: datetime + timedelta" {
       second=34,
       microsecond=383600,
     ),
-    @datetime.TimeDelta::new(days=-3024, seconds=41542, microseconds=469230),
+    @datetime.TimeDelta(days=-3024, seconds=41542, microseconds=469230),
     Some("6491-04-11 21:09:56.852830"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1925,
       4,
       5,
@@ -20661,24 +19810,16 @@ test "cpython: datetime + timedelta" {
       second=26,
       microsecond=416790,
     ),
-    @datetime.TimeDelta::new(days=-3624, seconds=53703, microseconds=408483),
+    @datetime.TimeDelta(days=-3624, seconds=53703, microseconds=408483),
     Some("1915-05-05 05:26:29.825273"),
   )
   check_add(
-    @datetime.DateTime::new(
-      2914,
-      5,
-      3,
-      hour=17,
-      minute=13,
-      second=49,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-25, seconds=3033, microseconds=148996),
+    @datetime.DateTime(2914, 5, 3, hour=17, minute=13, second=49, microsecond=0),
+    @datetime.TimeDelta(days=-25, seconds=3033, microseconds=148996),
     Some("2914-04-08 18:04:22.148996"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7802,
       4,
       22,
@@ -20687,11 +19828,11 @@ test "cpython: datetime + timedelta" {
       second=0,
       microsecond=648933,
     ),
-    @datetime.TimeDelta::new(days=1834, seconds=46411, microseconds=943001),
+    @datetime.TimeDelta(days=1834, seconds=46411, microseconds=943001),
     Some("7807-05-01 11:37:32.591934"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2065,
       10,
       21,
@@ -20700,24 +19841,16 @@ test "cpython: datetime + timedelta" {
       second=21,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=4964, seconds=17741, microseconds=572491),
+    @datetime.TimeDelta(days=4964, seconds=17741, microseconds=572491),
     Some("2079-05-25 23:20:02.572491"),
   )
   check_add(
-    @datetime.DateTime::new(
-      3266,
-      8,
-      5,
-      hour=14,
-      minute=17,
-      second=32,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=770, seconds=35027, microseconds=733766),
+    @datetime.DateTime(3266, 8, 5, hour=14, minute=17, second=32, microsecond=0),
+    @datetime.TimeDelta(days=770, seconds=35027, microseconds=733766),
     Some("3268-09-14 00:01:19.733766"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       797,
       2,
       10,
@@ -20726,37 +19859,21 @@ test "cpython: datetime + timedelta" {
       second=22,
       microsecond=986538,
     ),
-    @datetime.TimeDelta::new(days=-525, seconds=12578, microseconds=864560),
+    @datetime.TimeDelta(days=-525, seconds=12578, microseconds=864560),
     Some("0795-09-04 20:48:01.851098"),
   )
   check_add(
-    @datetime.DateTime::new(
-      6176,
-      12,
-      17,
-      hour=9,
-      minute=16,
-      second=9,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=-146, seconds=54320, microseconds=160436),
+    @datetime.DateTime(6176, 12, 17, hour=9, minute=16, second=9, microsecond=0),
+    @datetime.TimeDelta(days=-146, seconds=54320, microseconds=160436),
     Some("6176-07-25 00:21:29.160436"),
   )
   check_add(
-    @datetime.DateTime::new(
-      645,
-      10,
-      26,
-      hour=1,
-      minute=34,
-      second=39,
-      microsecond=0,
-    ),
-    @datetime.TimeDelta::new(days=2618, seconds=81437, microseconds=341606),
+    @datetime.DateTime(645, 10, 26, hour=1, minute=34, second=39, microsecond=0),
+    @datetime.TimeDelta(days=2618, seconds=81437, microseconds=341606),
     Some("0652-12-27 00:11:56.341606"),
   )
   check_add(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6968,
       9,
       17,
@@ -20765,7 +19882,7 @@ test "cpython: datetime + timedelta" {
       second=29,
       microsecond=0,
     ),
-    @datetime.TimeDelta::new(days=2891, seconds=30954, microseconds=785632),
+    @datetime.TimeDelta(days=2891, seconds=30954, microseconds=785632),
     Some("6976-08-18 07:31:23.785632"),
   )
 }
@@ -20773,7 +19890,7 @@ test "cpython: datetime + timedelta" {
 ///|
 test "cpython: aware datetime difference and ordering" {
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5514,
       12,
       19,
@@ -20781,9 +19898,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=49,
       second=37,
       microsecond=776261,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=204)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=204)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5766,
       8,
       18,
@@ -20791,13 +19908,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=23,
       second=35,
       microsecond=555084,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1114)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1114)),
     ),
     "datetime.timedelta(days=-91919, seconds=74162, microseconds=221177)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3685,
       5,
       21,
@@ -20805,9 +19922,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=51,
       second=36,
       microsecond=535080,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-917)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-917)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5422,
       1,
       12,
@@ -20815,13 +19932,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=7,
       second=32,
       microsecond=872175,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=110)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=110)),
     ),
     "datetime.timedelta(days=-634296, seconds=67863, microseconds=662905)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8867,
       8,
       8,
@@ -20829,9 +19946,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=54,
       second=43,
       microsecond=587023,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-880)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-880)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1090,
       11,
       20,
@@ -20839,13 +19956,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=23,
       second=56,
       microsecond=754602,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=734)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=734)),
     ),
     "datetime.timedelta(days=2840388, seconds=19486, microseconds=832421)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2054,
       10,
       11,
@@ -20853,9 +19970,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=36,
       second=1,
       microsecond=777118,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=597)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=597)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2010,
       5,
       17,
@@ -20863,13 +19980,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=52,
       second=52,
       microsecond=255207,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1310)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1310)),
     ),
     "datetime.timedelta(days=16217, seconds=6969, microseconds=521911)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1955,
       3,
       14,
@@ -20877,9 +19994,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=11,
       second=30,
       microsecond=398009,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=936)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=936)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7943,
       3,
       26,
@@ -20887,13 +20004,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=35,
       second=21,
       microsecond=652583,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=338)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=338)),
     ),
     "datetime.timedelta(days=-2187085, seconds=70688, microseconds=745426)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4567,
       6,
       19,
@@ -20901,9 +20018,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=53,
       second=3,
       microsecond=542804,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1340)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1340)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2311,
       2,
       18,
@@ -20911,13 +20028,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=33,
       second=4,
       microsecond=756803,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-27)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-27)),
     ),
     "datetime.timedelta(days=824110, seconds=18778, microseconds=786001)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       682,
       3,
       12,
@@ -20925,9 +20042,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=5,
       second=31,
       microsecond=767303,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-38)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-38)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9569,
       4,
       13,
@@ -20935,13 +20052,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=51,
       second=9,
       microsecond=532012,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=72)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=72)),
     ),
     "datetime.timedelta(days=-3245942, seconds=21862, microseconds=235291)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2226,
       1,
       10,
@@ -20949,9 +20066,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=25,
       second=42,
       microsecond=281188,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1153)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1153)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7589,
       2,
       27,
@@ -20959,13 +20076,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=22,
       second=30,
       microsecond=985820,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1073)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1073)),
     ),
     "datetime.timedelta(days=-1958846, seconds=57431, microseconds=295368)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3871,
       9,
       17,
@@ -20973,9 +20090,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=7,
       second=29,
       microsecond=99978,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=622)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=622)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1153,
       9,
       9,
@@ -20983,13 +20100,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=29,
       second=47,
       microsecond=770739,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=452)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=452)),
     ),
     "datetime.timedelta(days=992737, seconds=2861, microseconds=329239)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2402,
       3,
       2,
@@ -20997,9 +20114,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=31,
       second=42,
       microsecond=883042,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=680)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=680)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3251,
       11,
       20,
@@ -21007,13 +20124,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=44,
       second=22,
       microsecond=926563,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=816)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=816)),
     ),
     "datetime.timedelta(days=-310354, seconds=7399, microseconds=956479)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8336,
       4,
       7,
@@ -21021,9 +20138,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=25,
       second=57,
       microsecond=307442,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=692)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=692)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2032,
       4,
       12,
@@ -21031,13 +20148,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=17,
       second=50,
       microsecond=980981,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-886)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-886)),
     ),
     "datetime.timedelta(days=2302481, seconds=53406, microseconds=326461)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9517,
       9,
       1,
@@ -21045,9 +20162,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=57,
       second=52,
       microsecond=836762,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1021)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1021)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1899,
       10,
       17,
@@ -21055,13 +20172,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=7,
       second=29,
       microsecond=259573,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1227)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1227)),
     ),
     "datetime.timedelta(days=2782371, seconds=983, microseconds=577189)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2019,
       3,
       21,
@@ -21069,9 +20186,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=47,
       second=0,
       microsecond=626918,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=141)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=141)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6840,
       12,
       14,
@@ -21079,13 +20196,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=48,
       second=51,
       microsecond=305509,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-408)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-408)),
     ),
     "datetime.timedelta(days=-1761104, seconds=82149, microseconds=321409)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1160,
       6,
       8,
@@ -21093,9 +20210,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=51,
       second=52,
       microsecond=312897,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=272)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=272)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1956,
       6,
       8,
@@ -21103,13 +20220,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=53,
       second=52,
       microsecond=657515,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-289)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-289)),
     ),
     "datetime.timedelta(days=-290734, seconds=81419, microseconds=655382)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5533,
       8,
       24,
@@ -21117,9 +20234,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=48,
       second=25,
       microsecond=492718,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=802)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=802)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1980,
       8,
       28,
@@ -21127,13 +20244,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=12,
       second=0,
       microsecond=484694,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-225)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-225)),
     ),
     "datetime.timedelta(days=1297701, seconds=16165, microseconds=8024)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       230,
       2,
       26,
@@ -21141,9 +20258,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=11,
       second=31,
       microsecond=322699,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-379)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-379)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1867,
       11,
       3,
@@ -21151,13 +20268,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=1,
       second=47,
       microsecond=993720,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1337)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1337)),
     ),
     "datetime.timedelta(days=-598151, seconds=49543, microseconds=328979)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1434,
       10,
       13,
@@ -21165,9 +20282,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=2,
       second=26,
       microsecond=584532,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-382)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-382)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2224,
       7,
       13,
@@ -21175,13 +20292,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=12,
       second=23,
       microsecond=555779,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-202)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-202)),
     ),
     "datetime.timedelta(days=-288450, seconds=35403, microseconds=28753)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2050,
       1,
       2,
@@ -21189,9 +20306,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=14,
       second=28,
       microsecond=992127,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=322)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=322)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4280,
       2,
       25,
@@ -21199,13 +20316,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=36,
       second=12,
       microsecond=54470,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1366)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1366)),
     ),
     "datetime.timedelta(days=-814546, seconds=52216, microseconds=937657)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3155,
       6,
       30,
@@ -21213,9 +20330,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=30,
       second=41,
       microsecond=571855,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-925)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-925)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2046,
       11,
       11,
@@ -21223,13 +20340,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=57,
       second=42,
       microsecond=978225,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=399)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=399)),
     ),
     "datetime.timedelta(days=404920, seconds=49018, microseconds=593630)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1955,
       3,
       21,
@@ -21237,9 +20354,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=18,
       second=39,
       microsecond=587206,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1117)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1117)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4446,
       8,
       18,
@@ -21247,13 +20364,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=38,
       second=13,
       microsecond=814285,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=570)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=570)),
     ),
     "datetime.timedelta(days=-909970, seconds=35245, microseconds=772921)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8713,
       7,
       14,
@@ -21261,9 +20378,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=8,
       second=30,
       microsecond=971478,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=343)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=343)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9091,
       10,
       9,
@@ -21271,13 +20388,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=50,
       second=38,
       microsecond=274747,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-717)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-717)),
     ),
     "datetime.timedelta(days=-138150, seconds=67072, microseconds=696731)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1929,
       8,
       20,
@@ -21285,9 +20402,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=43,
       second=6,
       microsecond=369709,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-115)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-115)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       222,
       3,
       26,
@@ -21295,13 +20412,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=50,
       second=53,
       microsecond=915249,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1009)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1009)),
     ),
     "datetime.timedelta(days=623615, seconds=21492, microseconds=454460)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1917,
       11,
       4,
@@ -21309,9 +20426,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=33,
       second=1,
       microsecond=542918,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1065)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1065)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5929,
       9,
       1,
@@ -21319,13 +20436,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=24,
       second=43,
       microsecond=640681,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-48)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-48)),
     ),
     "datetime.timedelta(days=-1465290, seconds=9317, microseconds=902237)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4055,
       12,
       5,
@@ -21333,9 +20450,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=13,
       second=28,
       microsecond=283944,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=723)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=723)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2070,
       10,
       11,
@@ -21343,13 +20460,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=16,
       second=19,
       microsecond=75833,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1246)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1246)),
     ),
     "datetime.timedelta(days=725059, seconds=29289, microseconds=208111)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7864,
       10,
       19,
@@ -21357,9 +20474,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=13,
       second=5,
       microsecond=269278,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=47)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=47)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       280,
       1,
       9,
@@ -21367,13 +20484,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=21,
       second=9,
       microsecond=640422,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-253)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-253)),
     ),
     "datetime.timedelta(days=2770282, seconds=71515, microseconds=628856)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       492,
       3,
       3,
@@ -21381,9 +20498,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=20,
       second=46,
       microsecond=793136,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=172)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=172)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3344,
       3,
       12,
@@ -21391,13 +20508,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=47,
       second=25,
       microsecond=731138,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-682)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-682)),
     ),
     "datetime.timedelta(days=-1041681, seconds=8361, microseconds=61998)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5253,
       4,
       12,
@@ -21405,9 +20522,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=4,
       second=42,
       microsecond=817553,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1358)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1358)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1008,
       1,
       4,
@@ -21415,13 +20532,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=17,
       second=27,
       microsecond=278577,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=378)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=378)),
     ),
     "datetime.timedelta(days=1550553, seconds=26835, microseconds=538976)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6064,
       12,
       8,
@@ -21429,9 +20546,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=24,
       second=9,
       microsecond=73417,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-849)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-849)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1923,
       4,
       14,
@@ -21439,13 +20556,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=28,
       second=27,
       microsecond=33051,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-132)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-132)),
     ),
     "datetime.timedelta(days=1512709, seconds=6762, microseconds=40366)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2069,
       7,
       27,
@@ -21453,9 +20570,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=8,
       second=44,
       microsecond=563378,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1090)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1090)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1228,
       11,
       23,
@@ -21463,13 +20580,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=37,
       second=35,
       microsecond=273951,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-876)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-876)),
     ),
     "datetime.timedelta(days=307049, seconds=83109, microseconds=289427)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7254,
       8,
       15,
@@ -21477,9 +20594,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=32,
       second=26,
       microsecond=818793,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-375)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-375)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1993,
       2,
       19,
@@ -21487,13 +20604,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=20,
       second=47,
       microsecond=522619,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-496)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-496)),
     ),
     "datetime.timedelta(days=1921717, seconds=25839, microseconds=296174)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2535,
       4,
       2,
@@ -21501,9 +20618,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=58,
       second=0,
       microsecond=985027,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-757)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-757)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2012,
       3,
       21,
@@ -21511,13 +20628,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=2,
       second=8,
       microsecond=267559,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1363)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1363)),
     ),
     "datetime.timedelta(days=191032, seconds=10192, microseconds=717468)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7813,
       2,
       23,
@@ -21525,9 +20642,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=11,
       second=15,
       microsecond=622643,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-125)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-125)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2032,
       10,
       22,
@@ -21535,13 +20652,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=45,
       second=17,
       microsecond=162117,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=502)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=502)),
     ),
     "datetime.timedelta(days=2111225, seconds=49978, microseconds=460526)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4503,
       10,
       28,
@@ -21549,9 +20666,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=0,
       second=39,
       microsecond=313668,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-399)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-399)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       454,
       11,
       30,
@@ -21559,13 +20676,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=37,
       second=30,
       microsecond=774196,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-97)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-97)),
     ),
     "datetime.timedelta(days=1478833, seconds=66308, microseconds=539472)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4112,
       11,
       22,
@@ -21573,9 +20690,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=47,
       second=34,
       microsecond=959197,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1297)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1297)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4405,
       6,
       22,
@@ -21583,13 +20700,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=14,
       second=39,
       microsecond=49864,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1074)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1074)),
     ),
     "datetime.timedelta(days=-106863, seconds=6595, microseconds=909333)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2020,
       4,
       4,
@@ -21597,9 +20714,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=54,
       second=44,
       microsecond=901521,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1095)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1095)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3435,
       10,
       13,
@@ -21607,13 +20724,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=27,
       second=21,
       microsecond=457150,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=738)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=738)),
     ),
     "datetime.timedelta(days=-517008, seconds=61223, microseconds=444371)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4613,
       5,
       24,
@@ -21621,9 +20738,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=56,
       second=47,
       microsecond=500870,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=837)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=837)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2211,
       6,
       13,
@@ -21631,13 +20748,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=53,
       second=55,
       microsecond=784776,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=360)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=360)),
     ),
     "datetime.timedelta(days=877292, seconds=29151, microseconds=716094)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9599,
       4,
       2,
@@ -21645,9 +20762,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=18,
       second=0,
       microsecond=495278,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-318)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-318)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8672,
       8,
       23,
@@ -21655,13 +20772,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=22,
       second=25,
       microsecond=951883,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=878)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=878)),
     ),
     "datetime.timedelta(days=338437, seconds=49894, microseconds=543395)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2058,
       12,
       20,
@@ -21669,9 +20786,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=22,
       second=35,
       microsecond=315635,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=932)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=932)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2333,
       12,
       2,
@@ -21679,13 +20796,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=41,
       second=8,
       microsecond=238548,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1151)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1151)),
     ),
     "datetime.timedelta(days=-100425, seconds=46707, microseconds=77087)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5049,
       9,
       29,
@@ -21693,9 +20810,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=19,
       second=45,
       microsecond=562126,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1124)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1124)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2054,
       6,
       16,
@@ -21703,13 +20820,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=14,
       second=11,
       microsecond=533689,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-518)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-518)),
     ),
     "datetime.timedelta(days=1094006, seconds=4294, microseconds=28437)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2064,
       6,
       9,
@@ -21717,9 +20834,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=8,
       second=8,
       microsecond=399214,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1183)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1183)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       98,
       8,
       3,
@@ -21727,13 +20844,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=58,
       second=48,
       microsecond=224019,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=70)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=70)),
     ),
     "datetime.timedelta(days=718011, seconds=70580, microseconds=175195)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3064,
       8,
       8,
@@ -21741,9 +20858,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=11,
       second=9,
       microsecond=584564,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=336)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=336)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4382,
       12,
       25,
@@ -21751,13 +20868,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=43,
       second=18,
       microsecond=208519,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1251)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1251)),
     ),
     "datetime.timedelta(days=-481530, seconds=72051, microseconds=376045)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2043,
       12,
       7,
@@ -21765,9 +20882,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=22,
       second=23,
       microsecond=67433,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-931)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-931)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6373,
       2,
       13,
@@ -21775,13 +20892,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=41,
       second=3,
       microsecond=610722,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1379)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1379)),
     ),
     "datetime.timedelta(days=-1581204, seconds=58399, microseconds=456711)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1962,
       4,
       4,
@@ -21789,9 +20906,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=47,
       second=3,
       microsecond=880030,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=948)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=948)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2440,
       9,
       4,
@@ -21799,13 +20916,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=42,
       second=55,
       microsecond=380329,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1178)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1178)),
     ),
     "datetime.timedelta(days=-174742, seconds=49088, microseconds=499701)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2085,
       4,
       26,
@@ -21813,9 +20930,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=11,
       second=42,
       microsecond=88028,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1194)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1194)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1950,
       5,
       27,
@@ -21823,13 +20940,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=39,
       second=38,
       microsecond=826875,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1047)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1047)),
     ),
     "datetime.timedelta(days=49276, seconds=79863, microseconds=261153)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       537,
       11,
       6,
@@ -21837,9 +20954,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=23,
       second=56,
       microsecond=562659,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1377)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1377)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1960,
       5,
       2,
@@ -21847,13 +20964,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=41,
       second=8,
       microsecond=667386,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1258)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1258)),
     ),
     "datetime.timedelta(days=-519554, seconds=78467, microseconds=895273)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8452,
       10,
       9,
@@ -21861,9 +20978,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=10,
       second=17,
       microsecond=909920,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-53)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-53)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5339,
       10,
       15,
@@ -21871,13 +20988,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=52,
       second=3,
       microsecond=587943,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=53)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=53)),
     ),
     "datetime.timedelta(days=1136994, seconds=43454, microseconds=321977)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3307,
       12,
       21,
@@ -21885,9 +21002,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=44,
       second=17,
       microsecond=460739,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1220)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1220)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2040,
       6,
       17,
@@ -21895,13 +21012,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=5,
       second=59,
       microsecond=891862,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1276)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1276)),
     ),
     "datetime.timedelta(days=462947, seconds=42137, microseconds=568877)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7332,
       9,
       15,
@@ -21909,9 +21026,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=34,
       second=6,
       microsecond=551921,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1067)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1067)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8471,
       7,
       17,
@@ -21919,13 +21036,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=23,
       second=20,
       microsecond=562102,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-466)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-466)),
     ),
     "datetime.timedelta(days=-415951, seconds=29505, microseconds=989819)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6824,
       11,
       28,
@@ -21933,9 +21050,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=34,
       second=28,
       microsecond=710788,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1053)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1053)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8264,
       6,
       21,
@@ -21943,13 +21060,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=12,
       second=14,
       microsecond=681684,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1131)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1131)),
     ),
     "datetime.timedelta(days=-525788, seconds=38774, microseconds=29104)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8961,
       7,
       24,
@@ -21957,9 +21074,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=17,
       second=57,
       microsecond=106136,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1286)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1286)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8125,
       9,
       25,
@@ -21967,13 +21084,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=41,
       second=34,
       microsecond=63240,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=308)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=308)),
     ),
     "datetime.timedelta(days=305279, seconds=44303, microseconds=42896)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3218,
       10,
       31,
@@ -21981,9 +21098,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=6,
       second=9,
       microsecond=796088,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-690)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-690)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2049,
       6,
       13,
@@ -21991,13 +21108,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=0,
       second=6,
       microsecond=864176,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1171)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1171)),
     ),
     "datetime.timedelta(days=427109, seconds=83222, microseconds=931912)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6144,
       5,
       4,
@@ -22005,9 +21122,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=36,
       second=43,
       microsecond=743073,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=9)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=9)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1958,
       9,
       19,
@@ -22015,13 +21132,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=28,
       second=37,
       microsecond=833219,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1373)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1373)),
     ),
     "datetime.timedelta(days=1528768, seconds=60725, microseconds=909854)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1982,
       9,
       23,
@@ -22029,9 +21146,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=8,
       second=44,
       microsecond=939843,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1271)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1271)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1540,
       1,
       4,
@@ -22039,13 +21156,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=46,
       second=41,
       microsecond=366446,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1136)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1136)),
     ),
     "datetime.timedelta(days=161702, seconds=19743, microseconds=573397)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9901,
       1,
       28,
@@ -22053,9 +21170,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=52,
       second=19,
       microsecond=953776,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1378)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1378)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2075,
       3,
       27,
@@ -22063,13 +21180,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=3,
       second=47,
       microsecond=583938,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-72)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-72)),
     ),
     "datetime.timedelta(days=2858328, seconds=16712, microseconds=369838)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2034,
       7,
       29,
@@ -22077,9 +21194,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=47,
       second=43,
       microsecond=777746,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-874)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-874)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8341,
       3,
       4,
@@ -22087,13 +21204,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=37,
       second=6,
       microsecond=247292,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-263)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-263)),
     ),
     "datetime.timedelta(days=-2303436, seconds=4897, microseconds=530454)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       245,
       9,
       12,
@@ -22101,9 +21218,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=21,
       second=25,
       microsecond=771869,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=610)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=610)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1368,
       11,
       19,
@@ -22111,13 +21228,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=26,
       second=53,
       microsecond=409177,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1194)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1194)),
     ),
     "datetime.timedelta(days=-410237, seconds=63512, microseconds=362692)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2049,
       7,
       7,
@@ -22125,9 +21242,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=2,
       second=25,
       microsecond=813530,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1103)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1103)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2053,
       11,
       10,
@@ -22135,13 +21252,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=52,
       second=35,
       microsecond=676168,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-989)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-989)),
     ),
     "datetime.timedelta(days=-1589, seconds=58670, microseconds=137362)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9755,
       8,
       4,
@@ -22149,9 +21266,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=22,
       second=5,
       microsecond=343958,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=431)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=431)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3453,
       7,
       2,
@@ -22159,13 +21276,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=43,
       second=28,
       microsecond=267058,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1190)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1190)),
     ),
     "datetime.timedelta(days=2301790, seconds=69457, microseconds=76900)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8976,
       11,
       20,
@@ -22173,9 +21290,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=47,
       second=51,
       microsecond=400343,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-322)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-322)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7940,
       10,
       25,
@@ -22183,13 +21300,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=48,
       second=19,
       microsecond=84284,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-592)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-592)),
     ),
     "datetime.timedelta(days=378418, seconds=30572, microseconds=316059)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1017,
       1,
       29,
@@ -22197,9 +21314,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=47,
       second=43,
       microsecond=298874,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-828)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-828)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7173,
       12,
       28,
@@ -22207,13 +21324,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=27,
       second=44,
       microsecond=437672,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=726)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=726)),
     ),
     "datetime.timedelta(days=-2248765, seconds=51238, microseconds=861202)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4868,
       3,
       28,
@@ -22221,9 +21338,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=27,
       second=13,
       microsecond=896845,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-267)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-267)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2092,
       7,
       31,
@@ -22231,13 +21348,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=39,
       second=22,
       microsecond=94925,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-92)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-92)),
     ),
     "datetime.timedelta(days=1013788, seconds=24171, microseconds=801920)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2425,
       2,
       20,
@@ -22245,9 +21362,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=29,
       second=10,
       microsecond=308014,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-919)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-919)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1915,
       9,
       23,
@@ -22255,13 +21372,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=38,
       second=4,
       microsecond=52938,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-405)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-405)),
     ),
     "datetime.timedelta(days=186060, seconds=30306, microseconds=255076)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8791,
       10,
       29,
@@ -22269,9 +21386,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=19,
       second=26,
       microsecond=733424,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-828)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-828)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1855,
       7,
       30,
@@ -22279,13 +21396,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=29,
       second=17,
       microsecond=69609,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-570)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-570)),
     ),
     "datetime.timedelta(days=2533412, seconds=65289, microseconds=663815)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       321,
       5,
       25,
@@ -22293,9 +21410,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=24,
       second=17,
       microsecond=578825,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1380)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1380)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2009,
       4,
       30,
@@ -22303,13 +21420,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=27,
       second=39,
       microsecond=526463,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=670)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=670)),
     ),
     "datetime.timedelta(days=-616504, seconds=398, microseconds=52362)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1970,
       11,
       29,
@@ -22317,9 +21434,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=3,
       second=23,
       microsecond=989709,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=190)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=190)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       156,
       5,
       21,
@@ -22327,13 +21444,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=47,
       second=8,
       microsecond=289389,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=315)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=315)),
     ),
     "datetime.timedelta(days=662741, seconds=22875, microseconds=700320)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9140,
       2,
       18,
@@ -22341,9 +21458,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=26,
       second=50,
       microsecond=207041,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-650)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-650)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2056,
       4,
       6,
@@ -22351,13 +21468,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=12,
       second=24,
       microsecond=669843,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=994)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=994)),
     ),
     "datetime.timedelta(days=2587329, seconds=45505, microseconds=537198)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1972,
       10,
       15,
@@ -22365,9 +21482,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=49,
       second=39,
       microsecond=92304,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=474)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=474)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1452,
       10,
       27,
@@ -22375,13 +21492,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=14,
       second=33,
       microsecond=926171,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-34)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-34)),
     ),
     "datetime.timedelta(days=189913, seconds=4025, microseconds=166133)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9074,
       10,
       28,
@@ -22389,9 +21506,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=1,
       second=28,
       microsecond=396502,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1039)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1039)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2011,
       9,
       2,
@@ -22399,13 +21516,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=57,
       second=23,
       microsecond=798278,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1377)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1377)),
     ),
     "datetime.timedelta(days=2579765, seconds=8404, microseconds=598224)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1934,
       3,
       25,
@@ -22413,9 +21530,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=41,
       second=6,
       microsecond=283543,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=798)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=798)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8709,
       1,
       12,
@@ -22423,13 +21540,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=10,
       second=46,
       microsecond=962806,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-186)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-186)),
     ),
     "datetime.timedelta(days=-2474447, seconds=72379, microseconds=320737)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1213,
       2,
       18,
@@ -22437,9 +21554,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=19,
       second=32,
       microsecond=748740,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=774)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=774)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7388,
       1,
       31,
@@ -22447,13 +21564,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=45,
       second=58,
       microsecond=212569,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1037)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1037)),
     ),
     "datetime.timedelta(days=-2255356, seconds=12154, microseconds=536171)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7121,
       4,
       7,
@@ -22461,9 +21578,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=17,
       second=44,
       microsecond=961971,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=827)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=827)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2868,
       4,
       11,
@@ -22471,13 +21588,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=16,
       second=58,
       microsecond=985668,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-104)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-104)),
     ),
     "datetime.timedelta(days=1553369, seconds=84585, microseconds=976303)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4976,
       3,
       24,
@@ -22485,9 +21602,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=31,
       second=32,
       microsecond=168071,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=585)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=585)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9783,
       5,
       9,
@@ -22495,13 +21612,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=33,
       second=42,
       microsecond=724507,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-89)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-89)),
     ),
     "datetime.timedelta(days=-1755767, seconds=24229, microseconds=443564)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1961,
       3,
       17,
@@ -22509,9 +21626,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=23,
       second=52,
       microsecond=698252,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=968)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=968)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2036,
       10,
       2,
@@ -22519,13 +21636,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=2,
       second=25,
       microsecond=324291,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-342)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-342)),
     ),
     "datetime.timedelta(days=-27595, seconds=45087, microseconds=373961)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2057,
       4,
       7,
@@ -22533,9 +21650,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=21,
       second=45,
       microsecond=556547,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-407)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-407)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1919,
       10,
       15,
@@ -22543,13 +21660,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=39,
       second=30,
       microsecond=394870,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=210)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=210)),
     ),
     "datetime.timedelta(days=50214, seconds=68355, microseconds=161677)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6475,
       4,
       6,
@@ -22557,9 +21674,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=53,
       second=19,
       microsecond=7486,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=63)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=63)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1266,
       1,
       1,
@@ -22567,13 +21684,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=31,
       second=5,
       microsecond=779311,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=710)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=710)),
     ),
     "datetime.timedelta(days=1902642, seconds=79753, microseconds=228175)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3981,
       8,
       1,
@@ -22581,9 +21698,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=35,
       second=13,
       microsecond=806376,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=113)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=113)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8941,
       9,
       29,
@@ -22591,13 +21708,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=53,
       second=35,
       microsecond=841997,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1166)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1166)),
     ),
     "datetime.timedelta(days=-1811663, seconds=26557, microseconds=964379)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8096,
       6,
       30,
@@ -22605,9 +21722,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=47,
       second=23,
       microsecond=284304,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-187)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-187)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5534,
       5,
       6,
@@ -22615,13 +21732,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=47,
       second=49,
       microsecond=607380,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=3)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=3)),
     ),
     "datetime.timedelta(days=935808, seconds=18573, microseconds=676924)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       78,
       9,
       8,
@@ -22629,9 +21746,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=31,
       second=39,
       microsecond=298278,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-153)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-153)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2910,
       1,
       19,
@@ -22639,13 +21756,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=8,
       second=18,
       microsecond=259617,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-380)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-380)),
     ),
     "datetime.timedelta(days=-1034134, seconds=38181, microseconds=38661)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2016,
       6,
       17,
@@ -22653,9 +21770,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=38,
       second=43,
       microsecond=859642,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1088)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1088)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4319,
       8,
       23,
@@ -22663,13 +21780,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=46,
       second=26,
       microsecond=66987,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-955)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-955)),
     ),
     "datetime.timedelta(days=-841221, seconds=53357, microseconds=792655)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8230,
       6,
       3,
@@ -22677,9 +21794,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=54,
       second=12,
       microsecond=524728,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-912)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-912)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5796,
       2,
       21,
@@ -22687,13 +21804,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=21,
       second=15,
       microsecond=943586,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1283)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1283)),
     ),
     "datetime.timedelta(days=889101, seconds=55316, microseconds=581142)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1618,
       9,
       20,
@@ -22701,9 +21818,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=14,
       second=35,
       microsecond=315580,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1271)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1271)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6923,
       12,
       7,
@@ -22711,13 +21828,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=21,
       second=59,
       microsecond=184861,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-15)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-15)),
     ),
     "datetime.timedelta(days=-1937689, seconds=49716, microseconds=130719)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1968,
       1,
       22,
@@ -22725,9 +21842,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=25,
       second=2,
       microsecond=983897,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=6)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=6)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5662,
       4,
       23,
@@ -22735,13 +21852,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=3,
       second=22,
       microsecond=681743,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1029)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1029)),
     ),
     "datetime.timedelta(days=-1349298, seconds=7600, microseconds=302154)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5428,
       11,
       30,
@@ -22749,9 +21866,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=31,
       second=31,
       microsecond=280692,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=700)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=700)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6715,
       5,
       21,
@@ -22759,13 +21876,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=30,
       second=5,
       microsecond=257028,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-264)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-264)),
     ),
     "datetime.timedelta(days=-469875, seconds=86246, microseconds=23664)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8189,
       9,
       17,
@@ -22773,9 +21890,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=42,
       second=46,
       microsecond=26471,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=951)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=951)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4728,
       2,
       9,
@@ -22783,13 +21900,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=1,
       second=20,
       microsecond=957621,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=893)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=893)),
     ),
     "datetime.timedelta(days=1264325, seconds=60205, microseconds=68850)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4925,
       8,
       9,
@@ -22797,9 +21914,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=7,
       second=32,
       microsecond=330639,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-968)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-968)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7509,
       8,
       28,
@@ -22807,13 +21924,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=31,
       second=42,
       microsecond=846080,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=508)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=508)),
     ),
     "datetime.timedelta(days=-943804, seconds=15109, microseconds=484559)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4397,
       8,
       16,
@@ -22821,9 +21938,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=29,
       second=6,
       microsecond=109583,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1349)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1349)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4862,
       10,
       3,
@@ -22831,13 +21948,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=20,
       second=25,
       microsecond=373017,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1302)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1302)),
     ),
     "datetime.timedelta(days=-169886, seconds=6940, microseconds=736566)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1996,
       11,
       19,
@@ -22845,9 +21962,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=36,
       second=15,
       microsecond=326291,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=429)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=429)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9199,
       1,
       24,
@@ -22855,13 +21972,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=30,
       second=15,
       microsecond=229471,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1297)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1297)),
     ),
     "datetime.timedelta(days=-2630542, seconds=84840, microseconds=96820)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9533,
       12,
       30,
@@ -22869,9 +21986,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=3,
       second=34,
       microsecond=913159,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-909)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-909)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9259,
       5,
       27,
@@ -22879,13 +21996,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=11,
       second=8,
       microsecond=775648,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-506)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-506)),
     ),
     "datetime.timedelta(days=100293, seconds=30926, microseconds=137511)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       730,
       8,
       2,
@@ -22893,9 +22010,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=28,
       second=11,
       microsecond=942905,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1225)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1225)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2008,
       7,
       10,
@@ -22903,13 +22020,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=40,
       second=53,
       microsecond=151069,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=648)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=648)),
     ),
     "datetime.timedelta(days=-466758, seconds=15018, microseconds=791836)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9393,
       1,
       29,
@@ -22917,9 +22034,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=32,
       second=55,
       microsecond=948340,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-655)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-655)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2023,
       11,
       1,
@@ -22927,13 +22044,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=28,
       second=53,
       microsecond=637513,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-879)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-879)),
     ),
     "datetime.timedelta(days=2691561, seconds=19202, microseconds=310827)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5309,
       12,
       1,
@@ -22941,9 +22058,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=44,
       second=7,
       microsecond=541274,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-901)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-901)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2092,
       1,
       18,
@@ -22951,13 +22068,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=45,
       second=32,
       microsecond=73765,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=151)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=151)),
     ),
     "datetime.timedelta(days=1175302, seconds=77435, microseconds=467509)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2624,
       5,
       18,
@@ -22965,9 +22082,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=9,
       second=24,
       microsecond=748353,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=164)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=164)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4686,
       3,
       23,
@@ -22975,13 +22092,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=54,
       second=2,
       microsecond=959299,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-446)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-446)),
     ),
     "datetime.timedelta(days=-753074, seconds=7521, microseconds=789054)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6352,
       4,
       30,
@@ -22989,9 +22106,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=14,
       second=48,
       microsecond=422876,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=26)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=26)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1933,
       1,
       31,
@@ -22999,13 +22116,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=54,
       second=30,
       microsecond=549443,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-937)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-937)),
     ),
     "datetime.timedelta(days=1614095, seconds=19037, microseconds=873433)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2125,
       2,
       2,
@@ -23013,9 +22130,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=51,
       second=44,
       microsecond=897799,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=112)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=112)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9907,
       5,
       17,
@@ -23023,13 +22140,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=0,
       second=30,
       microsecond=817923,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=931)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=931)),
     ),
     "datetime.timedelta(days=-2842420, seconds=45014, microseconds=79876)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1957,
       5,
       23,
@@ -23037,9 +22154,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=11,
       second=38,
       microsecond=413026,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1033)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1033)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1913,
       9,
       23,
@@ -23047,13 +22164,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=31,
       second=29,
       microsecond=583862,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1264)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1264)),
     ),
     "datetime.timedelta(days=15949, seconds=64628, microseconds=829164)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6536,
       12,
       24,
@@ -23061,9 +22178,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=10,
       second=16,
       microsecond=682806,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1115)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1115)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1932,
       2,
       12,
@@ -23071,13 +22188,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=29,
       second=5,
       microsecond=241136,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1099)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1099)),
     ),
     "datetime.timedelta(days=1681891, seconds=35231, microseconds=441670)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2014,
       5,
       9,
@@ -23085,9 +22202,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=57,
       second=42,
       microsecond=34476,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1214)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1214)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7764,
       3,
       19,
@@ -23095,13 +22212,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=45,
       second=40,
       microsecond=129444,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1022)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1022)),
     ),
     "datetime.timedelta(days=-2100093, seconds=59281, microseconds=905032)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3892,
       3,
       27,
@@ -23109,9 +22226,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=48,
       second=39,
       microsecond=475057,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-91)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-91)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1995,
       12,
       27,
@@ -23119,13 +22236,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=38,
       second=30,
       microsecond=184150,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1374)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1374)),
     ),
     "datetime.timedelta(days=692591, seconds=52509, microseconds=290907)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2008,
       2,
       1,
@@ -23133,9 +22250,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=17,
       second=29,
       microsecond=687628,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-732)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-732)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2751,
       7,
       30,
@@ -23143,13 +22260,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=6,
       second=30,
       microsecond=536812,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-616)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-616)),
     ),
     "datetime.timedelta(days=-271555, seconds=14819, microseconds=150816)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1911,
       8,
       6,
@@ -23157,9 +22274,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=33,
       second=9,
       microsecond=421988,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1270)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1270)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1957,
       7,
       22,
@@ -23167,13 +22284,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=28,
       second=42,
       microsecond=587439,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-502)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-502)),
     ),
     "datetime.timedelta(days=-16789, seconds=19946, microseconds=834549)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2187,
       7,
       15,
@@ -23181,9 +22298,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=59,
       second=16,
       microsecond=917070,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-800)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-800)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1972,
       2,
       16,
@@ -23191,13 +22308,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=4,
       second=45,
       microsecond=417965,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-108)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-108)),
     ),
     "datetime.timedelta(days=78677, seconds=66391, microseconds=499105)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2246,
       5,
       5,
@@ -23205,9 +22322,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=40,
       second=7,
       microsecond=605738,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=408)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=408)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1917,
       12,
       7,
@@ -23215,13 +22332,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=24,
       second=51,
       microsecond=829462,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-529)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-529)),
     ),
     "datetime.timedelta(days=119948, seconds=16695, microseconds=776276)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4139,
       9,
       24,
@@ -23229,9 +22346,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=26,
       second=24,
       microsecond=662575,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-977)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-977)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2004,
       10,
       6,
@@ -23239,13 +22356,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=27,
       second=13,
       microsecond=724140,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-162)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-162)),
     ),
     "datetime.timedelta(days=779780, seconds=34450, microseconds=938435)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7871,
       4,
       11,
@@ -23253,9 +22370,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=28,
       second=15,
       microsecond=663814,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1304)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1304)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1979,
       5,
       4,
@@ -23263,13 +22380,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=26,
       second=58,
       microsecond=243331,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-914)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-914)),
     ),
     "datetime.timedelta(days=2151986, seconds=52277, microseconds=420483)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2100,
       12,
       16,
@@ -23277,9 +22394,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=22,
       second=40,
       microsecond=349267,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-28)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-28)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9789,
       9,
       30,
@@ -23287,13 +22404,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=56,
       second=28,
       microsecond=531598,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=599)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=599)),
     ),
     "datetime.timedelta(days=-2808273, seconds=24791, microseconds=817669)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1911,
       10,
       10,
@@ -23301,9 +22418,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=45,
       second=41,
       microsecond=197741,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1131)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1131)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3861,
       8,
       1,
@@ -23311,13 +22428,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=12,
       second=48,
       microsecond=156497,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1355)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1355)),
     ),
     "datetime.timedelta(days=-712154, seconds=83813, microseconds=41244)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       988,
       8,
       17,
@@ -23325,9 +22442,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=6,
       second=39,
       microsecond=46375,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1036)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1036)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8713,
       9,
       1,
@@ -23335,13 +22452,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=25,
       second=19,
       microsecond=563735,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=262)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=262)),
     ),
     "datetime.timedelta(days=-2821513, seconds=38839, microseconds=482640)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3669,
       11,
       24,
@@ -23349,9 +22466,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=47,
       second=8,
       microsecond=759635,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1202)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1202)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1899,
       5,
       11,
@@ -23359,13 +22476,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=36,
       second=27,
       microsecond=106012,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=294)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=294)),
     ),
     "datetime.timedelta(days=646676, seconds=36161, microseconds=653623)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1152,
       1,
       12,
@@ -23373,9 +22490,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=17,
       second=31,
       microsecond=848334,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1354)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1354)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4618,
       3,
       14,
@@ -23383,13 +22500,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=35,
       second=28,
       microsecond=769250,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1279)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1279)),
     ),
     "datetime.timedelta(days=-1265994, seconds=2943, microseconds=79084)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       931,
       10,
       22,
@@ -23397,9 +22514,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=54,
       second=22,
       microsecond=693089,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1132)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1132)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8076,
       7,
       17,
@@ -23407,13 +22524,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=29,
       second=18,
       microsecond=750104,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-81)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-81)),
     ),
     "datetime.timedelta(days=-2609562, seconds=35763, microseconds=942985)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1997,
       3,
       29,
@@ -23421,9 +22538,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=31,
       second=47,
       microsecond=110498,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1358)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1358)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2566,
       1,
       18,
@@ -23431,13 +22548,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=19,
       second=55,
       microsecond=314123,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1052)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1052)),
     ),
     "datetime.timedelta(days=-207755, seconds=28911, microseconds=796375)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5142,
       9,
       19,
@@ -23445,9 +22562,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=57,
       second=5,
       microsecond=949821,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-6)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-6)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9025,
       11,
       20,
@@ -23455,13 +22572,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=51,
       second=10,
       microsecond=617821,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=308)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=308)),
     ),
     "datetime.timedelta(days=-1418299, seconds=1195, microseconds=332000)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1065,
       1,
       9,
@@ -23469,9 +22586,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=6,
       second=18,
       microsecond=189074,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=518)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=518)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4874,
       4,
       4,
@@ -23479,13 +22596,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=14,
       second=32,
       microsecond=341487,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1244)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1244)),
     ),
     "datetime.timedelta(days=-1391296, seconds=77385, microseconds=847587)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4540,
       2,
       19,
@@ -23493,9 +22610,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=28,
       second=15,
       microsecond=227911,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1130)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1130)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3315,
       5,
       13,
@@ -23503,13 +22620,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=40,
       second=4,
       microsecond=541251,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=886)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=886)),
     ),
     "datetime.timedelta(days=447338, seconds=45850, microseconds=686660)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9796,
       9,
       21,
@@ -23517,9 +22634,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=44,
       second=30,
       microsecond=262062,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-30)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-30)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       473,
       5,
       27,
@@ -23527,13 +22644,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=55,
       second=47,
       microsecond=199133,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-772)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-772)),
     ),
     "datetime.timedelta(days=3405272, seconds=55603, microseconds=62929)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3581,
       9,
       26,
@@ -23541,9 +22658,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=51,
       second=59,
       microsecond=423577,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=350)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=350)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2530,
       10,
       29,
@@ -23551,13 +22668,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=18,
       second=21,
       microsecond=351877,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-294)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-294)),
     ),
     "datetime.timedelta(days=383836, seconds=31778, microseconds=71700)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1910,
       10,
       19,
@@ -23565,9 +22682,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=28,
       second=9,
       microsecond=781240,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-599)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-599)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       82,
       12,
       4,
@@ -23575,13 +22692,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=4,
       second=18,
       microsecond=595657,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=44)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=44)),
     ),
     "datetime.timedelta(days=667616, seconds=411, microseconds=185583)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1944,
       3,
       30,
@@ -23589,9 +22706,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=17,
       second=19,
       microsecond=653440,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1128)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1128)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8722,
       4,
       25,
@@ -23599,13 +22716,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=30,
       second=1,
       microsecond=476209,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-188)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-188)),
     ),
     "datetime.timedelta(days=-2475641, seconds=53478, microseconds=177231)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9839,
       9,
       10,
@@ -23613,9 +22730,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=1,
       second=47,
       microsecond=785395,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-278)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-278)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3695,
       10,
       30,
@@ -23623,13 +22740,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=11,
       second=31,
       microsecond=178870,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-678)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-678)),
     ),
     "datetime.timedelta(days=2243998, seconds=25816, microseconds=606525)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1929,
       3,
       24,
@@ -23637,9 +22754,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=17,
       second=20,
       microsecond=569025,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1276)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1276)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4584,
       6,
       8,
@@ -23647,13 +22764,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=48,
       second=45,
       microsecond=808238,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-877)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-877)),
     ),
     "datetime.timedelta(days=-969798, seconds=9334, microseconds=760787)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1989,
       2,
       21,
@@ -23661,9 +22778,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=20,
       second=15,
       microsecond=286093,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-64)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-64)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1205,
       8,
       25,
@@ -23671,13 +22788,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=23,
       second=6,
       microsecond=233407,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-29)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-29)),
     ),
     "datetime.timedelta(days=286164, seconds=84729, microseconds=52686)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2066,
       1,
       11,
@@ -23685,9 +22802,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=47,
       second=6,
       microsecond=177370,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-328)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-328)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2096,
       2,
       3,
@@ -23695,13 +22812,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=14,
       second=5,
       microsecond=689665,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1325)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1325)),
     ),
     "datetime.timedelta(days=-10980, seconds=79560, microseconds=487705)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1247,
       10,
       16,
@@ -23709,9 +22826,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=4,
       second=34,
       microsecond=562774,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-655)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-655)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2075,
       4,
       18,
@@ -23719,13 +22836,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=23,
       second=17,
       microsecond=987100,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1204)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1204)),
     ),
     "datetime.timedelta(days=-302241, seconds=77536, microseconds=575674)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2585,
       2,
       9,
@@ -23733,9 +22850,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=9,
       second=43,
       microsecond=846411,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1248)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1248)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       218,
       12,
       9,
@@ -23743,13 +22860,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=37,
       second=32,
       microsecond=993134,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=925)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=925)),
     ),
     "datetime.timedelta(days=864226, seconds=40150, microseconds=853277)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5622,
       2,
       20,
@@ -23757,9 +22874,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=47,
       second=23,
       microsecond=523318,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=634)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=634)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8588,
       4,
       18,
@@ -23767,13 +22884,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=20,
       second=20,
       microsecond=725569,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-254)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-254)),
     ),
     "datetime.timedelta(days=-1083367, seconds=5942, microseconds=797749)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4264,
       2,
       2,
@@ -23781,9 +22898,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=35,
       second=28,
       microsecond=470765,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-801)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-801)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3948,
       12,
       22,
@@ -23791,13 +22908,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=56,
       second=29,
       microsecond=65114,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-497)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-497)),
     ),
     "datetime.timedelta(days=115092, seconds=52979, microseconds=405651)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1124,
       8,
       18,
@@ -23805,9 +22922,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=23,
       second=16,
       microsecond=164385,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-778)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-778)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9762,
       6,
       10,
@@ -23815,13 +22932,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=10,
       second=13,
       microsecond=890553,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1352)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1352)),
     ),
     "datetime.timedelta(days=-3154896, seconds=60182, microseconds=273832)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1972,
       12,
       3,
@@ -23829,9 +22946,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=0,
       second=27,
       microsecond=786003,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-185)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-185)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4534,
       4,
       11,
@@ -23839,13 +22956,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=34,
       second=14,
       microsecond=233539,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-307)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-307)),
     ),
     "datetime.timedelta(days=-935516, seconds=48253, microseconds=552464)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2858,
       10,
       18,
@@ -23853,9 +22970,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=43,
       second=48,
       microsecond=6673,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-352)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-352)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8880,
       10,
       16,
@@ -23863,13 +22980,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=34,
       second=18,
       microsecond=160706,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-37)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-37)),
     ),
     "datetime.timedelta(days=-2199490, seconds=69869, microseconds=845967)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2036,
       6,
       5,
@@ -23877,9 +22994,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=3,
       second=22,
       microsecond=398698,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=279)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=279)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9514,
       1,
       14,
@@ -23887,13 +23004,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=0,
       second=21,
       microsecond=240552,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1037)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1037)),
     ),
     "datetime.timedelta(days=-2731140, seconds=38461, microseconds=158146)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1910,
       7,
       2,
@@ -23901,9 +23018,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=11,
       second=37,
       microsecond=143226,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=890)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=890)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2531,
       2,
       20,
@@ -23911,13 +23028,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=10,
       second=49,
       microsecond=722819,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1162)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1162)),
     ),
     "datetime.timedelta(days=-226686, seconds=20927, microseconds=420407)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1965,
       11,
       1,
@@ -23925,9 +23042,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=39,
       second=53,
       microsecond=380236,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=805)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=805)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3440,
       4,
       9,
@@ -23935,13 +23052,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=13,
       second=11,
       microsecond=355755,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-84)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-84)),
     ),
     "datetime.timedelta(days=-538529, seconds=81462, microseconds=24481)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4435,
       6,
       15,
@@ -23949,9 +23066,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=35,
       second=55,
       microsecond=61031,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=939)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=939)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1995,
       6,
       11,
@@ -23959,13 +23076,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=46,
       second=29,
       microsecond=522009,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-27)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-27)),
     ),
     "datetime.timedelta(days=891194, seconds=85405, microseconds=539022)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7510,
       9,
       19,
@@ -23973,9 +23090,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=48,
       second=4,
       microsecond=839362,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1006)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1006)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       538,
       8,
       10,
@@ -23983,13 +23100,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=36,
       second=4,
       microsecond=599435,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=596)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=596)),
     ),
     "datetime.timedelta(days=2546509, seconds=1320, microseconds=239927)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1919,
       1,
       22,
@@ -23997,9 +23114,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=51,
       second=5,
       microsecond=313673,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-643)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-643)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5202,
       7,
       9,
@@ -24007,13 +23124,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=23,
       second=36,
       microsecond=430295,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1271)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1271)),
     ),
     "datetime.timedelta(days=-1199261, seconds=82768, microseconds=883378)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2017,
       4,
       7,
@@ -24021,9 +23138,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=34,
       second=1,
       microsecond=687795,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-899)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-899)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1909,
       11,
       14,
@@ -24031,13 +23148,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=3,
       second=42,
       microsecond=694095,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-201)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-201)),
     ),
     "datetime.timedelta(days=39226, seconds=61698, microseconds=993700)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5009,
       9,
       7,
@@ -24045,9 +23162,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=4,
       second=18,
       microsecond=669380,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-276)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-276)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7730,
       3,
       29,
@@ -24055,13 +23172,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=2,
       second=18,
       microsecond=46380,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=922)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=922)),
     ),
     "datetime.timedelta(days=-993662, seconds=3600, microseconds=623000)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9472,
       12,
       17,
@@ -24069,9 +23186,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=3,
       second=39,
       microsecond=166673,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-578)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-578)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9545,
       9,
       19,
@@ -24079,13 +23196,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=34,
       second=18,
       microsecond=722610,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-931)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-931)),
     ),
     "datetime.timedelta(days=-26574, seconds=77780, microseconds=444063)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1953,
       11,
       2,
@@ -24093,9 +23210,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=27,
       second=51,
       microsecond=322393,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-713)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-713)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8035,
       7,
       6,
@@ -24103,13 +23220,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=22,
       second=17,
       microsecond=267096,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=478)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=478)),
     ),
     "datetime.timedelta(days=-2221285, seconds=35794, microseconds=55297)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1921,
       1,
       28,
@@ -24117,9 +23234,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=1,
       second=32,
       microsecond=820531,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1087)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1087)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8268,
       6,
       10,
@@ -24127,13 +23244,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=5,
       second=14,
       microsecond=412614,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1137)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1137)),
     ),
     "datetime.timedelta(days=-2318330, seconds=3138, microseconds=407917)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9202,
       8,
       23,
@@ -24141,9 +23258,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=58,
       second=21,
       microsecond=381441,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1150)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1150)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2785,
       8,
       28,
@@ -24151,13 +23268,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=47,
       second=31,
       microsecond=748273,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=432)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=432)),
     ),
     "datetime.timedelta(days=2343756, seconds=4369, microseconds=633168)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2146,
       3,
       26,
@@ -24165,9 +23282,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=22,
       second=30,
       microsecond=62299,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1255)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1255)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6713,
       4,
       1,
@@ -24175,13 +23292,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=1,
       second=11,
       microsecond=986870,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1106)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1106)),
     ),
     "datetime.timedelta(days=-1668068, seconds=35538, microseconds=75429)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3729,
       4,
       8,
@@ -24189,9 +23306,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=6,
       second=25,
       microsecond=217738,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-641)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-641)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5019,
       5,
       12,
@@ -24199,13 +23316,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=0,
       second=26,
       microsecond=450170,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-262)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-262)),
     ),
     "datetime.timedelta(days=-471196, seconds=66298, microseconds=767568)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1990,
       2,
       25,
@@ -24213,9 +23330,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=58,
       second=43,
       microsecond=627147,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1162)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1162)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7828,
       9,
       28,
@@ -24223,13 +23340,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=43,
       second=56,
       microsecond=911599,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1039)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1039)),
     ),
     "datetime.timedelta(days=-2132501, seconds=29506, microseconds=715548)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2673,
       2,
       16,
@@ -24237,9 +23354,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=39,
       second=16,
       microsecond=573794,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1155)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1155)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1908,
       5,
       8,
@@ -24247,13 +23364,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=14,
       second=19,
       microsecond=950226,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=576)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=576)),
     ),
     "datetime.timedelta(days=279328, seconds=85556, microseconds=623568)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2067,
       6,
       15,
@@ -24261,9 +23378,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=19,
       second=17,
       microsecond=492914,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-236)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-236)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2265,
       3,
       29,
@@ -24271,13 +23388,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=31,
       second=28,
       microsecond=549090,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-205)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-205)),
     ),
     "datetime.timedelta(days=-72241, seconds=19128, microseconds=943824)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       544,
       2,
       10,
@@ -24285,9 +23402,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=35,
       second=32,
       microsecond=102080,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-865)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-865)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8789,
       4,
       18,
@@ -24295,13 +23412,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=45,
       second=26,
       microsecond=751005,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-511)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-511)),
     ),
     "datetime.timedelta(days=-3011492, seconds=63845, microseconds=351075)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1922,
       11,
       20,
@@ -24309,9 +23426,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=57,
       second=58,
       microsecond=530623,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-706)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-706)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6601,
       4,
       29,
@@ -24319,13 +23436,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=12,
       second=1,
       microsecond=648522,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-659)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-659)),
     ),
     "datetime.timedelta(days=-1708765, seconds=16376, microseconds=882101)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7416,
       5,
       13,
@@ -24333,9 +23450,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=41,
       second=42,
       microsecond=92331,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=498)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=498)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5232,
       5,
       7,
@@ -24343,13 +23460,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=55,
       second=3,
       microsecond=826336,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1057)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1057)),
     ),
     "datetime.timedelta(days=797693, seconds=64298, microseconds=265995)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4283,
       8,
       1,
@@ -24357,9 +23474,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=11,
       second=32,
       microsecond=207825,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-642)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-642)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1919,
       12,
       10,
@@ -24367,13 +23484,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=24,
       second=39,
       microsecond=661550,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-860)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-860)),
     ),
     "datetime.timedelta(days=863302, seconds=68932, microseconds=546275)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7852,
       6,
       30,
@@ -24381,9 +23498,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=16,
       second=56,
       microsecond=469600,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=678)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=678)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2704,
       10,
       17,
@@ -24391,13 +23508,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=30,
       second=59,
       microsecond=974775,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-144)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-144)),
     ),
     "datetime.timedelta(days=1880159, seconds=39836, microseconds=494825)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5615,
       11,
       6,
@@ -24405,9 +23522,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=40,
       second=49,
       microsecond=752760,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=411)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=411)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6933,
       2,
       23,
@@ -24415,13 +23532,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=43,
       second=56,
       microsecond=735166,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1294)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1294)),
     ),
     "datetime.timedelta(days=-481135, seconds=12713, microseconds=17594)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2417,
       9,
       29,
@@ -24429,9 +23546,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=4,
       second=17,
       microsecond=688757,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1238)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1238)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1401,
       8,
       8,
@@ -24439,13 +23556,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=55,
       second=5,
       microsecond=704434,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=264)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=264)),
     ),
     "datetime.timedelta(days=371139, seconds=40271, microseconds=984323)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4921,
       1,
       1,
@@ -24453,9 +23570,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=11,
       second=23,
       microsecond=337618,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1090)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1090)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1901,
       7,
       27,
@@ -24463,13 +23580,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=39,
       second=15,
       microsecond=608392,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1133)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1133)),
     ),
     "datetime.timedelta(days=1102825, seconds=83707, microseconds=729226)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7867,
       6,
       18,
@@ -24477,9 +23594,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=33,
       second=29,
       microsecond=881974,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=967)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=967)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8266,
       10,
       26,
@@ -24487,13 +23604,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=4,
       second=12,
       microsecond=4318,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1316)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1316)),
     ),
     "datetime.timedelta(days=-145864, seconds=44777, microseconds=877656)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3766,
       9,
       14,
@@ -24501,9 +23618,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=13,
       second=12,
       microsecond=969143,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=658)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=658)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9463,
       5,
       1,
@@ -24511,13 +23628,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=1,
       second=54,
       microsecond=50513,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=578)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=578)),
     ),
     "datetime.timedelta(days=-2080650, seconds=57078, microseconds=918630)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1391,
       5,
       20,
@@ -24525,9 +23642,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=50,
       second=8,
       microsecond=462968,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=871)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=871)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1928,
       7,
       29,
@@ -24535,13 +23652,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=34,
       second=10,
       microsecond=100463,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=444)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=444)),
     ),
     "datetime.timedelta(days=-196205, seconds=50938, microseconds=362505)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2114,
       10,
       21,
@@ -24549,9 +23666,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=39,
       second=29,
       microsecond=420790,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1280)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1280)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1939,
       3,
       3,
@@ -24559,13 +23676,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=44,
       second=13,
       microsecond=114169,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1033)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1033)),
     ),
     "datetime.timedelta(days=64148, seconds=66136, microseconds=306621)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8707,
       5,
       23,
@@ -24573,9 +23690,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=48,
       second=0,
       microsecond=132472,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-245)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-245)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1406,
       7,
       13,
@@ -24583,13 +23700,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=58,
       second=42,
       microsecond=602043,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-220)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-220)),
     ),
     "datetime.timedelta(days=2666584, seconds=36857, microseconds=530429)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7264,
       3,
       26,
@@ -24597,9 +23714,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=28,
       second=52,
       microsecond=112703,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=968)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=968)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2039,
       7,
       11,
@@ -24607,13 +23724,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=14,
       second=46,
       microsecond=67579,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=20)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=20)),
     ),
     "datetime.timedelta(days=1908284, seconds=84366, microseconds=45124)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2135,
       10,
       3,
@@ -24621,9 +23738,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=7,
       second=48,
       microsecond=984581,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-449)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-449)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8884,
       12,
       1,
@@ -24631,13 +23748,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=48,
       second=35,
       microsecond=230562,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-785)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-785)),
     ),
     "datetime.timedelta(days=-2465082, seconds=52993, microseconds=754019)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4987,
       10,
       18,
@@ -24645,9 +23762,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=39,
       second=35,
       microsecond=482919,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=280)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=280)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1948,
       1,
       24,
@@ -24655,13 +23772,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=26,
       second=58,
       microsecond=643613,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=504)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=504)),
     ),
     "datetime.timedelta(days=1110239, seconds=17796, microseconds=839306)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7421,
       1,
       5,
@@ -24669,9 +23786,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=25,
       second=26,
       microsecond=243773,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=351)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=351)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2063,
       9,
       23,
@@ -24679,13 +23796,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=1,
       second=49,
       microsecond=408180,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-549)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-549)),
     ),
     "datetime.timedelta(days=1956708, seconds=23016, microseconds=835593)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1404,
       2,
       9,
@@ -24693,9 +23810,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=32,
       second=56,
       microsecond=186027,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=98)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=98)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2770,
       4,
       26,
@@ -24703,13 +23820,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=17,
       second=4,
       microsecond=115416,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1101)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1101)),
     ),
     "datetime.timedelta(days=-499000, seconds=83812, microseconds=70611)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2840,
       12,
       29,
@@ -24717,9 +23834,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=14,
       second=1,
       microsecond=650469,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=511)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=511)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       546,
       2,
       5,
@@ -24727,13 +23844,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=51,
       second=37,
       microsecond=716313,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1127)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1127)),
     ),
     "datetime.timedelta(days=838193, seconds=74303, microseconds=934156)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1933,
       2,
       26,
@@ -24741,9 +23858,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=45,
       second=30,
       microsecond=277540,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=798)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=798)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6005,
       3,
       4,
@@ -24751,13 +23868,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=31,
       second=12,
       microsecond=319212,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-551)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-551)),
     ),
     "datetime.timedelta(days=-1487276, seconds=81917, microseconds=958328)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1574,
       11,
       17,
@@ -24765,9 +23882,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=21,
       second=50,
       microsecond=844313,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-733)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-733)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2550,
       11,
       7,
@@ -24775,13 +23892,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=17,
       second=17,
       microsecond=256164,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1304)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1304)),
     ),
     "datetime.timedelta(days=-356466, seconds=25293, microseconds=588149)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9960,
       10,
       12,
@@ -24789,9 +23906,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=33,
       second=4,
       microsecond=862942,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-671)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-671)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2013,
       11,
       20,
@@ -24799,13 +23916,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=44,
       second=27,
       microsecond=188793,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1051)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1051)),
     ),
     "datetime.timedelta(days=2902543, seconds=26917, microseconds=674149)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1914,
       12,
       24,
@@ -24813,9 +23930,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=38,
       second=34,
       microsecond=640699,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-219)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-219)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1158,
       1,
       2,
@@ -24823,13 +23940,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=0,
       second=57,
       microsecond=365695,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-249)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-249)),
     ),
     "datetime.timedelta(days=276479, seconds=4057, microseconds=275004)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7194,
       9,
       12,
@@ -24837,9 +23954,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=40,
       second=50,
       microsecond=737616,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=327)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=327)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2588,
       3,
       1,
@@ -24847,13 +23964,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=50,
       second=46,
       microsecond=456627,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1297)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1297)),
     ),
     "datetime.timedelta(days=1682500, seconds=24364, microseconds=280989)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1980,
       9,
       14,
@@ -24861,9 +23978,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=28,
       second=12,
       microsecond=420187,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-750)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-750)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2022,
       6,
       27,
@@ -24871,13 +23988,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=15,
       second=42,
       microsecond=909701,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=335)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=335)),
     ),
     "datetime.timedelta(days=-15261, seconds=58649, microseconds=510486)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7156,
       4,
       29,
@@ -24885,9 +24002,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=48,
       second=49,
       microsecond=525147,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1048)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1048)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9980,
       1,
       5,
@@ -24895,13 +24012,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=12,
       second=32,
       microsecond=163025,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=319)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=319)),
     ),
     "datetime.timedelta(days=-1031330, seconds=76997, microseconds=362122)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3663,
       8,
       3,
@@ -24909,9 +24026,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=5,
       second=21,
       microsecond=411856,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1322)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1322)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1941,
       12,
       12,
@@ -24919,13 +24036,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=30,
       second=56,
       microsecond=135963,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1372)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1372)),
     ),
     "datetime.timedelta(days=628817, seconds=24265, microseconds=275893)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5200,
       3,
       10,
@@ -24933,9 +24050,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=12,
       second=7,
       microsecond=139414,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=269)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=269)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2852,
       9,
       23,
@@ -24943,13 +24060,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=5,
       second=47,
       microsecond=528127,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1192)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1192)),
     ),
     "datetime.timedelta(days=857392, seconds=48559, microseconds=611287)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1904,
       2,
       4,
@@ -24957,9 +24074,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=44,
       second=53,
       microsecond=596022,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-754)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-754)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3489,
       3,
       14,
@@ -24967,13 +24084,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=32,
       second=49,
       microsecond=285084,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=806)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=806)),
     ),
     "datetime.timedelta(days=-578948, seconds=36724, microseconds=310938)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1900,
       4,
       9,
@@ -24981,9 +24098,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=7,
       second=32,
       microsecond=987815,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-806)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-806)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1878,
       9,
       17,
@@ -24991,13 +24108,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=31,
       second=14,
       microsecond=308273,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1126)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1126)),
     ),
     "datetime.timedelta(days=7875, seconds=42498, microseconds=679542)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       832,
       7,
       5,
@@ -25005,9 +24122,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=27,
       second=9,
       microsecond=218136,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-535)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-535)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4067,
       6,
       30,
@@ -25015,13 +24132,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=38,
       second=18,
       microsecond=337828,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1180)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1180)),
     ),
     "datetime.timedelta(days=-1181556, seconds=57830, microseconds=880308)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8250,
       10,
       25,
@@ -25029,9 +24146,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=10,
       second=10,
       microsecond=855346,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-577)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-577)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3157,
       7,
       30,
@@ -25039,13 +24156,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=42,
       second=38,
       microsecond=524035,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-9)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-9)),
     ),
     "datetime.timedelta(days=1860266, seconds=68132, microseconds=331311)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4260,
       10,
       29,
@@ -25053,9 +24170,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=43,
       second=36,
       microsecond=935521,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1074)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1074)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1021,
       8,
       23,
@@ -25063,13 +24180,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=0,
       second=44,
       microsecond=884731,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1240)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1240)),
     ),
     "datetime.timedelta(days=1183089, seconds=58612, microseconds=50790)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1489,
       3,
       2,
@@ -25077,9 +24194,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=58,
       second=57,
       microsecond=42438,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-344)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-344)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1928,
       10,
       2,
@@ -25087,13 +24204,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=37,
       second=40,
       microsecond=786664,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-119)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-119)),
     ),
     "datetime.timedelta(days=-160555, seconds=21976, microseconds=255774)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2001,
       11,
       5,
@@ -25101,9 +24218,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=33,
       second=33,
       microsecond=32692,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-623)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-623)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6813,
       8,
       26,
@@ -25111,13 +24228,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=9,
       second=40,
       microsecond=866290,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-135)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-135)),
     ),
     "datetime.timedelta(days=-1757477, seconds=48712, microseconds=166402)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5743,
       12,
       2,
@@ -25125,9 +24242,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=56,
       second=6,
       microsecond=949079,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9943,
       8,
       31,
@@ -25135,13 +24252,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=27,
       second=50,
       microsecond=572195,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-602)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-602)),
     ),
     "datetime.timedelta(days=-1533927, seconds=84316, microseconds=376884)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1961,
       3,
       12,
@@ -25149,9 +24266,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=4,
       second=16,
       microsecond=319553,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-252)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-252)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5223,
       10,
       5,
@@ -25159,13 +24276,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=40,
       second=45,
       microsecond=492391,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-529)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-529)),
     ),
     "datetime.timedelta(days=-1191629, seconds=78390, microseconds=827162)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8725,
       6,
       8,
@@ -25173,9 +24290,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=17,
       second=3,
       microsecond=400081,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-692)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-692)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5335,
       2,
       24,
@@ -25183,13 +24300,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=19,
       second=15,
       microsecond=117212,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=23)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=23)),
     ),
     "datetime.timedelta(days=1238276, seconds=53568, microseconds=282869)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9111,
       2,
       5,
@@ -25197,9 +24314,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=14,
       second=55,
       microsecond=294237,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-783)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-783)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9710,
       9,
       17,
@@ -25207,13 +24324,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=34,
       second=17,
       microsecond=69949,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1183)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1183)),
     ),
     "datetime.timedelta(days=-219004, seconds=51998, microseconds=224288)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3914,
       7,
       24,
@@ -25221,9 +24338,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=35,
       second=2,
       microsecond=325406,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1033)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1033)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1922,
       11,
       21,
@@ -25231,13 +24348,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=22,
       second=50,
       microsecond=321302,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1304)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1304)),
     ),
     "datetime.timedelta(days=727441, seconds=8112, microseconds=4104)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5491,
       11,
       17,
@@ -25245,9 +24362,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=43,
       second=54,
       microsecond=138998,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=824)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=824)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6824,
       7,
       26,
@@ -25255,13 +24372,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=53,
       second=31,
       microsecond=571648,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-935)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-935)),
     ),
     "datetime.timedelta(days=-486757, seconds=27082, microseconds=567350)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8933,
       10,
       20,
@@ -25269,9 +24386,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=28,
       second=23,
       microsecond=254852,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=914)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=914)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2092,
       5,
       20,
@@ -25279,13 +24396,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=3,
       second=10,
       microsecond=907967,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-168)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-168)),
     ),
     "datetime.timedelta(days=2498775, seconds=22992, microseconds=346885)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2074,
       4,
       6,
@@ -25293,9 +24410,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=6,
       second=43,
       microsecond=589867,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-438)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-438)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       588,
       8,
       6,
@@ -25303,13 +24420,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=33,
       second=24,
       microsecond=873994,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1026)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1026)),
     ),
     "datetime.timedelta(days=542626, seconds=71118, microseconds=715873)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6647,
       10,
       13,
@@ -25317,9 +24434,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=39,
       second=40,
       microsecond=653727,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=676)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=676)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7391,
       11,
       25,
@@ -25327,13 +24444,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=34,
       second=56,
       microsecond=70794,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=385)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=385)),
     ),
     "datetime.timedelta(days=-271785, seconds=58424, microseconds=582933)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1921,
       7,
       27,
@@ -25341,9 +24458,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=36,
       second=54,
       microsecond=119567,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1110)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1110)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4582,
       9,
       12,
@@ -25351,13 +24468,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=35,
       second=29,
       microsecond=883512,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1024)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1024)),
     ),
     "datetime.timedelta(days=-971956, seconds=12924, microseconds=236055)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1966,
       7,
       25,
@@ -25365,9 +24482,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=0,
       second=27,
       microsecond=279033,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=136)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=136)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3894,
       1,
       21,
@@ -25375,13 +24492,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=15,
       second=31,
       microsecond=973790,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-592)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-592)),
     ),
     "datetime.timedelta(days=-704004, seconds=52615, microseconds=305243)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2079,
       5,
       7,
@@ -25389,9 +24506,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=14,
       second=32,
       microsecond=939390,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=969)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=969)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5855,
       5,
       5,
@@ -25399,13 +24516,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=4,
       second=9,
       microsecond=256930,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=543)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=543)),
     ),
     "datetime.timedelta(days=-1379153, seconds=11063, microseconds=682460)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       810,
       4,
       20,
@@ -25413,9 +24530,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=15,
       second=0,
       microsecond=585399,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=135)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=135)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6570,
       8,
       7,
@@ -25423,13 +24540,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=31,
       second=20,
       microsecond=361131,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1166)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1166)),
     ),
     "datetime.timedelta(days=-2103906, seconds=75280, microseconds=224268)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8551,
       5,
       19,
@@ -25437,9 +24554,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=44,
       second=13,
       microsecond=467589,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1261)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1261)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3597,
       3,
       9,
@@ -25447,13 +24564,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=18,
       second=16,
       microsecond=448511,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-225)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-225)),
     ),
     "datetime.timedelta(days=1809480, seconds=74397, microseconds=19078)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3580,
       11,
       1,
@@ -25461,9 +24578,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=21,
       second=58,
       microsecond=504467,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-51)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-51)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2015,
       5,
       17,
@@ -25471,13 +24588,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=24,
       second=44,
       microsecond=894569,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1246)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1246)),
     ),
     "datetime.timedelta(days=571772, seconds=28933, microseconds=609898)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2436,
       11,
       4,
@@ -25485,9 +24602,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=29,
       second=13,
       microsecond=437204,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1041)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1041)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7617,
       9,
       19,
@@ -25495,13 +24612,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=53,
       second=4,
       microsecond=444399,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=989)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=989)),
     ),
     "datetime.timedelta(days=-1892274, seconds=8768, microseconds=992805)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1445,
       11,
       8,
@@ -25509,9 +24626,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=2,
       second=42,
       microsecond=437642,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-289)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-289)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1166,
       4,
       27,
@@ -25519,13 +24636,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=23,
       second=27,
       microsecond=567928,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1195)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1195)),
     ),
     "datetime.timedelta(days=102098, seconds=73394, microseconds=869714)",
     1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2092,
       4,
       21,
@@ -25533,9 +24650,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=52,
       second=1,
       microsecond=349095,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=522)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=522)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9431,
       3,
       28,
@@ -25543,13 +24660,13 @@ test "cpython: aware datetime difference and ordering" {
       minute=13,
       second=58,
       microsecond=35181,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-647)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-647)),
     ),
     "datetime.timedelta(days=-2680490, seconds=68943, microseconds=313914)",
     -1,
   )
   check_diff(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4663,
       11,
       8,
@@ -25557,9 +24674,9 @@ test "cpython: aware datetime difference and ordering" {
       minute=59,
       second=12,
       microsecond=273778,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=-1197)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=-1197)),
     ),
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2026,
       8,
       5,
@@ -25567,7 +24684,7 @@ test "cpython: aware datetime difference and ordering" {
       minute=57,
       second=37,
       microsecond=283030,
-      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta::new(minutes=1102)),
+      tzinfo=@datetime.Tz::fixed(@datetime.TimeDelta(minutes=1102)),
     ),
     "datetime.timedelta(days=963240, seconds=44434, microseconds=990748)",
     1,
@@ -25577,15 +24694,7 @@ test "cpython: aware datetime difference and ordering" {
 ///|
 test "cpython: formatting" {
   check_fmt(
-    @datetime.DateTime::new(
-      6461,
-      8,
-      5,
-      hour=21,
-      minute=46,
-      second=27,
-      microsecond=0,
-    ),
+    @datetime.DateTime(6461, 8, 5, hour=21, minute=46, second=27, microsecond=0),
     "%a %A %b %B %d %H %I %j %m %M %p %S %U %w %W %y %Y %f %%",
     "Fri Friday Aug August 05 21 09 217 08 46 PM 27 31 5 31 61 6461 000000 %",
     "6461-08-05 21:46:27",
@@ -25593,7 +24702,7 @@ test "cpython: formatting" {
     "6461-08-05T21:46:27",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2037,
       11,
       15,
@@ -25609,7 +24718,7 @@ test "cpython: formatting" {
     "2037-11-15T06:15:59",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2866,
       5,
       22,
@@ -25625,7 +24734,7 @@ test "cpython: formatting" {
     "2866-05-22T02:30:36.062137",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1520,
       7,
       1,
@@ -25641,7 +24750,7 @@ test "cpython: formatting" {
     "1520-07-01T07:03:03.782628",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3791,
       4,
       11,
@@ -25657,7 +24766,7 @@ test "cpython: formatting" {
     "3791-04-11T21:09:58.636874",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7838,
       2,
       15,
@@ -25673,7 +24782,7 @@ test "cpython: formatting" {
     "7838-02-15T17:02:38.236606",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8198,
       5,
       18,
@@ -25689,7 +24798,7 @@ test "cpython: formatting" {
     "8198-05-18T21:25:21.842045",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8668,
       10,
       15,
@@ -25705,7 +24814,7 @@ test "cpython: formatting" {
     "8668-10-15T10:49:05",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9547,
       12,
       1,
@@ -25721,7 +24830,7 @@ test "cpython: formatting" {
     "9547-12-01T16:01:28.155187",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1983,
       3,
       22,
@@ -25737,7 +24846,7 @@ test "cpython: formatting" {
     "1983-03-22T13:43:56.065890",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2065,
       2,
       19,
@@ -25753,15 +24862,7 @@ test "cpython: formatting" {
     "2065-02-19T15:15:21.051773",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      2529,
-      3,
-      16,
-      hour=0,
-      minute=2,
-      second=17,
-      microsecond=0,
-    ),
+    @datetime.DateTime(2529, 3, 16, hour=0, minute=2, second=17, microsecond=0),
     "%c",
     "Wed Mar 16 00:02:17 2529",
     "2529-03-16 00:02:17",
@@ -25769,15 +24870,7 @@ test "cpython: formatting" {
     "2529-03-16T00:02:17",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      2189,
-      9,
-      14,
-      hour=21,
-      minute=6,
-      second=2,
-      microsecond=0,
-    ),
+    @datetime.DateTime(2189, 9, 14, hour=21, minute=6, second=2, microsecond=0),
     "%-d/%-m/%y %-H:%-M:%-S",
     "14/9/89 21:6:2",
     "2189-09-14 21:06:02",
@@ -25785,7 +24878,7 @@ test "cpython: formatting" {
     "2189-09-14T21:06:02",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9738,
       12,
       24,
@@ -25801,15 +24894,7 @@ test "cpython: formatting" {
     "9738-12-24T17:47:13.364071",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      1901,
-      1,
-      24,
-      hour=7,
-      minute=24,
-      second=35,
-      microsecond=0,
-    ),
+    @datetime.DateTime(1901, 1, 24, hour=7, minute=24, second=35, microsecond=0),
     "%e|%D|%F|%T|%R|%C|%h",
     "24|01/24/01|1901-01-24|07:24:35|07:24|19|Jan",
     "1901-01-24 07:24:35",
@@ -25817,7 +24902,7 @@ test "cpython: formatting" {
     "1901-01-24T07:24:35",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7504,
       3,
       17,
@@ -25833,7 +24918,7 @@ test "cpython: formatting" {
     "7504-03-17T08:07:19.445553",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2118,
       4,
       28,
@@ -25849,7 +24934,7 @@ test "cpython: formatting" {
     "2118-04-28T18:24:29.783562",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8130,
       11,
       17,
@@ -25865,15 +24950,7 @@ test "cpython: formatting" {
     "8130-11-17T13:02:51",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      1729,
-      6,
-      7,
-      hour=10,
-      minute=57,
-      second=57,
-      microsecond=0,
-    ),
+    @datetime.DateTime(1729, 6, 7, hour=10, minute=57, second=57, microsecond=0),
     "%x %X",
     "06/07/29 10:57:57",
     "1729-06-07 10:57:57",
@@ -25881,7 +24958,7 @@ test "cpython: formatting" {
     "1729-06-07T10:57:57",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1909,
       8,
       28,
@@ -25897,7 +24974,7 @@ test "cpython: formatting" {
     "1909-08-28T11:38:30",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2047,
       8,
       14,
@@ -25913,7 +24990,7 @@ test "cpython: formatting" {
     "2047-08-14T00:45:58.827197",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3084,
       7,
       31,
@@ -25929,7 +25006,7 @@ test "cpython: formatting" {
     "3084-07-31T16:58:26.936004",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2002,
       7,
       18,
@@ -25945,15 +25022,7 @@ test "cpython: formatting" {
     "2002-07-18T22:47:14",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      1997,
-      1,
-      5,
-      hour=9,
-      minute=47,
-      second=37,
-      microsecond=0,
-    ),
+    @datetime.DateTime(1997, 1, 5, hour=9, minute=47, second=37, microsecond=0),
     "%c",
     "Sun Jan  5 09:47:37 1997",
     "1997-01-05 09:47:37",
@@ -25961,15 +25030,7 @@ test "cpython: formatting" {
     "1997-01-05T09:47:37",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      4292,
-      4,
-      1,
-      hour=14,
-      minute=19,
-      second=50,
-      microsecond=0,
-    ),
+    @datetime.DateTime(4292, 4, 1, hour=14, minute=19, second=50, microsecond=0),
     "%e|%D|%F|%T|%R|%C|%h",
     " 1|04/01/92|4292-04-01|14:19:50|14:19|42|Apr",
     "4292-04-01 14:19:50",
@@ -25977,15 +25038,7 @@ test "cpython: formatting" {
     "4292-04-01T14:19:50",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      1881,
-      5,
-      16,
-      hour=5,
-      minute=58,
-      second=30,
-      microsecond=0,
-    ),
+    @datetime.DateTime(1881, 5, 16, hour=5, minute=58, second=30, microsecond=0),
     "%a %A %b %B %d %H %I %j %m %M %p %S %U %w %W %y %Y %f %%",
     "Mon Monday May May 16 05 05 136 05 58 AM 30 20 1 20 81 1881 000000 %",
     "1881-05-16 05:58:30",
@@ -25993,7 +25046,7 @@ test "cpython: formatting" {
     "1881-05-16T05:58:30",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8518,
       12,
       14,
@@ -26009,7 +25062,7 @@ test "cpython: formatting" {
     "8518-12-14T22:41:12.184944",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8898,
       11,
       14,
@@ -26025,7 +25078,7 @@ test "cpython: formatting" {
     "8898-11-14T14:13:35",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2060,
       9,
       6,
@@ -26041,15 +25094,7 @@ test "cpython: formatting" {
     "2060-09-06T11:29:57.377893",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      2427,
-      4,
-      13,
-      hour=7,
-      minute=36,
-      second=57,
-      microsecond=0,
-    ),
+    @datetime.DateTime(2427, 4, 13, hour=7, minute=36, second=57, microsecond=0),
     "%e|%D|%F|%T|%R|%C|%h",
     "13|04/13/27|2427-04-13|07:36:57|07:36|24|Apr",
     "2427-04-13 07:36:57",
@@ -26057,7 +25102,7 @@ test "cpython: formatting" {
     "2427-04-13T07:36:57",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2643,
       9,
       24,
@@ -26073,15 +25118,7 @@ test "cpython: formatting" {
     "2643-09-24T19:11:34.286534",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      8436,
-      3,
-      12,
-      hour=8,
-      minute=42,
-      second=33,
-      microsecond=0,
-    ),
+    @datetime.DateTime(8436, 3, 12, hour=8, minute=42, second=33, microsecond=0),
     "%x %X",
     "03/12/36 08:42:33",
     "8436-03-12 08:42:33",
@@ -26089,7 +25126,7 @@ test "cpython: formatting" {
     "8436-03-12T08:42:33",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8912,
       5,
       25,
@@ -26105,15 +25142,7 @@ test "cpython: formatting" {
     "8912-05-25T21:35:21.632290",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      2075,
-      3,
-      9,
-      hour=11,
-      minute=10,
-      second=59,
-      microsecond=0,
-    ),
+    @datetime.DateTime(2075, 3, 9, hour=11, minute=10, second=59, microsecond=0),
     "%-d/%-m/%y %-H:%-M:%-S",
     "9/3/75 11:10:59",
     "2075-03-09 11:10:59",
@@ -26121,7 +25150,7 @@ test "cpython: formatting" {
     "2075-03-09T11:10:59",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1479,
       4,
       4,
@@ -26137,15 +25166,7 @@ test "cpython: formatting" {
     "1479-04-04T22:50:00.837574",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      1926,
-      4,
-      17,
-      hour=0,
-      minute=36,
-      second=52,
-      microsecond=0,
-    ),
+    @datetime.DateTime(1926, 4, 17, hour=0, minute=36, second=52, microsecond=0),
     "%-d/%-m/%y %-H:%-M:%-S",
     "17/4/26 0:36:52",
     "1926-04-17 00:36:52",
@@ -26153,15 +25174,7 @@ test "cpython: formatting" {
     "1926-04-17T00:36:52",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      3848,
-      5,
-      3,
-      hour=8,
-      minute=52,
-      second=7,
-      microsecond=0,
-    ),
+    @datetime.DateTime(3848, 5, 3, hour=8, minute=52, second=7, microsecond=0),
     "%G-W%V-%u",
     "3848-W18-3",
     "3848-05-03 08:52:07",
@@ -26169,7 +25182,7 @@ test "cpython: formatting" {
     "3848-05-03T08:52:07",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3524,
       8,
       17,
@@ -26185,7 +25198,7 @@ test "cpython: formatting" {
     "3524-08-17T23:37:48",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8776,
       12,
       2,
@@ -26201,7 +25214,7 @@ test "cpython: formatting" {
     "8776-12-02T16:26:33.425404",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7504,
       2,
       24,
@@ -26217,7 +25230,7 @@ test "cpython: formatting" {
     "7504-02-24T14:23:31",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8663,
       5,
       16,
@@ -26233,7 +25246,7 @@ test "cpython: formatting" {
     "8663-05-16T20:44:24.114341",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3757,
       10,
       17,
@@ -26249,7 +25262,7 @@ test "cpython: formatting" {
     "3757-10-17T21:46:06",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1979,
       3,
       17,
@@ -26265,7 +25278,7 @@ test "cpython: formatting" {
     "1979-03-17T05:34:33.717459",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2096,
       2,
       29,
@@ -26281,15 +25294,7 @@ test "cpython: formatting" {
     "2096-02-29T23:37:13.316380",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      5173,
-      2,
-      1,
-      hour=2,
-      minute=5,
-      second=3,
-      microsecond=0,
-    ),
+    @datetime.DateTime(5173, 2, 1, hour=2, minute=5, second=3, microsecond=0),
     "%e|%D|%F|%T|%R|%C|%h",
     " 1|02/01/73|5173-02-01|02:05:03|02:05|51|Feb",
     "5173-02-01 02:05:03",
@@ -26297,7 +25302,7 @@ test "cpython: formatting" {
     "5173-02-01T02:05:03",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5684,
       4,
       24,
@@ -26313,7 +25318,7 @@ test "cpython: formatting" {
     "5684-04-24T22:38:11.297563",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9081,
       6,
       2,
@@ -26329,7 +25334,7 @@ test "cpython: formatting" {
     "9081-06-02T21:38:55.479246",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8231,
       3,
       19,
@@ -26345,7 +25350,7 @@ test "cpython: formatting" {
     "8231-03-19T20:42:57.107423",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4991,
       10,
       25,
@@ -26361,7 +25366,7 @@ test "cpython: formatting" {
     "4991-10-25T05:14:53",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1951,
       10,
       8,
@@ -26377,7 +25382,7 @@ test "cpython: formatting" {
     "1951-10-08T13:22:11",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6870,
       8,
       12,
@@ -26393,7 +25398,7 @@ test "cpython: formatting" {
     "6870-08-12T19:23:04.933704",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3023,
       8,
       16,
@@ -26409,7 +25414,7 @@ test "cpython: formatting" {
     "3023-08-16T01:03:58.691726",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6966,
       4,
       8,
@@ -26425,15 +25430,7 @@ test "cpython: formatting" {
     "6966-04-08T21:14:09.287594",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      2029,
-      5,
-      17,
-      hour=15,
-      minute=52,
-      second=5,
-      microsecond=0,
-    ),
+    @datetime.DateTime(2029, 5, 17, hour=15, minute=52, second=5, microsecond=0),
     "%x %X",
     "05/17/29 15:52:05",
     "2029-05-17 15:52:05",
@@ -26441,7 +25438,7 @@ test "cpython: formatting" {
     "2029-05-17T15:52:05",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3283,
       7,
       11,
@@ -26457,7 +25454,7 @@ test "cpython: formatting" {
     "3283-07-11T20:49:47.777399",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7490,
       1,
       9,
@@ -26473,7 +25470,7 @@ test "cpython: formatting" {
     "7490-01-09T20:33:31.407600",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1969,
       8,
       3,
@@ -26489,7 +25486,7 @@ test "cpython: formatting" {
     "1969-08-03T03:57:59.916300",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1956,
       3,
       20,
@@ -26505,7 +25502,7 @@ test "cpython: formatting" {
     "1956-03-20T00:34:02.501766",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3578,
       8,
       22,
@@ -26521,7 +25518,7 @@ test "cpython: formatting" {
     "3578-08-22T04:16:58.579085",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1375,
       4,
       27,
@@ -26537,15 +25534,7 @@ test "cpython: formatting" {
     "1375-04-27T23:11:50",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      8785,
-      4,
-      9,
-      hour=10,
-      minute=41,
-      second=18,
-      microsecond=0,
-    ),
+    @datetime.DateTime(8785, 4, 9, hour=10, minute=41, second=18, microsecond=0),
     "%a %A %b %B %d %H %I %j %m %M %p %S %U %w %W %y %Y %f %%",
     "Tue Tuesday Apr April 09 10 10 099 04 41 AM 18 14 2 14 85 8785 000000 %",
     "8785-04-09 10:41:18",
@@ -26553,7 +25542,7 @@ test "cpython: formatting" {
     "8785-04-09T10:41:18",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8593,
       3,
       21,
@@ -26569,7 +25558,7 @@ test "cpython: formatting" {
     "8593-03-21T01:48:47.317565",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2444,
       9,
       23,
@@ -26585,15 +25574,7 @@ test "cpython: formatting" {
     "2444-09-23T19:40:11.566184",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      1994,
-      1,
-      19,
-      hour=0,
-      minute=0,
-      second=30,
-      microsecond=0,
-    ),
+    @datetime.DateTime(1994, 1, 19, hour=0, minute=0, second=30, microsecond=0),
     "%x %X",
     "01/19/94 00:00:30",
     "1994-01-19 00:00:30",
@@ -26601,7 +25582,7 @@ test "cpython: formatting" {
     "1994-01-19T00:00:30",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3112,
       4,
       5,
@@ -26617,15 +25598,7 @@ test "cpython: formatting" {
     "3112-04-05T00:50:59.801329",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      2003,
-      2,
-      8,
-      hour=9,
-      minute=58,
-      second=22,
-      microsecond=0,
-    ),
+    @datetime.DateTime(2003, 2, 8, hour=9, minute=58, second=22, microsecond=0),
     "%-d/%-m/%y %-H:%-M:%-S",
     "8/2/03 9:58:22",
     "2003-02-08 09:58:22",
@@ -26633,15 +25606,7 @@ test "cpython: formatting" {
     "2003-02-08T09:58:22",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      1947,
-      5,
-      13,
-      hour=3,
-      minute=30,
-      second=59,
-      microsecond=0,
-    ),
+    @datetime.DateTime(1947, 5, 13, hour=3, minute=30, second=59, microsecond=0),
     "%x %X",
     "05/13/47 03:30:59",
     "1947-05-13 03:30:59",
@@ -26649,7 +25614,7 @@ test "cpython: formatting" {
     "1947-05-13T03:30:59",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4132,
       9,
       5,
@@ -26665,7 +25630,7 @@ test "cpython: formatting" {
     "4132-09-05T07:58:56.558265",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       4023,
       5,
       12,
@@ -26681,15 +25646,7 @@ test "cpython: formatting" {
     "4023-05-12T22:32:27",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      8676,
-      1,
-      6,
-      hour=18,
-      minute=57,
-      second=15,
-      microsecond=0,
-    ),
+    @datetime.DateTime(8676, 1, 6, hour=18, minute=57, second=15, microsecond=0),
     "%G-W%V-%u",
     "8676-W01-4",
     "8676-01-06 18:57:15",
@@ -26697,15 +25654,7 @@ test "cpython: formatting" {
     "8676-01-06T18:57:15",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      9121,
-      11,
-      11,
-      hour=6,
-      minute=11,
-      second=0,
-      microsecond=0,
-    ),
+    @datetime.DateTime(9121, 11, 11, hour=6, minute=11, second=0, microsecond=0),
     "%c",
     "Fri Nov 11 06:11:00 9121",
     "9121-11-11 06:11:00",
@@ -26713,7 +25662,7 @@ test "cpython: formatting" {
     "9121-11-11T06:11:00",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6157,
       9,
       19,
@@ -26729,7 +25678,7 @@ test "cpython: formatting" {
     "6157-09-19T10:13:57",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1334,
       2,
       27,
@@ -26745,7 +25694,7 @@ test "cpython: formatting" {
     "1334-02-27T18:13:05.758307",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1952,
       12,
       6,
@@ -26761,15 +25710,7 @@ test "cpython: formatting" {
     "1952-12-06T22:42:09.113914",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      1944,
-      4,
-      29,
-      hour=7,
-      minute=54,
-      second=31,
-      microsecond=0,
-    ),
+    @datetime.DateTime(1944, 4, 29, hour=7, minute=54, second=31, microsecond=0),
     "%-d/%-m/%y %-H:%-M:%-S",
     "29/4/44 7:54:31",
     "1944-04-29 07:54:31",
@@ -26777,7 +25718,7 @@ test "cpython: formatting" {
     "1944-04-29T07:54:31",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2043,
       6,
       26,
@@ -26793,7 +25734,7 @@ test "cpython: formatting" {
     "2043-06-26T00:02:39.266069",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1575,
       10,
       5,
@@ -26809,7 +25750,7 @@ test "cpython: formatting" {
     "1575-10-05T22:36:28.563240",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1401,
       5,
       6,
@@ -26825,15 +25766,7 @@ test "cpython: formatting" {
     "1401-05-06T17:54:05.312741",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      2410,
-      6,
-      9,
-      hour=15,
-      minute=18,
-      second=12,
-      microsecond=0,
-    ),
+    @datetime.DateTime(2410, 6, 9, hour=15, minute=18, second=12, microsecond=0),
     "%x %X",
     "06/09/10 15:18:12",
     "2410-06-09 15:18:12",
@@ -26841,7 +25774,7 @@ test "cpython: formatting" {
     "2410-06-09T15:18:12",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2036,
       9,
       16,
@@ -26857,7 +25790,7 @@ test "cpython: formatting" {
     "2036-09-16T13:54:34.636290",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2007,
       2,
       3,
@@ -26873,7 +25806,7 @@ test "cpython: formatting" {
     "2007-02-03T20:39:09.517463",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8493,
       2,
       7,
@@ -26889,15 +25822,7 @@ test "cpython: formatting" {
     "8493-02-07T04:10:57.318123",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      8973,
-      5,
-      18,
-      hour=3,
-      minute=39,
-      second=3,
-      microsecond=0,
-    ),
+    @datetime.DateTime(8973, 5, 18, hour=3, minute=39, second=3, microsecond=0),
     "%x %X",
     "05/18/73 03:39:03",
     "8973-05-18 03:39:03",
@@ -26905,15 +25830,7 @@ test "cpython: formatting" {
     "8973-05-18T03:39:03",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      1103,
-      1,
-      8,
-      hour=4,
-      minute=14,
-      second=15,
-      microsecond=0,
-    ),
+    @datetime.DateTime(1103, 1, 8, hour=4, minute=14, second=15, microsecond=0),
     "%-d/%-m/%y %-H:%-M:%-S",
     "8/1/03 4:14:15",
     "1103-01-08 04:14:15",
@@ -26921,15 +25838,7 @@ test "cpython: formatting" {
     "1103-01-08T04:14:15",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      1960,
-      9,
-      10,
-      hour=6,
-      minute=2,
-      second=32,
-      microsecond=0,
-    ),
+    @datetime.DateTime(1960, 9, 10, hour=6, minute=2, second=32, microsecond=0),
     "%e|%D|%F|%T|%R|%C|%h",
     "10|09/10/60|1960-09-10|06:02:32|06:02|19|Sep",
     "1960-09-10 06:02:32",
@@ -26937,7 +25846,7 @@ test "cpython: formatting" {
     "1960-09-10T06:02:32",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7582,
       10,
       4,
@@ -26953,15 +25862,7 @@ test "cpython: formatting" {
     "7582-10-04T17:55:27.790127",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      8860,
-      9,
-      23,
-      hour=2,
-      minute=9,
-      second=15,
-      microsecond=0,
-    ),
+    @datetime.DateTime(8860, 9, 23, hour=2, minute=9, second=15, microsecond=0),
     "%e|%D|%F|%T|%R|%C|%h",
     "23|09/23/60|8860-09-23|02:09:15|02:09|88|Sep",
     "8860-09-23 02:09:15",
@@ -26969,7 +25870,7 @@ test "cpython: formatting" {
     "8860-09-23T02:09:15",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2052,
       12,
       8,
@@ -26985,7 +25886,7 @@ test "cpython: formatting" {
     "2052-12-08T17:40:46.077935",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1646,
       12,
       19,
@@ -27001,7 +25902,7 @@ test "cpython: formatting" {
     "1646-12-19T09:26:09.387002",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1905,
       6,
       5,
@@ -27017,15 +25918,7 @@ test "cpython: formatting" {
     "1905-06-05T15:12:00.864649",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      7116,
-      6,
-      15,
-      hour=5,
-      minute=5,
-      second=17,
-      microsecond=0,
-    ),
+    @datetime.DateTime(7116, 6, 15, hour=5, minute=5, second=17, microsecond=0),
     "%-d/%-m/%y %-H:%-M:%-S",
     "15/6/16 5:5:17",
     "7116-06-15 05:05:17",
@@ -27033,7 +25926,7 @@ test "cpython: formatting" {
     "7116-06-15T05:05:17",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6947,
       11,
       4,
@@ -27049,7 +25942,7 @@ test "cpython: formatting" {
     "6947-11-04T19:59:20",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       7377,
       3,
       11,
@@ -27065,7 +25958,7 @@ test "cpython: formatting" {
     "7377-03-11T20:48:35.087314",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8147,
       4,
       25,
@@ -27081,15 +25974,7 @@ test "cpython: formatting" {
     "8147-04-25T08:26:55.958973",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      2054,
-      2,
-      9,
-      hour=20,
-      minute=51,
-      second=26,
-      microsecond=0,
-    ),
+    @datetime.DateTime(2054, 2, 9, hour=20, minute=51, second=26, microsecond=0),
     "%G-W%V-%u",
     "2054-W07-1",
     "2054-02-09 20:51:26",
@@ -27097,7 +25982,7 @@ test "cpython: formatting" {
     "2054-02-09T20:51:26",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       6270,
       8,
       29,
@@ -27113,7 +25998,7 @@ test "cpython: formatting" {
     "6270-08-29T12:22:27.711742",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2068,
       7,
       30,
@@ -27129,15 +26014,7 @@ test "cpython: formatting" {
     "2068-07-30T21:38:55",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      2030,
-      4,
-      14,
-      hour=4,
-      minute=11,
-      second=5,
-      microsecond=0,
-    ),
+    @datetime.DateTime(2030, 4, 14, hour=4, minute=11, second=5, microsecond=0),
     "%G-W%V-%u",
     "2030-W15-7",
     "2030-04-14 04:11:05",
@@ -27145,7 +26022,7 @@ test "cpython: formatting" {
     "2030-04-14T04:11:05",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2031,
       6,
       1,
@@ -27161,7 +26038,7 @@ test "cpython: formatting" {
     "2031-06-01T12:15:36.439168",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5054,
       5,
       20,
@@ -27177,15 +26054,7 @@ test "cpython: formatting" {
     "5054-05-20T16:35:50",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      4737,
-      7,
-      2,
-      hour=18,
-      minute=40,
-      second=0,
-      microsecond=0,
-    ),
+    @datetime.DateTime(4737, 7, 2, hour=18, minute=40, second=0, microsecond=0),
     "%x %X",
     "07/02/37 18:40:00",
     "4737-07-02 18:40:00",
@@ -27193,7 +26062,7 @@ test "cpython: formatting" {
     "4737-07-02T18:40:00",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8539,
       11,
       4,
@@ -27209,15 +26078,7 @@ test "cpython: formatting" {
     "8539-11-04T16:13:06.305484",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      1009,
-      1,
-      5,
-      hour=7,
-      minute=1,
-      second=17,
-      microsecond=0,
-    ),
+    @datetime.DateTime(1009, 1, 5, hour=7, minute=1, second=17, microsecond=0),
     "%e|%D|%F|%T|%R|%C|%h",
     " 5|01/05/09|1009-01-05|07:01:17|07:01|10|Jan",
     "1009-01-05 07:01:17",
@@ -27225,7 +26086,7 @@ test "cpython: formatting" {
     "1009-01-05T07:01:17",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1490,
       12,
       13,
@@ -27241,7 +26102,7 @@ test "cpython: formatting" {
     "1490-12-13T11:12:24.977101",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       3797,
       7,
       22,
@@ -27257,7 +26118,7 @@ test "cpython: formatting" {
     "3797-07-22T21:52:06.592795",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2095,
       9,
       13,
@@ -27273,15 +26134,7 @@ test "cpython: formatting" {
     "2095-09-13T11:11:35.693945",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      1969,
-      2,
-      21,
-      hour=9,
-      minute=57,
-      second=16,
-      microsecond=0,
-    ),
+    @datetime.DateTime(1969, 2, 21, hour=9, minute=57, second=16, microsecond=0),
     "%x %X",
     "02/21/69 09:57:16",
     "1969-02-21 09:57:16",
@@ -27289,7 +26142,7 @@ test "cpython: formatting" {
     "1969-02-21T09:57:16",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2076,
       2,
       9,
@@ -27305,7 +26158,7 @@ test "cpython: formatting" {
     "2076-02-09T12:54:50.570178",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1904,
       11,
       30,
@@ -27321,15 +26174,7 @@ test "cpython: formatting" {
     "1904-11-30T05:24:30",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      8494,
-      1,
-      13,
-      hour=12,
-      minute=21,
-      second=0,
-      microsecond=0,
-    ),
+    @datetime.DateTime(8494, 1, 13, hour=12, minute=21, second=0, microsecond=0),
     "%a %A %b %B %d %H %I %j %m %M %p %S %U %w %W %y %Y %f %%",
     "Wed Wednesday Jan January 13 12 12 013 01 21 PM 00 02 3 02 94 8494 000000 %",
     "8494-01-13 12:21:00",
@@ -27337,7 +26182,7 @@ test "cpython: formatting" {
     "8494-01-13T12:21:00",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1565,
       12,
       24,
@@ -27353,7 +26198,7 @@ test "cpython: formatting" {
     "1565-12-24T01:34:50",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       8014,
       6,
       13,
@@ -27369,7 +26214,7 @@ test "cpython: formatting" {
     "8014-06-13T18:54:31.473105",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2018,
       7,
       28,
@@ -27385,7 +26230,7 @@ test "cpython: formatting" {
     "2018-07-28T00:18:30.730139",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       9754,
       1,
       17,
@@ -27401,7 +26246,7 @@ test "cpython: formatting" {
     "9754-01-17T00:04:53.232185",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       2003,
       3,
       28,
@@ -27417,7 +26262,7 @@ test "cpython: formatting" {
     "2003-03-28T20:55:57.939760",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       5509,
       7,
       20,
@@ -27433,15 +26278,7 @@ test "cpython: formatting" {
     "5509-07-20T16:57:38",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      2003,
-      5,
-      22,
-      hour=0,
-      minute=24,
-      second=34,
-      microsecond=0,
-    ),
+    @datetime.DateTime(2003, 5, 22, hour=0, minute=24, second=34, microsecond=0),
     "%-d/%-m/%y %-H:%-M:%-S",
     "22/5/03 0:24:34",
     "2003-05-22 00:24:34",
@@ -27449,15 +26286,7 @@ test "cpython: formatting" {
     "2003-05-22T00:24:34",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      2040,
-      4,
-      8,
-      hour=20,
-      minute=34,
-      second=45,
-      microsecond=0,
-    ),
+    @datetime.DateTime(2040, 4, 8, hour=20, minute=34, second=45, microsecond=0),
     "%c",
     "Sun Apr  8 20:34:45 2040",
     "2040-04-08 20:34:45",
@@ -27465,15 +26294,7 @@ test "cpython: formatting" {
     "2040-04-08T20:34:45",
   )
   check_fmt(
-    @datetime.DateTime::new(
-      2012,
-      2,
-      8,
-      hour=12,
-      minute=41,
-      second=28,
-      microsecond=0,
-    ),
+    @datetime.DateTime(2012, 2, 8, hour=12, minute=41, second=28, microsecond=0),
     "%e|%D|%F|%T|%R|%C|%h",
     " 8|02/08/12|2012-02-08|12:41:28|12:41|20|Feb",
     "2012-02-08 12:41:28",
@@ -27481,7 +26302,7 @@ test "cpython: formatting" {
     "2012-02-08T12:41:28",
   )
   check_fmt(
-    @datetime.DateTime::new(
+    @datetime.DateTime(
       1399,
       5,
       20,

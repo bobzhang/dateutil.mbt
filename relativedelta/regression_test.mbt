@@ -26,7 +26,7 @@ test "timedelta leftover uses exact C round()" {
 
 ///|
 test "huge weekday occurrence overflows instead of wrapping" {
-  let rd = RelativeDelta::new(weekday=mo.nth(Some(613566758)))
+  let rd = RelativeDelta(weekday=mo.nth(Some(613566758)))
   inspect(
     kind(() => rd.add_to_datetime(dt(2000, 1, 1)).repr()),
     content="OverflowError",
@@ -36,7 +36,7 @@ test "huge weekday occurrence overflows instead of wrapping" {
 ///|
 test "month normalization near Int bounds" {
   inspect(
-    RelativeDelta::new(months=-2147483648),
+    RelativeDelta(months=-2147483648),
     content="relativedelta(years=-1.78957e+08, months=-8)",
   )
   inspect(
@@ -45,14 +45,14 @@ test "month normalization near Int bounds" {
   )
   // Python gives years=2147483648 (unbounded int); we raise OverflowError.
   inspect(
-    kind(() => RelativeDelta::new(years=2147483647, months=12).repr()),
+    kind(() => RelativeDelta(years=2147483647, months=12).repr()),
     content="OverflowError",
   )
 }
 
 ///|
 test "absolute year plus relative years beyond Int" {
-  let rd = RelativeDelta::new(year=-2147483648, years=-2147481648)
+  let rd = RelativeDelta(year=-2147483648, years=-2147481648)
   inspect(
     kind(() => rd.add_to_datetime(dt(2000, 1, 1)).repr()),
     content="OverflowError",
@@ -87,14 +87,14 @@ test "set_weeks with large day counts" {
 ///|
 test "subtracting a delta whose negation overflows raises" {
   // datetime(2024, 1, 1) - relativedelta(years=-2**31) -> OverflowError
-  let rd = RelativeDelta::new(years=-2147483648)
+  let rd = RelativeDelta(years=-2147483648)
   inspect(
     kind(() => rd.sub_from_datetime(dt(2024, 1, 1)).repr()),
     content="OverflowError",
   )
   inspect(
     kind(() => {
-      ignore(rd.sub_from_date(@datetime.Date::new(2024, 1, 1)))
+      ignore(rd.sub_from_date(@datetime.Date(2024, 1, 1)))
       "ok"
     }),
     content="OverflowError",
@@ -103,8 +103,8 @@ test "subtracting a delta whose negation overflows raises" {
   inspect(
     kind(() => {
       ignore(
-        RelativeDelta::new(months=-2147483648).sub_from_date(
-          @datetime.Date::new(2024, 1, 1),
+        RelativeDelta(months=-2147483648).sub_from_date(
+          @datetime.Date(2024, 1, 1),
         ),
       )
       "ok"
@@ -116,14 +116,8 @@ test "subtracting a delta whose negation overflows raises" {
 ///|
 test "subtraction does not materialise -rd (Codex fixes review)" {
   // Python: date(2024,1,1) - relativedelta(years=-2**31, year=-(2**31-1))
-  let rd = @relativedelta.RelativeDelta::new(
-    years=-2147483648,
-    year=-2147483647,
-  )
-  inspect(
-    rd.sub_from_date(@datetime.Date::new(2024, 1, 1)),
-    content="0001-01-01",
-  )
+  let rd = @relativedelta.RelativeDelta(years=-2147483648, year=-2147483647)
+  inspect(rd.sub_from_date(@datetime.Date(2024, 1, 1)), content="0001-01-01")
   // leapdays is not negated; fractional days and time fields are
   let rd2 = @relativedelta.RelativeDelta::from_float(
     months=1.0,
@@ -132,12 +126,9 @@ test "subtraction does not materialise -rd (Codex fixes review)" {
     hours=2.0,
   )
   inspect(
-    rd2.sub_from_datetime(@datetime.DateTime::new(2024, 1, 31, hour=10)),
+    rd2.sub_from_datetime(@datetime.DateTime(2024, 1, 31, hour=10)),
     content="2023-12-29 20:00:00",
   )
-  let rd3 = @relativedelta.RelativeDelta::new(years=-1, months=-11, leapdays=1)
-  inspect(
-    rd3.sub_from_date(@datetime.Date::new(2024, 3, 31)),
-    content="2026-02-28",
-  )
+  let rd3 = @relativedelta.RelativeDelta(years=-1, months=-11, leapdays=1)
+  inspect(rd3.sub_from_date(@datetime.Date(2024, 3, 31)), content="2026-02-28")
 }

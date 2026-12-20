@@ -30,27 +30,20 @@ test "local time: America/New_York" {
       assert_eq(d.repr(), expected)
       assert_eq(d.timestamp(), t)
     }
-    let amb = @datetime.DateTime::new(2021, 11, 7, hour=1, minute=30)
+    let amb = @datetime.DateTime(2021, 11, 7, hour=1, minute=30)
     assert_eq(amb.timestamp(), 1636263000.0)
     assert_eq(amb.replace(fold=1).timestamp(), 1636266600.0)
-    let gap = @datetime.DateTime::new(2021, 3, 14, hour=2, minute=30)
+    let gap = @datetime.DateTime(2021, 3, 14, hour=2, minute=30)
     assert_eq(gap.timestamp(), 1615707000.0)
     assert_eq(gap.replace(fold=1).timestamp(), 1615703400.0)
     inspect(
-      @datetime.DateTime::new(
-        2021,
-        11,
-        7,
-        hour=1,
-        minute=30,
-        tzinfo=@datetime.utc,
-      )
+      @datetime.DateTime(2021, 11, 7, hour=1, minute=30, tzinfo=@datetime.utc)
       .astimezone()
       .repr(),
       content="datetime.datetime(2021, 11, 6, 21, 30, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=72000), 'EDT'))",
     )
     inspect(
-      @datetime.DateTime::new(2021, 7, 7, hour=1, minute=30)
+      @datetime.DateTime(2021, 7, 7, hour=1, minute=30)
       .astimezone(tz=@datetime.utc)
       .repr(),
       content="datetime.datetime(2021, 7, 7, 5, 30, tzinfo=datetime.timezone.utc)",
@@ -72,7 +65,7 @@ test "local time: America/New_York" {
 ///|
 test "local time: astimezone in a gap honours fold" {
   with_tz("America/New_York", () => {
-    let gap = @datetime.DateTime::new(2021, 3, 14, hour=2, minute=30)
+    let gap = @datetime.DateTime(2021, 3, 14, hour=2, minute=30)
     inspect(
       gap.astimezone(tz=@datetime.utc),
       content="2021-03-14 07:30:00+00:00",

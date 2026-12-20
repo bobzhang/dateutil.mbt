@@ -11,7 +11,7 @@ pub struct Time {
 
 ///|
 /// `time(hour, minute, second, microsecond, tzinfo, fold=fold)`.
-pub fn Time::new(
+pub fn Time::Time(
   hour~ : Int32 = 0,
   minute~ : Int32 = 0,
   second~ : Int32 = 0,

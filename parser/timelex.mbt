@@ -20,7 +20,7 @@ priv struct TimeLex {
 }
 
 ///|
-fn TimeLex::new(s : String) -> TimeLex {
+fn TimeLex::TimeLex(s : String) -> TimeLex {
   { chars: s.to_array(), pos: 0, charstack: [], tokenstack: [], eof: false, }
 }
 
@@ -206,7 +206,7 @@ fn TimeLex::get_token(self : TimeLex) -> String? {
 /// }
 /// ```
 pub fn timelex_split(s : String) -> Array[String] {
-  let lex = TimeLex::new(s)
+  let lex = TimeLex(s)
   let out = []
   while lex.get_token() is Some(tok) {
     out.push(tok)

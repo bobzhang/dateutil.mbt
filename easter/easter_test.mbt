@@ -67,10 +67,7 @@ test "easter western" {
   ]
   for d in dates {
     let (y, m, day) = d
-    assert_eq(
-      @easter.easter(y, variant=Western),
-      @datetime.Date::new(y, m, day),
-    )
+    assert_eq(@easter.easter(y, variant=Western), @datetime.Date(y, m, day))
   }
 }
 
@@ -141,10 +138,7 @@ test "easter orthodox" {
   ]
   for d in dates {
     let (y, m, day) = d
-    assert_eq(
-      @easter.easter(y, variant=Orthodox),
-      @datetime.Date::new(y, m, day),
-    )
+    assert_eq(@easter.easter(y, variant=Orthodox), @datetime.Date(y, m, day))
   }
 }
 
@@ -194,7 +188,7 @@ test "easter julian" {
   ]
   for d in dates {
     let (y, m, day) = d
-    assert_eq(@easter.easter(y, variant=Julian), @datetime.Date::new(y, m, day))
+    assert_eq(@easter.easter(y, variant=Julian), @datetime.Date(y, m, day))
   }
 }
 

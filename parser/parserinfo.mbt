@@ -130,7 +130,7 @@ fn convert_flat(lst : Array[String]) -> Map[String, Int32] {
 ///
 /// ```mbt check
 /// test {
-///   let info = @parser.ParserInfo::new(weekdays=[
+///   let info = @parser.ParserInfo(weekdays=[
 ///     ["Mo", "Montag"],
 ///     ["Di", "Dienstag"],
 ///     ["Mi", "Mittwoch"],
@@ -143,7 +143,7 @@ fn convert_flat(lst : Array[String]) -> Map[String, Int32] {
 ///   inspect(dt, content="2017-01-21 00:00:00")
 /// }
 /// ```
-pub fn ParserInfo::new(
+pub fn ParserInfo::ParserInfo(
   dayfirst~ : Bool = false,
   yearfirst~ : Bool = false,
   jump~ : Array[String] = default_jump,

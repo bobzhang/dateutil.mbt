@@ -241,7 +241,7 @@ test "tzical: single component zone and folded lines" {
   inspect(d, content="2020-01-01 00:00:00+05:30")
   assert_eq(d.tzname(), Some("IST"))
   // single-component zones answer `Time` (None datetime) queries too
-  let t = @datetime.Time::new(hour=1, tzinfo=tzc)
+  let t = @datetime.Time(hour=1, tzinfo=tzc)
   inspect(t, content="01:00:00")
   inspect(t.strftime("%H%M%Z"), content="0100IST")
 }

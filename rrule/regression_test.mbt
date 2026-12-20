@@ -3,7 +3,7 @@
 
 ///|
 test "weekly period crossing into year 10000 yields before failing" {
-  let r = @rrule.Rrule::new(
+  let r = @rrule.Rrule(
     Weekly,
     dtstart=dt(9999, 12, 27),
     byweekday=[
@@ -23,8 +23,8 @@ test "weekly period crossing into year 10000 yields before failing" {
 test "naive/aware mix in until comparison raises TypeError" {
   // A zone whose utcoffset is None counts as aware for the construction
   // check but compares like a naive datetime.
-  let none_tz = @datetime.Tz::new(NoOffset::{ })
-  let r = @rrule.Rrule::new(
+  let none_tz = @datetime.Tz(NoOffset::{ })
+  let r = @rrule.Rrule(
     Daily,
     dtstart=dt(2024, 1, 1, tz=none_tz),
     until=dt(2024, 1, 2, tz=@tz.tzutc()),
@@ -64,23 +64,23 @@ impl @datetime.TzInfo for NoOffset with fn repr(_) {
 test "huge intervals" {
   let start = dt(2024, 1, 1)
   assert_eq(
-    @rrule.Rrule::new(Yearly, dtstart=start, interval=2147483647, count=2).to_array(),
+    @rrule.Rrule(Yearly, dtstart=start, interval=2147483647, count=2).to_array(),
     [start],
   )
   assert_eq(
-    @rrule.Rrule::new(Monthly, dtstart=start, interval=2147483647, count=2).to_array(),
+    @rrule.Rrule(Monthly, dtstart=start, interval=2147483647, count=2).to_array(),
     [start],
   )
   assert_eq(
-    @rrule.Rrule::new(Daily, dtstart=start, interval=2147483647, count=2).to_array(),
+    @rrule.Rrule(Daily, dtstart=start, interval=2147483647, count=2).to_array(),
     [start],
   )
   assert_eq(
-    @rrule.Rrule::new(Weekly, dtstart=start, interval=2147483647, count=2).to_array(),
+    @rrule.Rrule(Weekly, dtstart=start, interval=2147483647, count=2).to_array(),
     [start],
   )
   assert_eq(
-    @rrule.Rrule::new(Hourly, dtstart=start, interval=2147483647, count=2).to_array(),
+    @rrule.Rrule(Hourly, dtstart=start, interval=2147483647, count=2).to_array(),
     [start],
   )
 }
@@ -88,35 +88,30 @@ test "huge intervals" {
 ///|
 test "negative count and intervals" {
   let start = dt(2024, 1, 1)
-  assert_eq(
-    @rrule.Rrule::new(Daily, dtstart=start, count=-2147483648).to_array(),
-    [],
-  )
+  assert_eq(@rrule.Rrule(Daily, dtstart=start, count=-2147483648).to_array(), [])
   // Python: ValueError: not enough values to unpack (expected 2, got 0)
   expect_value_error(() => {
     ignore(
-      @rrule.Rrule::new(Monthly, dtstart=start, interval=-1, count=2).to_array(),
+      @rrule.Rrule(Monthly, dtstart=start, interval=-1, count=2).to_array(),
     )
   })
   // Python: ValueError: day is out of range for month
   expect_value_error(() => {
-    ignore(
-      @rrule.Rrule::new(Daily, dtstart=start, interval=-1, count=2).to_array(),
-    )
+    ignore(@rrule.Rrule(Daily, dtstart=start, interval=-1, count=2).to_array())
   })
   // Python: ValueError: year -3 is out of range
   expect_value_error(() => {
     ignore(
-      @rrule.Rrule::new(Yearly, dtstart=dt(2, 1, 1), interval=-5, count=2).to_array(),
+      @rrule.Rrule(Yearly, dtstart=dt(2, 1, 1), interval=-5, count=2).to_array(),
     )
   })
 }
 
 ///|
 test "slices with large steps" {
-  let r = @rrule.Rrule::new(Daily, dtstart=dt(2024, 1, 1), count=3)
+  let r = @rrule.Rrule(Daily, dtstart=dt(2024, 1, 1), count=3)
   assert_eq(r.slice(start=1, step=2147483647), [dt(2024, 1, 2)])
-  let r = @rrule.Rrule::new(Daily, dtstart=dt(2024, 1, 1), count=3, cache=true)
+  let r = @rrule.Rrule(Daily, dtstart=dt(2024, 1, 1), count=3, cache=true)
   ignore(r.to_array())
   assert_eq(r.slice(start=1, step=2147483647), [dt(2024, 1, 2)])
   assert_eq(r.slice(start=-1, step=-2147483647), [dt(2024, 1, 3)])
@@ -133,7 +128,7 @@ test "rrulestr int() accepts Unicode decimal digits" {
 
 ///|
 test "islice quirks of __getitem__" {
-  let r = @rrule.Rrule::new(Daily, dtstart=dt(2024, 1, 1), count=3)
+  let r = @rrule.Rrule(Daily, dtstart=dt(2024, 1, 1), count=3)
   // `stop or sys.maxsize`: stop=0 means no limit
   assert_eq(r.slice(stop=0).length(), 3)
   // negative indices are rejected by islice
@@ -181,7 +176,7 @@ test "huge BYDAY ordinals raise instead of wrapping" {
 test "huge BYEASTER offsets raise" {
   for offset in [2147483647, -2147483648, 2147483547] {
     expect_value_error(() => {
-      let r = @rrule.Rrule::new(
+      let r = @rrule.Rrule(
         Yearly,
         dtstart=dt(2024, 1, 1),
         byeaster=[offset],
@@ -196,7 +191,7 @@ test "huge BYEASTER offsets raise" {
 test "nth rejects n == 0 even when the weekday already has n == 0" {
   // A shared @datetime.Weekday can carry n == 0 (relativedelta allows it);
   // rrule's nth must still raise like Python's rrule.weekday(..., 0).
-  let mo0 = @datetime.Weekday::new(0, n=0)
+  let mo0 = @datetime.Weekday(0, n=0)
   expect_value_error(() => ignore(@rrule.nth(mo0, 0)))
   expect_value_error(() => ignore(@rrule.nth(@rrule.mo, 0)))
   // the base Weekday::nth does not validate

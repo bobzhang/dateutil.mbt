@@ -16,7 +16,7 @@ pub struct DateTime {
 ///|
 /// `datetime(year, month, day, hour, minute, second, microsecond, tzinfo,
 /// fold=fold)`; raises `ValueError` for out-of-range fields.
-pub fn DateTime::new(
+pub fn DateTime::DateTime(
   year : Int32,
   month : Int32,
   day : Int32,
@@ -79,7 +79,7 @@ pub fn DateTime::replace(
     Some(t) => t
     None => self.tzinfo
   }
-  DateTime::new(
+  DateTime(
     year.unwrap_or(self.year),
     month.unwrap_or(self.month),
     day.unwrap_or(self.day),
@@ -294,7 +294,7 @@ fn DateTime::naive_diff(self : DateTime, other : DateTime) -> TimeDelta {
   let days = self.to_ordinal() - other.to_ordinal()
   let secs1 = self.second + self.minute * 60 + self.hour * 3600
   let secs2 = other.second + other.minute * 60 + other.hour * 3600
-  TimeDelta::new(
+  TimeDelta(
     days~,
     seconds=secs1 - secs2,
     microseconds=self.microsecond - other.microsecond,
@@ -476,7 +476,7 @@ fn DateTime::local_timezone(self : DateTime) -> Tz raise DateTimeError {
     Some(_) => self.diff(epoch_aware).total_whole_seconds()
   }
   let lt = localtime(ts)
-  Tz::fixed(TimeDelta::new(seconds=lt.gmtoff), name=lt.zone)
+  Tz::fixed(TimeDelta(seconds=lt.gmtoff), name=lt.zone)
 }
 
 ///|
@@ -581,7 +581,7 @@ fn local_fields(t : Int64, us : Int32) -> DateTime raise DateTimeError {
     raise ValueError("year is out of range")
   }
   let lt = localtime(t)
-  DateTime::new(
+  DateTime(
     lt.year,
     lt.month,
     lt.day,
@@ -635,9 +635,7 @@ fn local_from_timestamp(t : Int64, us : Int32) -> DateTime raise DateTimeError {
   let probe1 = local_fields(t - max_fold_seconds, us) catch {
     _ => return result
   }
-  let trans = result
-    .naive_diff(probe1)
-    .checked_sub(TimeDelta::new(seconds=86400))
+  let trans = result.naive_diff(probe1).checked_sub(TimeDelta(seconds=86400))
   if trans.days < 0 {
     let probe2 = local_fields(t + trans.total_whole_seconds(), us)
     if probe2 == result {

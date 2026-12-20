@@ -27,7 +27,7 @@ fn zone_for(
 /// ```mbt check
 /// test {
 ///   let nyc = @tz.tzstr("EST5EDT,M3.2.0,M11.1.0")
-///   let gap = @datetime.DateTime::new(2011, 3, 13, hour=2, minute=30)
+///   let gap = @datetime.DateTime(2011, 3, 13, hour=2, minute=30)
 ///   assert_false(@tz.datetime_exists(gap, tz=nyc))
 ///   assert_true(@tz.datetime_exists(gap.replace(hour=3), tz=nyc))
 /// }
@@ -54,7 +54,7 @@ pub fn datetime_exists(
 /// ```mbt check
 /// test {
 ///   let nyc = @tz.tzstr("EST5EDT,M3.2.0,M11.1.0")
-///   let fold = @datetime.DateTime::new(2011, 11, 6, hour=1, minute=30)
+///   let fold = @datetime.DateTime(2011, 11, 6, hour=1, minute=30)
 ///   assert_true(@tz.datetime_ambiguous(fold, tz=nyc))
 ///   assert_false(@tz.datetime_ambiguous(fold.replace(hour=2), tz=nyc))
 /// }
@@ -87,7 +87,7 @@ pub fn datetime_ambiguous(
 /// ```mbt check
 /// test {
 ///   let nyc = @tz.tzstr("EST5EDT,M3.2.0,M11.1.0")
-///   let dt = @datetime.DateTime::new(2017, 3, 12, hour=2, minute=30, tzinfo=nyc)
+///   let dt = @datetime.DateTime(2017, 3, 12, hour=2, minute=30, tzinfo=nyc)
 ///   inspect(@tz.resolve_imaginary(dt), content="2017-03-12 03:30:00-04:00")
 /// }
 /// ```
@@ -95,7 +95,7 @@ pub fn resolve_imaginary(
   dt : @datetime.DateTime,
 ) -> @datetime.DateTime raise @datetime.DateTimeError {
   if dt.tzinfo is Some(_) && !datetime_exists(dt) {
-    let day = @datetime.TimeDelta::new(hours=24)
+    let day = @datetime.TimeDelta(hours=24)
     let curr_offset = dt.add(day).utcoffset()
     let old_offset = dt.sub(day).utcoffset()
     guard curr_offset is Some(curr) && old_offset is Some(old) else {

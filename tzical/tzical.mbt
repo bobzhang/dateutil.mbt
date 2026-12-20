@@ -188,7 +188,7 @@ struct TzIcal {
 ///     ),
 ///   )
 ///   let est = ical.get().unwrap()
-///   let summer = @datetime.DateTime::new(2003, 7, 1, tzinfo=est)
+///   let summer = @datetime.DateTime(2003, 7, 1, tzinfo=est)
 ///   inspect(summer, content="2003-07-01 00:00:00-04:00")
 ///   debug_inspect(summer.tzname(), content="Some(\"EDT\")")
 /// }
@@ -402,7 +402,7 @@ fn TzIcal::parse_rfc(self : TzIcal, s : String) -> Unit raise {
             raise value_error("at least one component is needed")
           }
           // Process vtimezone
-          self.vtz[id] = @datetime.Tz::new(VtzZone::{
+          self.vtz[id] = @datetime.Tz(VtzZone::{
             tzid: id,
             comps: comps.copy(),
             cachedate: [],
@@ -426,8 +426,8 @@ fn TzIcal::parse_rfc(self : TzIcal, s : String) -> Unit raise {
             ignoretz=true,
             cache=true,
           )
-          let from = @datetime.TimeDelta::new(seconds=from)
-          let to = @datetime.TimeDelta::new(seconds=to)
+          let from = @datetime.TimeDelta(seconds=from)
+          let to = @datetime.TimeDelta(seconds=to)
           comps.push({
             tzoffsetto: to,
             tzoffsetdiff: to - from,

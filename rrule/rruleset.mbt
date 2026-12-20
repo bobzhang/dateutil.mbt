@@ -15,22 +15,18 @@ struct RruleSet {
 ///
 /// ```mbt check
 /// test {
-///   let set = @rrule.RruleSet::new()
+///   let set = @rrule.RruleSet()
 ///   set.rrule(
-///     @rrule.Rrule::new(
-///       Daily,
-///       count=5,
-///       dtstart=@datetime.DateTime::new(2024, 1, 1, hour=9),
-///     ),
+///     @rrule.Rrule(Daily, count=5, dtstart=@datetime.DateTime(2024, 1, 1, hour=9)),
 ///   )
-///   set.exdate(@datetime.DateTime::new(2024, 1, 3, hour=9))
-///   set.rdate(@datetime.DateTime::new(2024, 1, 10, hour=9))
+///   set.exdate(@datetime.DateTime(2024, 1, 3, hour=9))
+///   set.rdate(@datetime.DateTime(2024, 1, 10, hour=9))
 ///   debug_inspect(set.to_array().map(d => d.day), content="[1, 2, 4, 5, 10]")
 /// }
 /// ```
-pub fn RruleSet::new(cache~ : Bool = false) -> RruleSet {
+pub fn RruleSet::RruleSet(cache~ : Bool = false) -> RruleSet {
   let set : RruleSet = {
-    base: Base::new(cache),
+    base: Base(cache),
     rrules: [],
     rdates: [],
     exrules: [],
@@ -200,7 +196,7 @@ fn RruleSet::raw_iter(self : RruleSet) -> Gen {
   let mut lastdt : @datetime.DateTime? = None
   let mut total = 0
   let mut pending : GenItem? = None
-  Gen::new(fn() -> @datetime.DateTime? raise @datetime.DateTimeError {
+  Gen(fn() -> @datetime.DateTime? raise @datetime.DateTimeError {
     if !started {
       started = true
       stable_sort(self.rdates, dt_lt)

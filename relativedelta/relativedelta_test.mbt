@@ -14,14 +14,14 @@ fn dt(
   s~ : Int32 = 0,
   us~ : Int32 = 0,
 ) -> @datetime.DateTime {
-  @datetime.DateTime::new(y, m, d, hour=h, minute=mi, second=s, microsecond=us) catch {
+  @datetime.DateTime(y, m, d, hour=h, minute=mi, second=s, microsecond=us) catch {
     e => abort(e.to_string())
   }
 }
 
 ///|
 fn date(y : Int32, m : Int32, d : Int32) -> @datetime.Date {
-  @datetime.Date::new(y, m, d) catch {
+  @datetime.Date(y, m, d) catch {
     e => abort(e.to_string())
   }
 }
@@ -58,11 +58,11 @@ fn sub_d(d : @datetime.Date, rd : RelativeDelta) -> @datetime.Date raise {
 test "testMonthEndMonthBeginning" {
   assert_eq(
     RelativeDelta::between(dt(2003, 1, 31, h=23, mi=59, s=59), dt(2003, 3, 1)),
-    RelativeDelta::new(months=-1, seconds=-1),
+    RelativeDelta(months=-1, seconds=-1),
   )
   assert_eq(
     RelativeDelta::between(dt(2003, 3, 1), dt(2003, 1, 31, h=23, mi=59, s=59)),
-    RelativeDelta::new(months=1, seconds=1),
+    RelativeDelta(months=1, seconds=1),
   )
 }
 
@@ -70,18 +70,18 @@ test "testMonthEndMonthBeginning" {
 test "testMonthEndMonthBeginningLeapYear" {
   assert_eq(
     RelativeDelta::between(dt(2012, 1, 31, h=23, mi=59, s=59), dt(2012, 3, 1)),
-    RelativeDelta::new(months=-1, seconds=-1),
+    RelativeDelta(months=-1, seconds=-1),
   )
   assert_eq(
     RelativeDelta::between(dt(2003, 3, 1), dt(2003, 1, 31, h=23, mi=59, s=59)),
-    RelativeDelta::new(months=1, seconds=1),
+    RelativeDelta(months=1, seconds=1),
   )
 }
 
 ///|
 test "testNextMonth" {
   assert_eq(
-    RelativeDelta::new(months=1).add_to_datetime(now()),
+    RelativeDelta(months=1).add_to_datetime(now()),
     dt(2003, 10, 17, h=20, mi=54, s=47, us=282310),
   )
 }
@@ -89,7 +89,7 @@ test "testNextMonth" {
 ///|
 test "testNextMonthPlusOneWeek" {
   assert_eq(
-    RelativeDelta::new(months=1, weeks=1).add_to_datetime(now()),
+    RelativeDelta(months=1, weeks=1).add_to_datetime(now()),
     dt(2003, 10, 24, h=20, mi=54, s=47, us=282310),
   )
 }
@@ -97,7 +97,7 @@ test "testNextMonthPlusOneWeek" {
 ///|
 test "testNextMonthPlusOneWeek10am" {
   assert_eq(
-    RelativeDelta::new(months=1, weeks=1, hour=10).add_to_date(today()),
+    RelativeDelta(months=1, weeks=1, hour=10).add_to_date(today()),
     DateTime(dt(2003, 10, 24, h=10)),
   )
 }
@@ -106,14 +106,14 @@ test "testNextMonthPlusOneWeek10am" {
 test "testNextMonthPlusOneWeek10amDiff" {
   assert_eq(
     RelativeDelta::between(dt(2003, 10, 24, h=10), today().to_datetime()),
-    RelativeDelta::new(months=1, days=7, hours=10),
+    RelativeDelta(months=1, days=7, hours=10),
   )
 }
 
 ///|
 test "testOneMonthBeforeOneYear" {
   assert_eq(
-    RelativeDelta::new(years=1, months=-1).add_to_datetime(now()),
+    RelativeDelta(years=1, months=-1).add_to_datetime(now()),
     dt(2004, 8, 17, h=20, mi=54, s=47, us=282310),
   )
 }
@@ -121,23 +121,23 @@ test "testOneMonthBeforeOneYear" {
 ///|
 test "testMonthsOfDiffNumOfDays" {
   assert_eq(
-    add_d(date(2003, 1, 27), RelativeDelta::new(months=1)),
+    add_d(date(2003, 1, 27), RelativeDelta(months=1)),
     date(2003, 2, 27),
   )
   assert_eq(
-    add_d(date(2003, 1, 31), RelativeDelta::new(months=1)),
+    add_d(date(2003, 1, 31), RelativeDelta(months=1)),
     date(2003, 2, 28),
   )
   assert_eq(
-    add_d(date(2003, 1, 31), RelativeDelta::new(months=2)),
+    add_d(date(2003, 1, 31), RelativeDelta(months=2)),
     date(2003, 3, 31),
   )
 }
 
 ///|
 test "testMonthsOfDiffNumOfDaysWithYears" {
-  let plus1 = RelativeDelta::new(years=1)
-  let minus1 = RelativeDelta::new(years=-1)
+  let plus1 = RelativeDelta(years=1)
+  let minus1 = RelativeDelta(years=-1)
   assert_eq(add_d(date(2000, 2, 28), plus1), date(2001, 2, 28))
   assert_eq(add_d(date(2000, 2, 29), plus1), date(2001, 2, 28))
   assert_eq(add_d(date(1999, 2, 28), plus1), date(2000, 2, 28))
@@ -149,14 +149,14 @@ test "testMonthsOfDiffNumOfDaysWithYears" {
 
 ///|
 test "testNextFriday" {
-  assert_eq(add_d(today(), RelativeDelta::new(weekday=fr)), date(2003, 9, 19))
+  assert_eq(add_d(today(), RelativeDelta(weekday=fr)), date(2003, 9, 19))
 }
 
 ///|
 test "testNextFridayInt" {
   // calendar.FRIDAY == 4
   assert_eq(
-    add_d(today(), RelativeDelta::new(weekday=@datetime.Weekday::new(4))),
+    add_d(today(), RelativeDelta(weekday=@datetime.Weekday(4))),
     date(2003, 9, 19),
   )
 }
@@ -164,36 +164,30 @@ test "testNextFridayInt" {
 ///|
 test "testLastFridayInThisMonth" {
   assert_eq(
-    add_d(today(), RelativeDelta::new(day=31, weekday=fr.nth(Some(-1)))),
+    add_d(today(), RelativeDelta(day=31, weekday=fr.nth(Some(-1)))),
     date(2003, 9, 26),
   )
 }
 
 ///|
 test "testLastDayOfFebruary" {
-  assert_eq(
-    add_d(date(2021, 2, 1), RelativeDelta::new(day=31)),
-    date(2021, 2, 28),
-  )
+  assert_eq(add_d(date(2021, 2, 1), RelativeDelta(day=31)), date(2021, 2, 28))
 }
 
 ///|
 test "testLastDayOfFebruaryLeapYear" {
-  assert_eq(
-    add_d(date(2020, 2, 1), RelativeDelta::new(day=31)),
-    date(2020, 2, 29),
-  )
+  assert_eq(add_d(date(2020, 2, 1), RelativeDelta(day=31)), date(2020, 2, 29))
 }
 
 ///|
 test "testNextWednesdayIsToday" {
-  assert_eq(add_d(today(), RelativeDelta::new(weekday=we)), date(2003, 9, 17))
+  assert_eq(add_d(today(), RelativeDelta(weekday=we)), date(2003, 9, 17))
 }
 
 ///|
 test "testNextWednesdayNotToday" {
   assert_eq(
-    add_d(today(), RelativeDelta::new(days=1, weekday=we)),
+    add_d(today(), RelativeDelta(days=1, weekday=we)),
     date(2003, 9, 24),
   )
 }
@@ -201,7 +195,7 @@ test "testNextWednesdayNotToday" {
 ///|
 test "testAddMoreThan12Months" {
   assert_eq(
-    add_d(date(2003, 12, 1), RelativeDelta::new(months=13)),
+    add_d(date(2003, 12, 1), RelativeDelta(months=13)),
     date(2005, 1, 1),
   )
 }
@@ -209,7 +203,7 @@ test "testAddMoreThan12Months" {
 ///|
 test "testAddNegativeMonths" {
   assert_eq(
-    add_d(date(2003, 1, 1), RelativeDelta::new(months=-2)),
+    add_d(date(2003, 1, 1), RelativeDelta(months=-2)),
     date(2002, 11, 1),
   )
 }
@@ -219,7 +213,7 @@ test "test15thISOYearWeek" {
   assert_eq(
     add_d(
       date(2003, 1, 1),
-      RelativeDelta::new(day=4, weeks=14, weekday=mo.nth(Some(-1))),
+      RelativeDelta(day=4, weeks=14, weekday=mo.nth(Some(-1))),
     ),
     date(2003, 4, 7),
   )
@@ -229,7 +223,7 @@ test "test15thISOYearWeek" {
 test "testMillenniumAge" {
   assert_eq(
     RelativeDelta::between(now(), date(2001, 1, 1).to_datetime()),
-    RelativeDelta::new(
+    RelativeDelta(
       years=2,
       months=8,
       days=16,
@@ -245,7 +239,7 @@ test "testMillenniumAge" {
 test "testJohnAge" {
   assert_eq(
     RelativeDelta::between(now(), dt(1978, 4, 5, h=12)),
-    RelativeDelta::new(
+    RelativeDelta(
       years=25,
       months=5,
       days=12,
@@ -261,31 +255,31 @@ test "testJohnAge" {
 test "testJohnAgeWithDate" {
   assert_eq(
     RelativeDelta::between(today().to_datetime(), dt(1978, 4, 5, h=12)),
-    RelativeDelta::new(years=25, months=5, days=11, hours=12),
+    RelativeDelta(years=25, months=5, days=11, hours=12),
   )
 }
 
 ///|
 test "testYearDay" {
   assert_eq(
-    add_d(date(2003, 1, 1), RelativeDelta::new(yearday=260)),
+    add_d(date(2003, 1, 1), RelativeDelta(yearday=260)),
     date(2003, 9, 17),
   )
   assert_eq(
-    add_d(date(2002, 1, 1), RelativeDelta::new(yearday=260)),
+    add_d(date(2002, 1, 1), RelativeDelta(yearday=260)),
     date(2002, 9, 17),
   )
   assert_eq(
-    add_d(date(2000, 1, 1), RelativeDelta::new(yearday=260)),
+    add_d(date(2000, 1, 1), RelativeDelta(yearday=260)),
     date(2000, 9, 16),
   )
-  assert_eq(add_d(today(), RelativeDelta::new(yearday=261)), date(2003, 9, 18))
+  assert_eq(add_d(today(), RelativeDelta(yearday=261)), date(2003, 9, 18))
 }
 
 ///|
 test "testYearDayBug" {
   assert_eq(
-    add_d(date(2010, 1, 1), RelativeDelta::new(yearday=15)),
+    add_d(date(2010, 1, 1), RelativeDelta(yearday=15)),
     date(2010, 1, 15),
   )
 }
@@ -293,33 +287,26 @@ test "testYearDayBug" {
 ///|
 test "testNonLeapYearDay" {
   assert_eq(
-    add_d(date(2003, 1, 1), RelativeDelta::new(nlyearday=260)),
+    add_d(date(2003, 1, 1), RelativeDelta(nlyearday=260)),
     date(2003, 9, 17),
   )
   assert_eq(
-    add_d(date(2002, 1, 1), RelativeDelta::new(nlyearday=260)),
+    add_d(date(2002, 1, 1), RelativeDelta(nlyearday=260)),
     date(2002, 9, 17),
   )
   assert_eq(
-    add_d(date(2000, 1, 1), RelativeDelta::new(nlyearday=260)),
+    add_d(date(2000, 1, 1), RelativeDelta(nlyearday=260)),
     date(2000, 9, 17),
   )
-  assert_eq(add_d(today(), RelativeDelta::new(yearday=261)), date(2003, 9, 18))
+  assert_eq(add_d(today(), RelativeDelta(yearday=261)), date(2003, 9, 18))
 }
 
 ///|
 test "testAddition" {
   assert_eq(
-    RelativeDelta::new(days=10) +
-    RelativeDelta::new(
-      years=1,
-      months=2,
-      days=3,
-      hours=4,
-      minutes=5,
-      microseconds=6,
-    ),
-    RelativeDelta::new(
+    RelativeDelta(days=10) +
+    RelativeDelta(years=1, months=2, days=3, hours=4, minutes=5, microseconds=6),
+    RelativeDelta(
       years=1,
       months=2,
       days=13,
@@ -333,19 +320,19 @@ test "testAddition" {
 ///|
 test "testAbsoluteAddition" {
   assert_eq(
-    RelativeDelta::new() + RelativeDelta::new(day=0, hour=0),
-    RelativeDelta::new(day=0, hour=0),
+    RelativeDelta() + RelativeDelta(day=0, hour=0),
+    RelativeDelta(day=0, hour=0),
   )
   assert_eq(
-    RelativeDelta::new(day=0, hour=0) + RelativeDelta::new(),
-    RelativeDelta::new(day=0, hour=0),
+    RelativeDelta(day=0, hour=0) + RelativeDelta(),
+    RelativeDelta(day=0, hour=0),
   )
 }
 
 ///|
 test "testAdditionToDatetime" {
   assert_eq(
-    RelativeDelta::new(days=1).add_to_datetime(dt(2000, 1, 1)),
+    RelativeDelta(days=1).add_to_datetime(dt(2000, 1, 1)),
     dt(2000, 1, 2),
   )
 }
@@ -354,7 +341,7 @@ test "testAdditionToDatetime" {
 test "testRightAdditionToDatetime" {
   // `rd + dt` and `dt + rd` are the same operation.
   assert_eq(
-    RelativeDelta::new(days=1).add_to_datetime(dt(2000, 1, 1)),
+    RelativeDelta(days=1).add_to_datetime(dt(2000, 1, 1)),
     dt(2000, 1, 2),
   )
 }
@@ -404,16 +391,9 @@ test "testAdditionFloatFractionals" {
 ///|
 test "testSubtraction" {
   assert_eq(
-    RelativeDelta::new(days=10) -
-    RelativeDelta::new(
-      years=1,
-      months=2,
-      days=3,
-      hours=4,
-      minutes=5,
-      microseconds=6,
-    ),
-    RelativeDelta::new(
+    RelativeDelta(days=10) -
+    RelativeDelta(years=1, months=2, days=3, hours=4, minutes=5, microseconds=6),
+    RelativeDelta(
       years=-1,
       months=-2,
       days=7,
@@ -427,7 +407,7 @@ test "testSubtraction" {
 ///|
 test "testRightSubtractionFromDatetime" {
   assert_eq(
-    RelativeDelta::new(days=1).sub_from_datetime(dt(2000, 1, 2)),
+    RelativeDelta(days=1).sub_from_datetime(dt(2000, 1, 2)),
     dt(2000, 1, 1),
   )
 }
@@ -435,7 +415,7 @@ test "testRightSubtractionFromDatetime" {
 ///|
 test "testMultiplication" {
   assert_eq(
-    RelativeDelta::new(days=1).mul(28.0).add_to_datetime(dt(2000, 1, 1)),
+    RelativeDelta(days=1).mul(28.0).add_to_datetime(dt(2000, 1, 1)),
     dt(2000, 1, 29),
   )
 }
@@ -443,20 +423,20 @@ test "testMultiplication" {
 ///|
 test "testDivision" {
   assert_eq(
-    RelativeDelta::new(days=28).div(28.0).add_to_datetime(dt(2000, 1, 1)),
+    RelativeDelta(days=28).div(28.0).add_to_datetime(dt(2000, 1, 1)),
     dt(2000, 1, 2),
   )
 }
 
 ///|
 test "testBoolean" {
-  assert_false(RelativeDelta::new(days=0).to_bool())
-  assert_true(RelativeDelta::new(days=1).to_bool())
+  assert_false(RelativeDelta(days=0).to_bool())
+  assert_true(RelativeDelta(days=1).to_bool())
 }
 
 ///|
 test "testAbsoluteValueNegative" {
-  let rd_base = RelativeDelta::new(
+  let rd_base = RelativeDelta(
     years=-1,
     months=-5,
     days=-2,
@@ -465,7 +445,7 @@ test "testAbsoluteValueNegative" {
     seconds=-2,
     microseconds=-12,
   )
-  let rd_expected = RelativeDelta::new(
+  let rd_expected = RelativeDelta(
     years=1,
     months=5,
     days=2,
@@ -479,7 +459,7 @@ test "testAbsoluteValueNegative" {
 
 ///|
 test "testAbsoluteValuePositive" {
-  let rd_base = RelativeDelta::new(
+  let rd_base = RelativeDelta(
     years=1,
     months=5,
     days=2,
@@ -493,7 +473,7 @@ test "testAbsoluteValuePositive" {
 
 ///|
 test "testComparison" {
-  let d1 = RelativeDelta::new(
+  let d1 = RelativeDelta(
     years=1,
     months=1,
     days=1,
@@ -503,7 +483,7 @@ test "testComparison" {
     seconds=1,
     microseconds=1,
   )
-  let d2 = RelativeDelta::new(
+  let d2 = RelativeDelta(
     years=1,
     months=1,
     days=1,
@@ -513,7 +493,7 @@ test "testComparison" {
     seconds=1,
     microseconds=1,
   )
-  let d3 = RelativeDelta::new(
+  let d3 = RelativeDelta(
     years=1,
     months=1,
     days=1,
@@ -529,18 +509,10 @@ test "testComparison" {
 
 ///|
 test "testInequalityWeekdays" {
-  let no_wday = RelativeDelta::new(year=1997, month=4)
-  let wday_mo_1 = RelativeDelta::new(
-    year=1997,
-    month=4,
-    weekday=mo.nth(Some(1)),
-  )
-  let wday_mo_2 = RelativeDelta::new(
-    year=1997,
-    month=4,
-    weekday=mo.nth(Some(2)),
-  )
-  let wday_tu = RelativeDelta::new(year=1997, month=4, weekday=tu)
+  let no_wday = RelativeDelta(year=1997, month=4)
+  let wday_mo_1 = RelativeDelta(year=1997, month=4, weekday=mo.nth(Some(1)))
+  let wday_mo_2 = RelativeDelta(year=1997, month=4, weekday=mo.nth(Some(2)))
+  let wday_tu = RelativeDelta(year=1997, month=4, weekday=tu)
   assert_true(wday_mo_1 == wday_mo_1)
   assert_false(no_wday == wday_mo_1)
   assert_false(wday_mo_1 == no_wday)
@@ -552,15 +524,12 @@ test "testInequalityWeekdays" {
 
 ///|
 test "testMonthOverflow" {
-  assert_eq(
-    RelativeDelta::new(months=273),
-    RelativeDelta::new(years=22, months=9),
-  )
+  assert_eq(RelativeDelta(months=273), RelativeDelta(years=22, months=9))
 }
 
 ///|
 test "testWeeks" {
-  let rd = RelativeDelta::new(years=4, months=2, weeks=8, days=6)
+  let rd = RelativeDelta(years=4, months=2, weeks=8, days=6)
   assert_eq((rd.weeks(), rd.days), (8, (8 * 7 + 6).to_double()))
   rd.set_weeks(3)
   assert_eq((rd.weeks(), rd.days), (3, (3 * 7 + 6).to_double()))
@@ -569,15 +538,15 @@ test "testWeeks" {
 ///|
 test "testRelativeDeltaRepr" {
   inspect(
-    RelativeDelta::new(years=1, months=-1, days=15).repr(),
+    RelativeDelta(years=1, months=-1, days=15).repr(),
     content="relativedelta(years=+1, months=-1, days=+15)",
   )
   inspect(
-    RelativeDelta::new(months=14, seconds=-25).repr(),
+    RelativeDelta(months=14, seconds=-25).repr(),
     content="relativedelta(years=+1, months=+2, seconds=-25)",
   )
   inspect(
-    RelativeDelta::new(month=3, hour=3, weekday=su.nth(Some(3))).repr(),
+    RelativeDelta(month=3, hour=3, weekday=su.nth(Some(3))).repr(),
     content="relativedelta(month=3, weekday=SU(+3), hour=3)",
   )
 }
@@ -693,12 +662,12 @@ test "testRelativeDeltaNormalizeFractionalDays" {
   // Equivalent to (days=2, hours=18)
   assert_eq(
     RelativeDelta::from_float(days=2.75).normalized(),
-    RelativeDelta::new(days=2, hours=18),
+    RelativeDelta(days=2, hours=18),
   )
   // Equivalent to (days=1, hours=11, minutes=31, seconds=12)
   assert_eq(
     RelativeDelta::from_float(days=1.48).normalized(),
-    RelativeDelta::new(days=1, hours=11, minutes=31, seconds=12),
+    RelativeDelta(days=1, hours=11, minutes=31, seconds=12),
   )
 }
 
@@ -707,12 +676,12 @@ test "testRelativeDeltaNormalizeFractionalDays2" {
   // Equivalent to (hours=1, minutes=30)
   assert_eq(
     RelativeDelta::from_float(hours=1.5).normalized(),
-    RelativeDelta::new(hours=1, minutes=30),
+    RelativeDelta(hours=1, minutes=30),
   )
   // Equivalent to (hours=3, minutes=17, seconds=5, microseconds=100)
   assert_eq(
     RelativeDelta::from_float(hours=3.28472225).normalized(),
-    RelativeDelta::new(hours=3, minutes=17, seconds=5, microseconds=100),
+    RelativeDelta(hours=3, minutes=17, seconds=5, microseconds=100),
   )
 }
 
@@ -721,12 +690,12 @@ test "testRelativeDeltaNormalizeFractionalMinutes" {
   // Equivalent to (minutes=15, seconds=36)
   assert_eq(
     RelativeDelta::from_float(minutes=15.6).normalized(),
-    RelativeDelta::new(minutes=15, seconds=36),
+    RelativeDelta(minutes=15, seconds=36),
   )
   // Equivalent to (minutes=25, seconds=20, microseconds=25000)
   assert_eq(
     RelativeDelta::from_float(minutes=25.33375).normalized(),
-    RelativeDelta::new(minutes=25, seconds=20, microseconds=25000),
+    RelativeDelta(minutes=25, seconds=20, microseconds=25000),
   )
 }
 
@@ -735,7 +704,7 @@ test "testRelativeDeltaNormalizeFractionalSeconds" {
   // Equivalent to (seconds=45, microseconds=25000)
   assert_eq(
     RelativeDelta::from_float(seconds=45.025).normalized(),
-    RelativeDelta::new(seconds=45, microseconds=25000),
+    RelativeDelta(seconds=45, microseconds=25000),
   )
 }
 
@@ -744,12 +713,12 @@ test "testRelativeDeltaFractionalPositiveOverflow2" {
   // Equivalent to (days=1, hours=14)
   assert_eq(
     RelativeDelta::from_float(days=1.5, hours=2.0).normalized(),
-    RelativeDelta::new(days=1, hours=14),
+    RelativeDelta(days=1, hours=14),
   )
   // Equivalent to (days=1, hours=14, minutes=45)
   assert_eq(
     RelativeDelta::from_float(days=1.5, hours=2.5, minutes=15.0).normalized(),
-    RelativeDelta::new(days=1, hours=14, minutes=45),
+    RelativeDelta(days=1, hours=14, minutes=45),
   )
   // Carry back up - equivalent to:
   // (days=2, hours=2, minutes=0, seconds=2, microseconds=3)
@@ -762,7 +731,7 @@ test "testRelativeDeltaFractionalPositiveOverflow2" {
   )
   assert_eq(
     rd3.normalized(),
-    RelativeDelta::new(days=2, hours=2, minutes=0, seconds=2, microseconds=3),
+    RelativeDelta(days=2, hours=2, minutes=0, seconds=2, microseconds=3),
   )
 }
 
@@ -771,22 +740,22 @@ test "testRelativeDeltaFractionalNegativeOverflow" {
   // Equivalent to (days=-1)
   assert_eq(
     RelativeDelta::from_float(days=-0.5, hours=-12.0).normalized(),
-    RelativeDelta::new(days=-1),
+    RelativeDelta(days=-1),
   )
   // Equivalent to (days=-1)
   assert_eq(
     RelativeDelta::from_float(days=-1.5, hours=12.0).normalized(),
-    RelativeDelta::new(days=-1),
+    RelativeDelta(days=-1),
   )
   // Equivalent to (days=-1, hours=-14, minutes=-45)
   assert_eq(
     RelativeDelta::from_float(days=-1.5, hours=-2.5, minutes=-15.0).normalized(),
-    RelativeDelta::new(days=-1, hours=-14, minutes=-45),
+    RelativeDelta(days=-1, hours=-14, minutes=-45),
   )
   // Equivalent to (days=-1, hours=-14, minutes=+15)
   assert_eq(
     RelativeDelta::from_float(days=-1.5, hours=-2.5, minutes=45.0).normalized(),
-    RelativeDelta::new(days=-1, hours=-14, minutes=15),
+    RelativeDelta(days=-1, hours=-14, minutes=15),
   )
   // Carry back up - equivalent to:
   // (days=-2, hours=-2, minutes=0, seconds=-2, microseconds=-3)
@@ -799,19 +768,13 @@ test "testRelativeDeltaFractionalNegativeOverflow" {
   )
   assert_eq(
     rd3.normalized(),
-    RelativeDelta::new(
-      days=-2,
-      hours=-2,
-      minutes=0,
-      seconds=-2,
-      microseconds=-3,
-    ),
+    RelativeDelta(days=-2, hours=-2, minutes=0, seconds=-2, microseconds=-3),
   )
 }
 
 ///|
 test "testInvalidYearDay" {
-  try RelativeDelta::new(yearday=367) catch {
+  try RelativeDelta(yearday=367) catch {
     @datetime.ValueError(msg) => inspect(msg, content="invalid year day (367)")
     e => fail("unexpected error \{e}")
   } noraise {
@@ -821,7 +784,7 @@ test "testInvalidYearDay" {
 
 ///|
 test "testAddTimedeltaToUnpopulatedRelativedelta" {
-  let td = @datetime.TimeDelta::new(
+  let td = @datetime.TimeDelta(
     days=1,
     seconds=1,
     microseconds=1,
@@ -830,7 +793,7 @@ test "testAddTimedeltaToUnpopulatedRelativedelta" {
     hours=1,
     weeks=1,
   )
-  let expected = RelativeDelta::new(
+  let expected = RelativeDelta(
     weeks=1,
     days=1,
     hours=1,
@@ -838,12 +801,12 @@ test "testAddTimedeltaToUnpopulatedRelativedelta" {
     seconds=1,
     microseconds=1001,
   )
-  assert_eq(expected, RelativeDelta::new().add_timedelta(td))
+  assert_eq(expected, RelativeDelta().add_timedelta(td))
 }
 
 ///|
 test "testAddTimedeltaToPopulatedRelativeDelta" {
-  let td = @datetime.TimeDelta::new(
+  let td = @datetime.TimeDelta(
     days=1,
     seconds=1,
     microseconds=1,
@@ -852,7 +815,7 @@ test "testAddTimedeltaToPopulatedRelativeDelta" {
     hours=1,
     weeks=1,
   )
-  let rd = RelativeDelta::new(
+  let rd = RelativeDelta(
     year=1,
     month=1,
     day=1,
@@ -869,7 +832,7 @@ test "testAddTimedeltaToPopulatedRelativeDelta" {
     seconds=1,
     microseconds=1,
   )
-  let expected = RelativeDelta::new(
+  let expected = RelativeDelta(
     year=1,
     month=1,
     day=1,
@@ -892,13 +855,13 @@ test "testAddTimedeltaToPopulatedRelativeDelta" {
 ///|
 test "testHashable" {
   let m : Map[RelativeDelta, String] = Map([])
-  m[RelativeDelta::new(minute=1)] = "test"
-  assert_eq(m.get(RelativeDelta::new(minute=1)), Some("test"))
+  m[RelativeDelta(minute=1)] = "test"
+  assert_eq(m.get(RelativeDelta(minute=1)), Some("test"))
 }
 
 ///|
 test "testDayOfMonthPlus" {
-  let rd = RelativeDelta::new(months=1)
+  let rd = RelativeDelta(months=1)
   assert_eq(
     [
       add_d(date(2021, 1, 28), rd),
@@ -912,7 +875,7 @@ test "testDayOfMonthPlus" {
 
 ///|
 test "testLastDayOfMonthPlus" {
-  let rd = RelativeDelta::new(months=1)
+  let rd = RelativeDelta(months=1)
   assert_eq(
     [
       add_d(date(2021, 1, 31), rd),
@@ -937,7 +900,7 @@ test "testLastDayOfMonthPlus" {
 
 ///|
 test "testDayOfMonthMinus" {
-  let rd = RelativeDelta::new(months=1)
+  let rd = RelativeDelta(months=1)
   assert_eq(
     [
       sub_d(date(2021, 2, 27), rd),
@@ -960,7 +923,7 @@ test "testDayOfMonthMinus" {
 
 ///|
 test "testLastDayOfMonthMinus" {
-  let rd = RelativeDelta::new(months=1)
+  let rd = RelativeDelta(months=1)
   assert_eq(
     [
       sub_d(date(2021, 2, 28), rd),
@@ -976,28 +939,28 @@ test "testLastDayOfMonthMinus" {
 
 ///|
 test "RelativeDeltaWeeksPropertyGetterTest.test_one_day" {
-  let rd = RelativeDelta::new(days=1)
+  let rd = RelativeDelta(days=1)
   assert_eq(rd.days, 1.0)
   assert_eq(rd.weeks(), 0)
 }
 
 ///|
 test "RelativeDeltaWeeksPropertyGetterTest.test_minus_one_day" {
-  let rd = RelativeDelta::new(days=-1)
+  let rd = RelativeDelta(days=-1)
   assert_eq(rd.days, -1.0)
   assert_eq(rd.weeks(), 0)
 }
 
 ///|
 test "RelativeDeltaWeeksPropertyGetterTest.test_height_days" {
-  let rd = RelativeDelta::new(days=8)
+  let rd = RelativeDelta(days=8)
   assert_eq(rd.days, 8.0)
   assert_eq(rd.weeks(), 1)
 }
 
 ///|
 test "RelativeDeltaWeeksPropertyGetterTest.test_minus_height_days" {
-  let rd = RelativeDelta::new(days=-8)
+  let rd = RelativeDelta(days=-8)
   assert_eq(rd.days, -8.0)
   assert_eq(rd.weeks(), -1)
 }
@@ -1006,7 +969,7 @@ test "RelativeDeltaWeeksPropertyGetterTest.test_minus_height_days" {
 
 ///|
 test "RelativeDeltaWeeksPropertySetterTest.test_one_day_set_one_week" {
-  let rd = RelativeDelta::new(days=1)
+  let rd = RelativeDelta(days=1)
   rd.set_weeks(1) // add 7 days
   assert_eq(rd.days, 8.0)
   assert_eq(rd.weeks(), 1)
@@ -1014,7 +977,7 @@ test "RelativeDeltaWeeksPropertySetterTest.test_one_day_set_one_week" {
 
 ///|
 test "RelativeDeltaWeeksPropertySetterTest.test_minus_one_day_set_one_week" {
-  let rd = RelativeDelta::new(days=-1)
+  let rd = RelativeDelta(days=-1)
   rd.set_weeks(1) // add 7 days
   assert_eq(rd.days, 6.0)
   assert_eq(rd.weeks(), 0)
@@ -1022,7 +985,7 @@ test "RelativeDeltaWeeksPropertySetterTest.test_minus_one_day_set_one_week" {
 
 ///|
 test "RelativeDeltaWeeksPropertySetterTest.test_height_days_set_minus_one_week" {
-  let rd = RelativeDelta::new(days=8)
+  let rd = RelativeDelta(days=8)
   rd.set_weeks(-1) // change from 1 week, 1 day to -1 week, 1 day
   assert_eq(rd.days, -6.0)
   assert_eq(rd.weeks(), 0)
@@ -1030,7 +993,7 @@ test "RelativeDeltaWeeksPropertySetterTest.test_height_days_set_minus_one_week" 
 
 ///|
 test "RelativeDeltaWeeksPropertySetterTest.test_minus_height_days_set_minus_one_week" {
-  let rd = RelativeDelta::new(days=-8)
+  let rd = RelativeDelta(days=-8)
   rd.set_weeks(-1) // does not change anything
   assert_eq(rd.days, -8.0)
   assert_eq(rd.weeks(), -1)

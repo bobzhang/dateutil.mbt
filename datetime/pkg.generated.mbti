@@ -105,6 +105,7 @@ pub struct Date {
   month : Int32
   day : Int32
 }
+pub fn Date::Date(Int32, Int32, Int32) -> Self raise DateTimeError
 pub fn Date::add(Self, TimeDelta) -> Self raise DateTimeError
 pub fn Date::compare(Self, Self) -> Int32
 pub fn Date::ctime(Self) -> String
@@ -114,7 +115,6 @@ pub fn Date::from_ordinal(Int32) -> Self raise DateTimeError
 pub fn Date::isocalendar(Self) -> (Int32, Int32, Int32)
 pub fn Date::isoformat(Self) -> String
 pub fn Date::isoweekday(Self) -> Int32
-pub fn Date::new(Int32, Int32, Int32) -> Self raise DateTimeError
 pub fn Date::output(Self, &Logger) -> Unit
 pub fn Date::replace(Self, year? : Int32, month? : Int32, day? : Int32) -> Self raise DateTimeError
 pub fn Date::repr(Self) -> String
@@ -140,6 +140,7 @@ pub struct DateTime {
   tzinfo : Tz?
   fold : Int32
 }
+pub fn DateTime::DateTime(Int32, Int32, Int32, hour? : Int32, minute? : Int32, second? : Int32, microsecond? : Int32, tzinfo? : Tz, fold? : Int32) -> Self raise DateTimeError
 pub fn DateTime::add(Self, TimeDelta) -> Self raise DateTimeError
 pub fn DateTime::astimezone(Self, tz? : Tz) -> Self raise DateTimeError
 pub fn DateTime::checked_compare(Self, Self) -> Int32 raise DateTimeError
@@ -155,7 +156,6 @@ pub fn DateTime::is_aware(Self) -> Bool
 pub fn DateTime::isocalendar(Self) -> (Int32, Int32, Int32)
 pub fn DateTime::isoformat(Self, sep? : Char, timespec? : TimeSpec) -> String
 pub fn DateTime::isoweekday(Self) -> Int32
-pub fn DateTime::new(Int32, Int32, Int32, hour? : Int32, minute? : Int32, second? : Int32, microsecond? : Int32, tzinfo? : Tz, fold? : Int32) -> Self raise DateTimeError
 pub fn DateTime::now(tz? : Tz) -> Self
 pub fn DateTime::output(Self, &Logger) -> Unit
 pub fn DateTime::replace(Self, year? : Int32, month? : Int32, day? : Int32, hour? : Int32, minute? : Int32, second? : Int32, microsecond? : Int32, tzinfo? : Tz?, fold? : Int32) -> Self raise DateTimeError
@@ -210,11 +210,11 @@ pub struct Time {
   tzinfo : Tz?
   fold : Int32
 }
+pub fn Time::Time(hour? : Int32, minute? : Int32, second? : Int32, microsecond? : Int32, tzinfo? : Tz, fold? : Int32) -> Self raise DateTimeError
 pub fn Time::checked_compare(Self, Self) -> Int32 raise DateTimeError
 pub fn Time::compare(Self, Self) -> Int32
 pub fn Time::dst(Self) -> TimeDelta?
 pub fn Time::isoformat(Self, timespec? : TimeSpec) -> String
-pub fn Time::new(hour? : Int32, minute? : Int32, second? : Int32, microsecond? : Int32, tzinfo? : Tz, fold? : Int32) -> Self raise DateTimeError
 pub fn Time::output(Self, &Logger) -> Unit
 pub fn Time::replace(Self, hour? : Int32, minute? : Int32, second? : Int32, microsecond? : Int32, tzinfo? : Tz?, fold? : Int32) -> Self raise DateTimeError
 pub fn Time::repr(Self) -> String
@@ -234,6 +234,7 @@ pub struct TimeDelta {
   seconds : Int32
   microseconds : Int32
 }
+pub fn TimeDelta::TimeDelta(days? : Int32, seconds? : Int32, microseconds? : Int32, milliseconds? : Int32, minutes? : Int32, hours? : Int32, weeks? : Int32) -> Self
 pub fn TimeDelta::abs(Self) -> Self
 pub fn TimeDelta::checked_add(Self, Self) -> Self raise DateTimeError
 pub fn TimeDelta::checked_mul(Self, Int32) -> Self raise DateTimeError
@@ -246,7 +247,6 @@ pub fn TimeDelta::floor_div_int(Self, Int32) -> Self raise DateTimeError
 pub fn TimeDelta::from_float(days? : Double, seconds? : Double, microseconds? : Double, milliseconds? : Double, minutes? : Double, hours? : Double, weeks? : Double) -> Self raise DateTimeError
 pub fn TimeDelta::is_zero(Self) -> Bool
 pub fn TimeDelta::mul_float(Self, Double) -> Self raise DateTimeError
-pub fn TimeDelta::new(days? : Int32, seconds? : Int32, microseconds? : Int32, milliseconds? : Int32, minutes? : Int32, hours? : Int32, weeks? : Int32) -> Self
 pub fn TimeDelta::output(Self, &Logger) -> Unit
 pub fn TimeDelta::ratio(Self, Self) -> Double raise DateTimeError
 pub fn TimeDelta::repr(Self) -> String
@@ -285,6 +285,7 @@ pub struct TimeTuple {
 }
 
 type Tz
+pub fn Tz::Tz(&TzInfo) -> Self
 pub fn Tz::dst(Self, DateTime?) -> TimeDelta?
 pub fn Tz::eq_key(Self) -> String?
 pub fn Tz::fixed(TimeDelta, name? : String) -> Self raise DateTimeError
@@ -292,7 +293,6 @@ pub fn Tz::fromutc(Self, DateTime) -> DateTime raise DateTimeError
 pub fn Tz::inner(Self) -> &TzInfo
 pub fn Tz::is_ambiguous(Self, DateTime) -> Bool?
 pub fn Tz::is_same(Self, Self) -> Bool
-pub fn Tz::new(&TzInfo) -> Self
 pub fn Tz::output(Self, &Logger) -> Unit
 pub fn Tz::repr(Self) -> String
 pub fn Tz::to_string(Self) -> String
@@ -307,7 +307,7 @@ pub struct Weekday {
   weekday : Int32
   n : Int32?
 }
-pub fn Weekday::new(Int32, n? : Int32) -> Self
+pub fn Weekday::Weekday(Int32, n? : Int32) -> Self
 pub fn Weekday::nth(Self, Int32?) -> Self
 pub fn Weekday::output(Self, &Logger) -> Unit
 pub fn Weekday::to_string(Self) -> String

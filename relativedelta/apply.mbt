@@ -162,8 +162,8 @@ fn RelativeDelta::apply_datetime(
 ///
 /// ```mbt check
 /// test {
-///   let dt = @datetime.DateTime::new(2018, 4, 9, hour=13, minute=37)
-///   let rd = @relativedelta.RelativeDelta::new(
+///   let dt = @datetime.DateTime(2018, 4, 9, hour=13, minute=37)
+///   let rd = @relativedelta.RelativeDelta(
 ///     hours=25,
 ///     day=1,
 ///     weekday=@relativedelta.mo.nth(Some(1)),
@@ -241,8 +241,8 @@ fn split_months(months : Int32) -> (Int32, Int32) {
 /// ```mbt check
 /// test {
 ///   let rd = @relativedelta.RelativeDelta::between(
-///     @datetime.DateTime::new(2003, 1, 31, hour=23, minute=59, second=59),
-///     @datetime.DateTime::new(2003, 3, 1),
+///     @datetime.DateTime(2003, 1, 31, hour=23, minute=59, second=59),
+///     @datetime.DateTime(2003, 3, 1),
 ///   )
 ///   inspect(rd, content="relativedelta(months=-1, seconds=-1)")
 /// }

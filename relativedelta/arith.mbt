@@ -86,7 +86,7 @@ pub impl Neg for RelativeDelta with fn neg(self) {
 ///     rd.checked_neg(),
 ///     content="relativedelta(years=-1, months=+2, days=-3.5)",
 ///   )
-///   let min = @relativedelta.RelativeDelta::new(years=-2147483648)
+///   let min = @relativedelta.RelativeDelta(years=-2147483648)
 ///   try min.checked_neg() catch {
 ///     @datetime.OverflowError(_) => ()
 ///     e => fail("unexpected \{e}")

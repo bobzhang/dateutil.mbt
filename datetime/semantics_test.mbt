@@ -7,11 +7,9 @@ struct Toy {}
 fn toy_dst(dt : @datetime.DateTime?) -> @datetime.TimeDelta? {
   guard dt is Some(dt) else { return None }
   let n = dt.with_tzinfo(None).with_fold(0)
-  let start = @datetime.DateTime::new(2021, 3, 14, hour=2) catch {
-    _ => panic()
-  }
-  let end = @datetime.DateTime::new(2021, 11, 7, hour=1) catch { _ => panic() }
-  let hour = @datetime.TimeDelta::new(hours=1)
+  let start = @datetime.DateTime(2021, 3, 14, hour=2) catch { _ => panic() }
+  let end = @datetime.DateTime(2021, 11, 7, hour=1) catch { _ => panic() }
+  let hour = @datetime.TimeDelta(hours=1)
   if start <= n && n < end {
     return Some(hour)
   }
@@ -24,7 +22,7 @@ fn toy_dst(dt : @datetime.DateTime?) -> @datetime.TimeDelta? {
 
 ///|
 impl @datetime.TzInfo for Toy with fn utcoffset(_, dt) {
-  toy_dst(dt).map(d => @datetime.TimeDelta::new(hours=-5) + d)
+  toy_dst(dt).map(d => @datetime.TimeDelta(hours=-5) + d)
 }
 
 ///|
@@ -47,8 +45,8 @@ impl @datetime.TzInfo for Toy with fn repr(_) {
 
 ///|
 test "PEP 495 comparison and default fromutc" {
-  let toy = @datetime.Tz::new(Toy::{ })
-  let a = @datetime.DateTime::new(2021, 11, 7, hour=1, minute=30, tzinfo=toy)
+  let toy = @datetime.Tz(Toy::{ })
+  let a = @datetime.DateTime(2021, 11, 7, hour=1, minute=30, tzinfo=toy)
   let b = a.replace(fold=1)
   let u = a.astimezone(tz=@datetime.utc)
   inspect(
@@ -77,21 +75,19 @@ test "PEP 495 comparison and default fromutc" {
     u.astimezone(tz=toy).repr(),
     content="datetime.datetime(2021, 11, 7, 1, 30, tzinfo=Toy())",
   )
-  let jst = @datetime.Tz::fixed(@datetime.TimeDelta::new(hours=9), name="JST")
+  let jst = @datetime.Tz::fixed(@datetime.TimeDelta(hours=9), name="JST")
   inspect(
-    @datetime.DateTime::new(2021, 7, 1, hour=12, tzinfo=toy)
+    @datetime.DateTime(2021, 7, 1, hour=12, tzinfo=toy)
     .astimezone(tz=jst)
     .repr(),
     content="datetime.datetime(2021, 7, 2, 1, 0, tzinfo=datetime.timezone(datetime.timedelta(seconds=32400), 'JST'))",
   )
   inspect(
-    @datetime.DateTime::new(2021, 7, 1, hour=12, tzinfo=toy).strftime(
-      "%H:%M %Z %z",
-    ),
+    @datetime.DateTime(2021, 7, 1, hour=12, tzinfo=toy).strftime("%H:%M %Z %z"),
     content="12:00 EDT -0400",
   )
   // hash agrees with equality across zones
-  let h1 = @datetime.DateTime::new(2021, 7, 1, hour=12, tzinfo=toy)
+  let h1 = @datetime.DateTime(2021, 7, 1, hour=12, tzinfo=toy)
   let h2 = h1.astimezone(tz=jst)
   assert_true(h1 == h2)
   assert_eq(Hash::hash(h1), Hash::hash(h2))
@@ -99,8 +95,8 @@ test "PEP 495 comparison and default fromutc" {
 
 ///|
 test "naive vs aware" {
-  let naive = @datetime.DateTime::new(2021, 1, 1)
-  let aware = @datetime.DateTime::new(2021, 1, 1, tzinfo=@datetime.utc)
+  let naive = @datetime.DateTime(2021, 1, 1)
+  let aware = @datetime.DateTime(2021, 1, 1, tzinfo=@datetime.utc)
   inspect(naive == aware, content="false")
   try naive.checked_compare(aware) catch {
     e =>
@@ -121,12 +117,12 @@ test "naive vs aware" {
 
 ///|
 test "validation" {
-  try @datetime.DateTime::new(2021, 2, 29) catch {
+  try @datetime.DateTime(2021, 2, 29) catch {
     e => inspect(e, content="ValueError: day is out of range for month")
   } noraise {
     _ => fail("expected ValueError")
   }
-  try @datetime.DateTime::new(10000, 1, 1) catch {
+  try @datetime.DateTime(10000, 1, 1) catch {
     e => inspect(e, content="ValueError: year 10000 is out of range")
   } noraise {
     _ => fail("expected ValueError")
@@ -136,7 +132,7 @@ test "validation" {
   } noraise {
     _ => fail("expected OverflowError")
   }
-  try @datetime.Tz::fixed(@datetime.TimeDelta::new(hours=24)) catch {
+  try @datetime.Tz::fixed(@datetime.TimeDelta(hours=24)) catch {
     e =>
       inspect(
         e,
@@ -149,20 +145,20 @@ test "validation" {
 
 ///|
 test "time objects" {
-  let est = @datetime.Tz::fixed(@datetime.TimeDelta::new(hours=-5), name="EST")
-  let t = @datetime.Time::new(hour=13, minute=20, tzinfo=est)
+  let est = @datetime.Tz::fixed(@datetime.TimeDelta(hours=-5), name="EST")
+  let t = @datetime.Time(hour=13, minute=20, tzinfo=est)
   inspect(t, content="13:20:00-05:00")
   inspect(t.strftime("%H%M%Z"), content="1320EST")
   inspect(
     t.repr(),
     content="datetime.time(13, 20, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=68400), 'EST'))",
   )
-  let t2 = @datetime.Time::new(hour=18, minute=20, tzinfo=@datetime.utc)
+  let t2 = @datetime.Time(hour=18, minute=20, tzinfo=@datetime.utc)
   assert_true(t == t2)
   assert_eq(Hash::hash(t), Hash::hash(t2))
-  inspect(@datetime.Time::new(hour=1, microsecond=5), content="01:00:00.000005")
+  inspect(@datetime.Time(hour=1, microsecond=5), content="01:00:00.000005")
   inspect(
-    @datetime.Time::new(hour=1, microsecond=5).isoformat(timespec=Milliseconds),
+    @datetime.Time(hour=1, microsecond=5).isoformat(timespec=Milliseconds),
     content="01:00:00.000",
   )
 }

@@ -28,7 +28,7 @@ test "test_parser::TestInputTypes::test_parse_str (adapted: decode first)" {
 ///|
 test "test_parser::ParserTest::testParserParseStr (adapted: decode first)" {
   let uni_str = "2014-05-01 08:00:00"
-  let p = @parser.Parser::new()
+  let p = @parser.Parser()
   assert_eq(p.parse(@utf8.decode(@utf8.encode(uni_str))), p.parse(uni_str))
 }
 
@@ -107,7 +107,7 @@ test "tzinfos callback receives (tzname, tzoffset)" {
 
 ///|
 test "test_parser::ParserTest::testParseUnicodeWords" {
-  let rus_parserinfo = @parser.ParserInfo::new(months=[
+  let rus_parserinfo = @parser.ParserInfo(months=[
     ["янв", "Январь"],
     ["фев", "Февраль"],
     ["мар", "Март"],
@@ -139,14 +139,14 @@ test "test_parser::ParserTest::testParseUnicodeWords" {
 test "test_parser::ParserTest::testCustomParserInfo" {
   let months = @parser.default_months.copy()
   months[0] = ["Foo", "Foo"]
-  let myparser = @parser.Parser::new(info=@parser.ParserInfo::new(months~))
+  let myparser = @parser.Parser(info=@parser.ParserInfo(months~))
   let d = myparser.parse("01/Foo/2007")
   assert_eq(d, dt(2007, 1, 1))
 }
 
 ///|
 test "test_parser::ParserTest::testCustomParserShortDaynames" {
-  let german = @parser.ParserInfo::new(weekdays=[
+  let german = @parser.ParserInfo(weekdays=[
     ["Mo", "Montag"],
     ["Di", "Dienstag"],
     ["Mi", "Mittwoch"],
@@ -155,7 +155,7 @@ test "test_parser::ParserTest::testCustomParserShortDaynames" {
     ["Sa", "Samstag"],
     ["So", "Sonntag"],
   ])
-  let myparser = @parser.Parser::new(info=german)
+  let myparser = @parser.Parser(info=german)
   let d = myparser.parse("Sa 21. Jan 2017")
   assert_eq(d, dt(2017, 1, 21))
 }
@@ -163,7 +163,7 @@ test "test_parser::ParserTest::testCustomParserShortDaynames" {
 ///|
 test "parserinfo convertyear hook (Python: overriding convertyear)" {
   // Always map two-digit years into the 1900s.
-  let info = @parser.ParserInfo::new(convertyear=(info, year, century) => {
+  let info = @parser.ParserInfo(convertyear=(info, year, century) => {
     if year < 100 && !century {
       1900 + year
     } else {
@@ -176,12 +176,12 @@ test "parserinfo convertyear hook (Python: overriding convertyear)" {
 
 ///|
 test "parserinfo tables: jump, tzoffset, dayfirst defaults" {
-  let info = @parser.ParserInfo::new(
+  let info = @parser.ParserInfo(
     dayfirst=true,
     tzoffset={ "BRST": -10800 },
     jump=[..@parser.default_jump, "um"],
   )
-  let p = @parser.Parser::new(info~)
+  let p = @parser.Parser(info~)
   assert_eq(p.parse("10.09.2003 um 10:00"), dt(2003, 9, 10, hour=10))
   inspect(
     p.parse("10.09.2003 10:00 BRST").repr(),
@@ -193,11 +193,11 @@ test "parserinfo tables: jump, tzoffset, dayfirst defaults" {
 
 ///|
 test "parserinfo reference year for two-digit years" {
-  let info = @parser.ParserInfo::new(year=2026)
+  let info = @parser.ParserInfo(year=2026)
   inspect(info.convertyear(75), content="2075")
   inspect(info.convertyear(76), content="1976")
   inspect(info.convertyear(77, century_specified=true), content="77")
-  let info = @parser.ParserInfo::new(year=1990)
+  let info = @parser.ParserInfo(year=1990)
   inspect(
     info.convertyear(40),
     content=(

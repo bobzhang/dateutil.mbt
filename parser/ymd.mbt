@@ -246,7 +246,7 @@ priv struct Ymd {
 }
 
 ///|
-fn Ymd::new() -> Ymd {
+fn Ymd::Ymd() -> Ymd {
   {
     vals: [],
     century_specified: false,

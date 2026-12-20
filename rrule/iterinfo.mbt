@@ -18,7 +18,7 @@ priv struct IterInfo {
 }
 
 ///|
-fn IterInfo::new(rr : Rrule) -> IterInfo {
+fn IterInfo::IterInfo(rr : Rrule) -> IterInfo {
   {
     rr,
     lastyear: None,

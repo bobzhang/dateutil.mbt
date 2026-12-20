@@ -9,7 +9,7 @@ pub struct Weekday {
 
 ///|
 /// Create a weekday; `weekday` must be in `0..=6`.
-pub fn Weekday::new(weekday : Int32, n? : Int32) -> Weekday {
+pub fn Weekday::Weekday(weekday : Int32, n? : Int32) -> Weekday {
   if weekday < 0 || weekday > 6 {
     abort("weekday must be in 0..=6, got \{weekday}")
   }

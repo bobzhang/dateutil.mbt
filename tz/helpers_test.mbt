@@ -40,7 +40,7 @@ fn dt(
   tz? : @datetime.Tz,
   fold~ : Int32 = 0,
 ) -> @datetime.DateTime {
-  @datetime.DateTime::new(
+  @datetime.DateTime(
     year,
     month,
     day,
@@ -56,12 +56,12 @@ fn dt(
 
 ///|
 fn hours(h : Int32) -> @datetime.TimeDelta {
-  @datetime.TimeDelta::new(hours=h)
+  @datetime.TimeDelta(hours=h)
 }
 
 ///|
 fn seconds(s : Int32) -> @datetime.TimeDelta {
-  @datetime.TimeDelta::new(seconds=s)
+  @datetime.TimeDelta(seconds=s)
 }
 
 ///|
@@ -75,15 +75,15 @@ fn tz_tuple(
 ///|
 let est_tuple : (String?, @datetime.TimeDelta?, @datetime.TimeDelta?) = (
   Some("EST"),
-  Some(@datetime.TimeDelta::new(hours=-5)),
-  Some(@datetime.TimeDelta::new(hours=0)),
+  Some(@datetime.TimeDelta(hours=-5)),
+  Some(@datetime.TimeDelta(hours=0)),
 )
 
 ///|
 let edt_tuple : (String?, @datetime.TimeDelta?, @datetime.TimeDelta?) = (
   Some("EDT"),
-  Some(@datetime.TimeDelta::new(hours=-4)),
-  Some(@datetime.TimeDelta::new(hours=1)),
+  Some(@datetime.TimeDelta(hours=-4)),
+  Some(@datetime.TimeDelta(hours=1)),
 )
 
 ///|
@@ -213,7 +213,7 @@ fn rd(
   weekday? : @datetime.Weekday,
   hour? : Int32,
 ) -> @relativedelta.RelativeDelta {
-  @relativedelta.RelativeDelta::new(
+  @relativedelta.RelativeDelta(
     days~,
     hours~,
     seconds~,

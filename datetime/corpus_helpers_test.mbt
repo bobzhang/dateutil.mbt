@@ -8,7 +8,7 @@ fn check_date(
   iso~ : (Int32, Int32, Int32),
   yday~ : Int32,
 ) -> Unit raise {
-  let date = @datetime.Date::new(y, m, d)
+  let date = @datetime.Date(y, m, d)
   assert_eq(date.to_ordinal(), ordinal)
   assert_eq(@datetime.Date::from_ordinal(ordinal), date)
   assert_eq(date.weekday(), weekday)

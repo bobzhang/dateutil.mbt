@@ -31,7 +31,7 @@ is described in [DESIGN.md](DESIGN.md).
 ```mbt check
 ///|
 test "parse" {
-  let default = @datetime.DateTime::new(2003, 9, 25)
+  let default = @datetime.DateTime(2003, 9, 25)
   inspect(
     @parser.parse(
       "Thu Sep 25 10:36:28 BRST 2003",
@@ -68,24 +68,24 @@ test "parse" {
 ```mbt check
 ///|
 test "relativedelta" {
-  let now = @datetime.DateTime::new(2003, 9, 17, hour=20, minute=54, second=47)
+  let now = @datetime.DateTime(2003, 9, 17, hour=20, minute=54, second=47)
   // next month, plus one week, at 10am
   inspect(
-    @relativedelta.RelativeDelta::new(months=1, weeks=1, hour=10).add_to_datetime(
+    @relativedelta.RelativeDelta(months=1, weeks=1, hour=10).add_to_datetime(
       now,
     ),
     content="2003-10-24 10:54:47",
   )
   // month arithmetic clamps to the end of the month
   inspect(
-    @relativedelta.RelativeDelta::new(months=1).add_to_date(
-      @datetime.Date::new(2003, 1, 31),
+    @relativedelta.RelativeDelta(months=1).add_to_date(
+      @datetime.Date(2003, 1, 31),
     ),
     content="2003-02-28",
   )
   // the last Friday of the month
   inspect(
-    @relativedelta.RelativeDelta::new(
+    @relativedelta.RelativeDelta(
       day=31,
       weekday=@relativedelta.fr.nth(Some(-1)),
     ).add_to_datetime(now),
@@ -94,8 +94,8 @@ test "relativedelta" {
   // the difference between two dates, in calendar terms
   inspect(
     @relativedelta.RelativeDelta::between_dates(
-      @datetime.Date::new(2003, 9, 17),
-      @datetime.Date::new(1978, 4, 5),
+      @datetime.Date(2003, 9, 17),
+      @datetime.Date(1978, 4, 5),
     ),
     content="relativedelta(years=+25, months=+5, days=+12)",
   )
@@ -107,9 +107,9 @@ test "relativedelta" {
 ```mbt check
 ///|
 test "rrule" {
-  let start = @datetime.DateTime::new(1997, 9, 2, hour=9)
+  let start = @datetime.DateTime(1997, 9, 2, hour=9)
   // every other week on Tuesday and Thursday, 6 occurrences
-  let rule = @rrule.Rrule::new(Weekly, dtstart=start, interval=2, count=6, byweekday=[
+  let rule = @rrule.Rrule(Weekly, dtstart=start, interval=2, count=6, byweekday=[
     @rrule.tu, @rrule.th,
   ])
   inspect(
@@ -135,7 +135,7 @@ test "rrule" {
     "DTSTART:20000101T000000\nRRULE:FREQ=MONTHLY;BYDAY=FR;BYMONTHDAY=13",
   )
   inspect(
-    fridays.before(@datetime.DateTime::new(2030, 1, 1)).unwrap(),
+    fridays.before(@datetime.DateTime(2030, 1, 1)).unwrap(),
     content="2029-07-13 00:00:00",
   )
 }
@@ -149,11 +149,11 @@ test "tz" {
   // POSIX TZ strings work everywhere; gettz also reads the system
   // zoneinfo database (on wasm through MoonBit's host file-system imports).
   let eastern = @tz.tzstr("EST5EDT,M3.2.0,M11.1.0")
-  let summer = @datetime.DateTime::new(2021, 7, 4, hour=12, tzinfo=eastern)
+  let summer = @datetime.DateTime(2021, 7, 4, hour=12, tzinfo=eastern)
   inspect(summer, content="2021-07-04 12:00:00-04:00")
   inspect(summer.astimezone(tz=@tz.utc), content="2021-07-04 16:00:00+00:00")
   // PEP 495 folds: 1:30 happens twice on 2021-11-07
-  let ambiguous = @datetime.DateTime::new(
+  let ambiguous = @datetime.DateTime(
     2021,
     11,
     7,
@@ -165,7 +165,7 @@ test "tz" {
   debug_inspect(ambiguous.tzname(), content="Some(\"EDT\")")
   debug_inspect(@tz.enfold(ambiguous).tzname(), content="Some(\"EST\")")
   // and 2:30 on 2021-03-14 never happens
-  let imaginary = @datetime.DateTime::new(
+  let imaginary = @datetime.DateTime(
     2021,
     3,
     14,
@@ -210,7 +210,7 @@ test "tzical" {
   )
   let pacific = ical.get(tzid="US-Pacific").unwrap()
   inspect(
-    @datetime.DateTime::new(2003, 7, 1, tzinfo=pacific),
+    @datetime.DateTime(2003, 7, 1, tzinfo=pacific),
     content="2003-07-01 00:00:00-07:00",
   )
 }
@@ -222,7 +222,7 @@ test "tzical" {
 ///|
 test "utils" {
   let est = @tz.tzoffset(Some("EST"), -18000)
-  let naive = @datetime.DateTime::new(2014, 1, 1, hour=12, minute=30)
+  let naive = @datetime.DateTime(2014, 1, 1, hour=12, minute=30)
   inspect(
     @utils.default_tzinfo(naive, est),
     content="2014-01-01 12:30:00-05:00",
@@ -230,8 +230,8 @@ test "utils" {
   inspect(
     @utils.within_delta(
       naive,
-      naive.add(@datetime.TimeDelta::new(milliseconds=3)),
-      @datetime.TimeDelta::new(seconds=1),
+      naive.add(@datetime.TimeDelta(milliseconds=3)),
+      @datetime.TimeDelta(seconds=1),
     ),
     content="true",
   )
