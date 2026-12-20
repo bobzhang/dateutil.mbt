@@ -139,11 +139,11 @@ fn check_time(
 ///
 /// ```mbt check
 /// test {
-///   let rr = @rrule.Rrule::new(
+///   let rr = @rrule.Rrule(
 ///     Monthly,
 ///     count=3,
 ///     byweekday=[@rrule.nth(@rrule.fr, -1)],
-///     dtstart=@datetime.DateTime::new(2024, 1, 1),
+///     dtstart=@datetime.DateTime(2024, 1, 1),
 ///   )
 ///   debug_inspect(
 ///     rr.to_array(),
@@ -164,7 +164,7 @@ fn check_time(
 ///   )
 /// }
 /// ```
-pub fn Rrule::new(
+pub fn Rrule::Rrule(
   freq : Freq,
   dtstart? : @datetime.DateTime,
   interval~ : Int32 = 1,
@@ -183,7 +183,7 @@ pub fn Rrule::new(
   bysecond? : Array[Int32],
   cache~ : Bool = false,
 ) -> Rrule raise @datetime.DateTimeError {
-  let base = Base::new(cache)
+  let base = Base(cache)
   let dtstart = match dtstart {
     Some(d) => d.replace(microsecond=0)
     None =>
@@ -310,7 +310,7 @@ pub fn Rrule::new(
       }
       if bnw is Some(p) {
         for x in p {
-          orig.push(Weekday::new(x.0, n=x.1))
+          orig.push(Weekday(x.0, n=x.1))
         }
       }
       (bw, bnw, if byweekday_marked { None } else { Some(orig) })
@@ -468,7 +468,7 @@ pub fn Rrule::replace(
   cache? : Bool,
 ) -> Rrule raise @datetime.DateTimeError {
   let o = self.orig
-  Rrule::new(
+  Rrule(
     freq.unwrap_or(self.freq),
     dtstart=dtstart.unwrap_or(self.dtstart),
     interval=interval.unwrap_or(self.interval),

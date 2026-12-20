@@ -9,7 +9,7 @@ priv struct Gen {
 }
 
 ///|
-fn Gen::new(
+fn Gen::Gen(
   step : () -> @datetime.DateTime? raise @datetime.DateTimeError,
 ) -> Gen {
   { done: false, step, }
@@ -35,7 +35,7 @@ fn Gen::next(self : Gen) -> @datetime.DateTime? raise @datetime.DateTimeError {
 /// Python `iter(list)`: a live iterator over an array.
 fn Gen::from_array(xs : Array[@datetime.DateTime]) -> Gen {
   let mut i = 0
-  Gen::new(() => {
+  Gen(() => {
     if i < xs.length() {
       let v = xs[i]
       i += 1
@@ -64,7 +64,7 @@ priv struct Base {
 }
 
 ///|
-fn Base::new(cache : Bool) -> Base {
+fn Base::Base(cache : Bool) -> Base {
   {
     cache: if cache {
       Some([])
@@ -112,7 +112,7 @@ fn Base::iter_cached(self : Base) -> Gen {
   let mut gen : Gen? = None
   let mut cache : Array[@datetime.DateTime] = []
   let mut phase = 0
-  Gen::new(fn() -> @datetime.DateTime? raise @datetime.DateTimeError {
+  Gen(fn() -> @datetime.DateTime? raise @datetime.DateTimeError {
     if !started {
       started = true
       gen = self.cache_gen
@@ -350,7 +350,7 @@ fn Base::xafter(
 ) -> Gen {
   let mut g : Gen? = None
   let mut n = 0
-  Gen::new(fn() -> @datetime.DateTime? raise @datetime.DateTimeError {
+  Gen(fn() -> @datetime.DateTime? raise @datetime.DateTimeError {
     let gen = match g {
       Some(x) => x
       None => {

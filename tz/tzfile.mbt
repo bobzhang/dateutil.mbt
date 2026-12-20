@@ -510,7 +510,7 @@ impl @datetime.TzInfo for TzFile with fn eq_key(self) {
 }
 
 ///|
-fn TzFile::new(data : TzFileData, filename : String) -> TzFile {
+fn TzFile::TzFile(data : TzFileData, filename : String) -> TzFile {
   { filename, data, key: data.eq_key(), }
 }
 
@@ -535,7 +535,7 @@ pub fn tzfile_from_bytes(
   filename~ : String = "<bytes>",
 ) -> @datetime.Tz raise @datetime.DateTimeError {
   let (parsed, _) = read_tzfile(data)
-  @datetime.Tz::new(TzFile::new(parsed, filename))
+  @datetime.Tz(TzFile(parsed, filename))
 }
 
 ///|

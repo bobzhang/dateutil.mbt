@@ -3,13 +3,13 @@
 
 ///|
 test "RRuleTest.testToStrYearly" {
-  let rule = @rrule.Rrule::new(Yearly, count=3, dtstart=dt(1997, 9, 2, h=9))
+  let rule = @rrule.Rrule(Yearly, count=3, dtstart=dt(1997, 9, 2, h=9))
   rrulestr_reverse_test(rule)
 }
 
 ///|
 test "RRuleTest.testToStrYearlyInterval" {
-  let rule = @rrule.Rrule::new(
+  let rule = @rrule.Rrule(
     Yearly,
     count=3,
     interval=2,
@@ -21,19 +21,14 @@ test "RRuleTest.testToStrYearlyInterval" {
 ///|
 test "RRuleTest.testToStrYearlyByMonth" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Yearly,
-      count=3,
-      bymonth=[1, 3],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Yearly, count=3, bymonth=[1, 3], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrYearlyByMonthDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       bymonthday=[1, 3],
@@ -45,7 +40,7 @@ test "RRuleTest.testToStrYearlyByMonthDay" {
 ///|
 test "RRuleTest.testToStrYearlyByMonthAndMonthDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       bymonth=[1, 3],
@@ -58,7 +53,7 @@ test "RRuleTest.testToStrYearlyByMonthAndMonthDay" {
 ///|
 test "RRuleTest.testToStrYearlyByWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byweekday=[@rrule.tu, @rrule.th],
@@ -70,7 +65,7 @@ test "RRuleTest.testToStrYearlyByWeekDay" {
 ///|
 test "RRuleTest.testToStrYearlyByNWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byweekday=[@rrule.nth(@rrule.tu, 1), @rrule.nth(@rrule.th, -1)],
@@ -82,7 +77,7 @@ test "RRuleTest.testToStrYearlyByNWeekDay" {
 ///|
 test "RRuleTest.testToStrYearlyByNWeekDayLarge" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byweekday=[@rrule.nth(@rrule.tu, 3), @rrule.nth(@rrule.th, -3)],
@@ -94,7 +89,7 @@ test "RRuleTest.testToStrYearlyByNWeekDayLarge" {
 ///|
 test "RRuleTest.testToStrYearlyByMonthAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       bymonth=[1, 3],
@@ -107,7 +102,7 @@ test "RRuleTest.testToStrYearlyByMonthAndWeekDay" {
 ///|
 test "RRuleTest.testToStrYearlyByMonthAndNWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       bymonth=[1, 3],
@@ -120,7 +115,7 @@ test "RRuleTest.testToStrYearlyByMonthAndNWeekDay" {
 ///|
 test "RRuleTest.testToStrYearlyByMonthAndNWeekDayLarge" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       bymonth=[1, 3],
@@ -133,7 +128,7 @@ test "RRuleTest.testToStrYearlyByMonthAndNWeekDayLarge" {
 ///|
 test "RRuleTest.testToStrYearlyByMonthDayAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       bymonthday=[1, 3],
@@ -146,7 +141,7 @@ test "RRuleTest.testToStrYearlyByMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testToStrYearlyByMonthAndMonthDayAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       bymonth=[1, 3],
@@ -160,7 +155,7 @@ test "RRuleTest.testToStrYearlyByMonthAndMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testToStrYearlyByYearDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=4,
       byyearday=[1, 100, 200, 365],
@@ -172,7 +167,7 @@ test "RRuleTest.testToStrYearlyByYearDay" {
 ///|
 test "RRuleTest.testToStrYearlyByYearDayNeg" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=4,
       byyearday=[-365, -266, -166, -1],
@@ -184,7 +179,7 @@ test "RRuleTest.testToStrYearlyByYearDayNeg" {
 ///|
 test "RRuleTest.testToStrYearlyByMonthAndYearDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=4,
       bymonth=[4, 7],
@@ -197,7 +192,7 @@ test "RRuleTest.testToStrYearlyByMonthAndYearDay" {
 ///|
 test "RRuleTest.testToStrYearlyByMonthAndYearDayNeg" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=4,
       bymonth=[4, 7],
@@ -210,19 +205,14 @@ test "RRuleTest.testToStrYearlyByMonthAndYearDayNeg" {
 ///|
 test "RRuleTest.testToStrYearlyByWeekNo" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Yearly,
-      count=3,
-      byweekno=[20],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Yearly, count=3, byweekno=[20], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrYearlyByWeekNoAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byweekno=[1],
@@ -235,7 +225,7 @@ test "RRuleTest.testToStrYearlyByWeekNoAndWeekDay" {
 ///|
 test "RRuleTest.testToStrYearlyByWeekNoAndWeekDayLarge" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byweekno=[52],
@@ -248,7 +238,7 @@ test "RRuleTest.testToStrYearlyByWeekNoAndWeekDayLarge" {
 ///|
 test "RRuleTest.testToStrYearlyByWeekNoAndWeekDayLast" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byweekno=[-1],
@@ -261,43 +251,28 @@ test "RRuleTest.testToStrYearlyByWeekNoAndWeekDayLast" {
 ///|
 test "RRuleTest.testToStrYearlyByEaster" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Yearly,
-      count=3,
-      byeaster=[0],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Yearly, count=3, byeaster=[0], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrYearlyByEasterPos" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Yearly,
-      count=3,
-      byeaster=[1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Yearly, count=3, byeaster=[1], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrYearlyByEasterNeg" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Yearly,
-      count=3,
-      byeaster=[-1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Yearly, count=3, byeaster=[-1], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrYearlyByWeekNoAndWeekDay53" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byweekno=[53],
@@ -310,43 +285,28 @@ test "RRuleTest.testToStrYearlyByWeekNoAndWeekDay53" {
 ///|
 test "RRuleTest.testToStrYearlyByHour" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Yearly,
-      count=3,
-      byhour=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Yearly, count=3, byhour=[6, 18], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrYearlyByMinute" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Yearly,
-      count=3,
-      byminute=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Yearly, count=3, byminute=[6, 18], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrYearlyBySecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Yearly,
-      count=3,
-      bysecond=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Yearly, count=3, bysecond=[6, 18], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrYearlyByHourAndMinute" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byhour=[6, 18],
@@ -359,7 +319,7 @@ test "RRuleTest.testToStrYearlyByHourAndMinute" {
 ///|
 test "RRuleTest.testToStrYearlyByHourAndSecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byhour=[6, 18],
@@ -372,7 +332,7 @@ test "RRuleTest.testToStrYearlyByHourAndSecond" {
 ///|
 test "RRuleTest.testToStrYearlyByMinuteAndSecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byminute=[6, 18],
@@ -385,7 +345,7 @@ test "RRuleTest.testToStrYearlyByMinuteAndSecond" {
 ///|
 test "RRuleTest.testToStrYearlyByHourAndMinuteAndSecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byhour=[6, 18],
@@ -399,7 +359,7 @@ test "RRuleTest.testToStrYearlyByHourAndMinuteAndSecond" {
 ///|
 test "RRuleTest.testToStrYearlyBySetPos" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       bymonthday=[15],
@@ -413,45 +373,35 @@ test "RRuleTest.testToStrYearlyBySetPos" {
 ///|
 test "RRuleTest.testToStrMonthly" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(Monthly, count=3, dtstart=dt(1997, 9, 2, h=9)),
+    @rrule.Rrule(Monthly, count=3, dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrMonthlyInterval" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(Monthly, count=3, interval=2, dtstart=dt(1997, 9, 2, h=9)),
+    @rrule.Rrule(Monthly, count=3, interval=2, dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrMonthlyIntervalLarge" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Monthly,
-      count=3,
-      interval=18,
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Monthly, count=3, interval=18, dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrMonthlyByMonth" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Monthly,
-      count=3,
-      bymonth=[1, 3],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Monthly, count=3, bymonth=[1, 3], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrMonthlyByMonthDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       bymonthday=[1, 3],
@@ -463,7 +413,7 @@ test "RRuleTest.testToStrMonthlyByMonthDay" {
 ///|
 test "RRuleTest.testToStrMonthlyByMonthAndMonthDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       bymonth=[1, 3],
@@ -476,7 +426,7 @@ test "RRuleTest.testToStrMonthlyByMonthAndMonthDay" {
 ///|
 test "RRuleTest.testToStrMonthlyByWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byweekday=[@rrule.tu, @rrule.th],
@@ -484,7 +434,7 @@ test "RRuleTest.testToStrMonthlyByWeekDay" {
     ),
   )
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       byweekday=[@rrule.nth(@rrule.mo, 3)],
       dtstart=dt(1997, 9, 1),
@@ -496,7 +446,7 @@ test "RRuleTest.testToStrMonthlyByWeekDay" {
 ///|
 test "RRuleTest.testToStrMonthlyByNWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byweekday=[@rrule.nth(@rrule.tu, 1), @rrule.nth(@rrule.th, -1)],
@@ -508,7 +458,7 @@ test "RRuleTest.testToStrMonthlyByNWeekDay" {
 ///|
 test "RRuleTest.testToStrMonthlyByNWeekDayLarge" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byweekday=[@rrule.nth(@rrule.tu, 3), @rrule.nth(@rrule.th, -3)],
@@ -520,7 +470,7 @@ test "RRuleTest.testToStrMonthlyByNWeekDayLarge" {
 ///|
 test "RRuleTest.testToStrMonthlyByMonthAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       bymonth=[1, 3],
@@ -533,7 +483,7 @@ test "RRuleTest.testToStrMonthlyByMonthAndWeekDay" {
 ///|
 test "RRuleTest.testToStrMonthlyByMonthAndNWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       bymonth=[1, 3],
@@ -546,7 +496,7 @@ test "RRuleTest.testToStrMonthlyByMonthAndNWeekDay" {
 ///|
 test "RRuleTest.testToStrMonthlyByMonthAndNWeekDayLarge" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       bymonth=[1, 3],
@@ -559,7 +509,7 @@ test "RRuleTest.testToStrMonthlyByMonthAndNWeekDayLarge" {
 ///|
 test "RRuleTest.testToStrMonthlyByMonthDayAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       bymonthday=[1, 3],
@@ -572,7 +522,7 @@ test "RRuleTest.testToStrMonthlyByMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testToStrMonthlyByMonthAndMonthDayAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       bymonth=[1, 3],
@@ -586,7 +536,7 @@ test "RRuleTest.testToStrMonthlyByMonthAndMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testToStrMonthlyByYearDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=4,
       byyearday=[1, 100, 200, 365],
@@ -598,7 +548,7 @@ test "RRuleTest.testToStrMonthlyByYearDay" {
 ///|
 test "RRuleTest.testToStrMonthlyByYearDayNeg" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=4,
       byyearday=[-365, -266, -166, -1],
@@ -610,7 +560,7 @@ test "RRuleTest.testToStrMonthlyByYearDayNeg" {
 ///|
 test "RRuleTest.testToStrMonthlyByMonthAndYearDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=4,
       bymonth=[4, 7],
@@ -623,7 +573,7 @@ test "RRuleTest.testToStrMonthlyByMonthAndYearDay" {
 ///|
 test "RRuleTest.testToStrMonthlyByMonthAndYearDayNeg" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=4,
       bymonth=[4, 7],
@@ -636,19 +586,14 @@ test "RRuleTest.testToStrMonthlyByMonthAndYearDayNeg" {
 ///|
 test "RRuleTest.testToStrMonthlyByWeekNo" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Monthly,
-      count=3,
-      byweekno=[20],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Monthly, count=3, byweekno=[20], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrMonthlyByWeekNoAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byweekno=[1],
@@ -661,7 +606,7 @@ test "RRuleTest.testToStrMonthlyByWeekNoAndWeekDay" {
 ///|
 test "RRuleTest.testToStrMonthlyByWeekNoAndWeekDayLarge" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byweekno=[52],
@@ -674,7 +619,7 @@ test "RRuleTest.testToStrMonthlyByWeekNoAndWeekDayLarge" {
 ///|
 test "RRuleTest.testToStrMonthlyByWeekNoAndWeekDayLast" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byweekno=[-1],
@@ -687,7 +632,7 @@ test "RRuleTest.testToStrMonthlyByWeekNoAndWeekDayLast" {
 ///|
 test "RRuleTest.testToStrMonthlyByWeekNoAndWeekDay53" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byweekno=[53],
@@ -700,55 +645,35 @@ test "RRuleTest.testToStrMonthlyByWeekNoAndWeekDay53" {
 ///|
 test "RRuleTest.testToStrMonthlyByEaster" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Monthly,
-      count=3,
-      byeaster=[0],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Monthly, count=3, byeaster=[0], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrMonthlyByEasterPos" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Monthly,
-      count=3,
-      byeaster=[1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Monthly, count=3, byeaster=[1], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrMonthlyByEasterNeg" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Monthly,
-      count=3,
-      byeaster=[-1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Monthly, count=3, byeaster=[-1], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrMonthlyByHour" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Monthly,
-      count=3,
-      byhour=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Monthly, count=3, byhour=[6, 18], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrMonthlyByMinute" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byminute=[6, 18],
@@ -760,7 +685,7 @@ test "RRuleTest.testToStrMonthlyByMinute" {
 ///|
 test "RRuleTest.testToStrMonthlyBySecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       bysecond=[6, 18],
@@ -772,7 +697,7 @@ test "RRuleTest.testToStrMonthlyBySecond" {
 ///|
 test "RRuleTest.testToStrMonthlyByHourAndMinute" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byhour=[6, 18],
@@ -785,7 +710,7 @@ test "RRuleTest.testToStrMonthlyByHourAndMinute" {
 ///|
 test "RRuleTest.testToStrMonthlyByHourAndSecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byhour=[6, 18],
@@ -798,7 +723,7 @@ test "RRuleTest.testToStrMonthlyByHourAndSecond" {
 ///|
 test "RRuleTest.testToStrMonthlyByMinuteAndSecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byminute=[6, 18],
@@ -811,7 +736,7 @@ test "RRuleTest.testToStrMonthlyByMinuteAndSecond" {
 ///|
 test "RRuleTest.testToStrMonthlyByHourAndMinuteAndSecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byhour=[6, 18],
@@ -825,7 +750,7 @@ test "RRuleTest.testToStrMonthlyByHourAndMinuteAndSecond" {
 ///|
 test "RRuleTest.testToStrMonthlyBySetPos" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       bymonthday=[13, 17],
@@ -839,40 +764,35 @@ test "RRuleTest.testToStrMonthlyBySetPos" {
 ///|
 test "RRuleTest.testToStrWeekly" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(Weekly, count=3, dtstart=dt(1997, 9, 2, h=9)),
+    @rrule.Rrule(Weekly, count=3, dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrWeeklyInterval" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(Weekly, count=3, interval=2, dtstart=dt(1997, 9, 2, h=9)),
+    @rrule.Rrule(Weekly, count=3, interval=2, dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrWeeklyIntervalLarge" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(Weekly, count=3, interval=20, dtstart=dt(1997, 9, 2, h=9)),
+    @rrule.Rrule(Weekly, count=3, interval=20, dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrWeeklyByMonth" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Weekly,
-      count=3,
-      bymonth=[1, 3],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Weekly, count=3, bymonth=[1, 3], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrWeeklyByMonthDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       bymonthday=[1, 3],
@@ -884,7 +804,7 @@ test "RRuleTest.testToStrWeeklyByMonthDay" {
 ///|
 test "RRuleTest.testToStrWeeklyByMonthAndMonthDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       bymonth=[1, 3],
@@ -897,7 +817,7 @@ test "RRuleTest.testToStrWeeklyByMonthAndMonthDay" {
 ///|
 test "RRuleTest.testToStrWeeklyByWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       byweekday=[@rrule.tu, @rrule.th],
@@ -909,7 +829,7 @@ test "RRuleTest.testToStrWeeklyByWeekDay" {
 ///|
 test "RRuleTest.testToStrWeeklyByNWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       byweekday=[@rrule.nth(@rrule.tu, 1), @rrule.nth(@rrule.th, -1)],
@@ -921,7 +841,7 @@ test "RRuleTest.testToStrWeeklyByNWeekDay" {
 ///|
 test "RRuleTest.testToStrWeeklyByMonthAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       bymonth=[1, 3],
@@ -934,7 +854,7 @@ test "RRuleTest.testToStrWeeklyByMonthAndWeekDay" {
 ///|
 test "RRuleTest.testToStrWeeklyByMonthAndNWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       bymonth=[1, 3],
@@ -947,7 +867,7 @@ test "RRuleTest.testToStrWeeklyByMonthAndNWeekDay" {
 ///|
 test "RRuleTest.testToStrWeeklyByMonthDayAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       bymonthday=[1, 3],
@@ -960,7 +880,7 @@ test "RRuleTest.testToStrWeeklyByMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testToStrWeeklyByMonthAndMonthDayAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       bymonth=[1, 3],
@@ -974,7 +894,7 @@ test "RRuleTest.testToStrWeeklyByMonthAndMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testToStrWeeklyByYearDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=4,
       byyearday=[1, 100, 200, 365],
@@ -986,7 +906,7 @@ test "RRuleTest.testToStrWeeklyByYearDay" {
 ///|
 test "RRuleTest.testToStrWeeklyByYearDayNeg" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=4,
       byyearday=[-365, -266, -166, -1],
@@ -998,7 +918,7 @@ test "RRuleTest.testToStrWeeklyByYearDayNeg" {
 ///|
 test "RRuleTest.testToStrWeeklyByMonthAndYearDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=4,
       bymonth=[1, 7],
@@ -1011,7 +931,7 @@ test "RRuleTest.testToStrWeeklyByMonthAndYearDay" {
 ///|
 test "RRuleTest.testToStrWeeklyByMonthAndYearDayNeg" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=4,
       bymonth=[1, 7],
@@ -1024,19 +944,14 @@ test "RRuleTest.testToStrWeeklyByMonthAndYearDayNeg" {
 ///|
 test "RRuleTest.testToStrWeeklyByWeekNo" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Weekly,
-      count=3,
-      byweekno=[20],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Weekly, count=3, byweekno=[20], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrWeeklyByWeekNoAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       byweekno=[1],
@@ -1049,7 +964,7 @@ test "RRuleTest.testToStrWeeklyByWeekNoAndWeekDay" {
 ///|
 test "RRuleTest.testToStrWeeklyByWeekNoAndWeekDayLarge" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       byweekno=[52],
@@ -1062,7 +977,7 @@ test "RRuleTest.testToStrWeeklyByWeekNoAndWeekDayLarge" {
 ///|
 test "RRuleTest.testToStrWeeklyByWeekNoAndWeekDayLast" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       byweekno=[-1],
@@ -1075,7 +990,7 @@ test "RRuleTest.testToStrWeeklyByWeekNoAndWeekDayLast" {
 ///|
 test "RRuleTest.testToStrWeeklyByWeekNoAndWeekDay53" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       byweekno=[53],
@@ -1088,79 +1003,49 @@ test "RRuleTest.testToStrWeeklyByWeekNoAndWeekDay53" {
 ///|
 test "RRuleTest.testToStrWeeklyByEaster" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Weekly,
-      count=3,
-      byeaster=[0],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Weekly, count=3, byeaster=[0], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrWeeklyByEasterPos" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Weekly,
-      count=3,
-      byeaster=[1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Weekly, count=3, byeaster=[1], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrWeeklyByEasterNeg" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Weekly,
-      count=3,
-      byeaster=[-1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Weekly, count=3, byeaster=[-1], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrWeeklyByHour" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Weekly,
-      count=3,
-      byhour=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Weekly, count=3, byhour=[6, 18], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrWeeklyByMinute" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Weekly,
-      count=3,
-      byminute=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Weekly, count=3, byminute=[6, 18], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrWeeklyBySecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Weekly,
-      count=3,
-      bysecond=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Weekly, count=3, bysecond=[6, 18], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrWeeklyByHourAndMinute" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       byhour=[6, 18],
@@ -1173,7 +1058,7 @@ test "RRuleTest.testToStrWeeklyByHourAndMinute" {
 ///|
 test "RRuleTest.testToStrWeeklyByHourAndSecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       byhour=[6, 18],
@@ -1186,7 +1071,7 @@ test "RRuleTest.testToStrWeeklyByHourAndSecond" {
 ///|
 test "RRuleTest.testToStrWeeklyByMinuteAndSecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       byminute=[6, 18],
@@ -1199,7 +1084,7 @@ test "RRuleTest.testToStrWeeklyByMinuteAndSecond" {
 ///|
 test "RRuleTest.testToStrWeeklyByHourAndMinuteAndSecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       byhour=[6, 18],
@@ -1213,7 +1098,7 @@ test "RRuleTest.testToStrWeeklyByHourAndMinuteAndSecond" {
 ///|
 test "RRuleTest.testToStrWeeklyBySetPos" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       byweekday=[@rrule.tu, @rrule.th],
@@ -1227,52 +1112,42 @@ test "RRuleTest.testToStrWeeklyBySetPos" {
 ///|
 test "RRuleTest.testToStrDaily" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(Daily, count=3, dtstart=dt(1997, 9, 2, h=9)),
+    @rrule.Rrule(Daily, count=3, dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrDailyInterval" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(Daily, count=3, interval=2, dtstart=dt(1997, 9, 2, h=9)),
+    @rrule.Rrule(Daily, count=3, interval=2, dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrDailyIntervalLarge" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(Daily, count=3, interval=92, dtstart=dt(1997, 9, 2, h=9)),
+    @rrule.Rrule(Daily, count=3, interval=92, dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrDailyByMonth" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Daily,
-      count=3,
-      bymonth=[1, 3],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Daily, count=3, bymonth=[1, 3], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrDailyByMonthDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Daily,
-      count=3,
-      bymonthday=[1, 3],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Daily, count=3, bymonthday=[1, 3], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrDailyByMonthAndMonthDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       bymonth=[1, 3],
@@ -1285,7 +1160,7 @@ test "RRuleTest.testToStrDailyByMonthAndMonthDay" {
 ///|
 test "RRuleTest.testToStrDailyByWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       byweekday=[@rrule.tu, @rrule.th],
@@ -1297,7 +1172,7 @@ test "RRuleTest.testToStrDailyByWeekDay" {
 ///|
 test "RRuleTest.testToStrDailyByNWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       byweekday=[@rrule.nth(@rrule.tu, 1), @rrule.nth(@rrule.th, -1)],
@@ -1309,7 +1184,7 @@ test "RRuleTest.testToStrDailyByNWeekDay" {
 ///|
 test "RRuleTest.testToStrDailyByMonthAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       bymonth=[1, 3],
@@ -1322,7 +1197,7 @@ test "RRuleTest.testToStrDailyByMonthAndWeekDay" {
 ///|
 test "RRuleTest.testToStrDailyByMonthAndNWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       bymonth=[1, 3],
@@ -1335,7 +1210,7 @@ test "RRuleTest.testToStrDailyByMonthAndNWeekDay" {
 ///|
 test "RRuleTest.testToStrDailyByMonthDayAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       bymonthday=[1, 3],
@@ -1348,7 +1223,7 @@ test "RRuleTest.testToStrDailyByMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testToStrDailyByMonthAndMonthDayAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       bymonth=[1, 3],
@@ -1362,7 +1237,7 @@ test "RRuleTest.testToStrDailyByMonthAndMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testToStrDailyByYearDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=4,
       byyearday=[1, 100, 200, 365],
@@ -1374,7 +1249,7 @@ test "RRuleTest.testToStrDailyByYearDay" {
 ///|
 test "RRuleTest.testToStrDailyByYearDayNeg" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=4,
       byyearday=[-365, -266, -166, -1],
@@ -1386,7 +1261,7 @@ test "RRuleTest.testToStrDailyByYearDayNeg" {
 ///|
 test "RRuleTest.testToStrDailyByMonthAndYearDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=4,
       bymonth=[1, 7],
@@ -1399,7 +1274,7 @@ test "RRuleTest.testToStrDailyByMonthAndYearDay" {
 ///|
 test "RRuleTest.testToStrDailyByMonthAndYearDayNeg" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=4,
       bymonth=[1, 7],
@@ -1412,19 +1287,14 @@ test "RRuleTest.testToStrDailyByMonthAndYearDayNeg" {
 ///|
 test "RRuleTest.testToStrDailyByWeekNo" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Daily,
-      count=3,
-      byweekno=[20],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Daily, count=3, byweekno=[20], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrDailyByWeekNoAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       byweekno=[1],
@@ -1437,7 +1307,7 @@ test "RRuleTest.testToStrDailyByWeekNoAndWeekDay" {
 ///|
 test "RRuleTest.testToStrDailyByWeekNoAndWeekDayLarge" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       byweekno=[52],
@@ -1450,7 +1320,7 @@ test "RRuleTest.testToStrDailyByWeekNoAndWeekDayLarge" {
 ///|
 test "RRuleTest.testToStrDailyByWeekNoAndWeekDayLast" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       byweekno=[-1],
@@ -1463,7 +1333,7 @@ test "RRuleTest.testToStrDailyByWeekNoAndWeekDayLast" {
 ///|
 test "RRuleTest.testToStrDailyByWeekNoAndWeekDay53" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       byweekno=[53],
@@ -1476,69 +1346,49 @@ test "RRuleTest.testToStrDailyByWeekNoAndWeekDay53" {
 ///|
 test "RRuleTest.testToStrDailyByEaster" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(Daily, count=3, byeaster=[0], dtstart=dt(1997, 9, 2, h=9)),
+    @rrule.Rrule(Daily, count=3, byeaster=[0], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrDailyByEasterPos" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(Daily, count=3, byeaster=[1], dtstart=dt(1997, 9, 2, h=9)),
+    @rrule.Rrule(Daily, count=3, byeaster=[1], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrDailyByEasterNeg" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Daily,
-      count=3,
-      byeaster=[-1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Daily, count=3, byeaster=[-1], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrDailyByHour" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Daily,
-      count=3,
-      byhour=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Daily, count=3, byhour=[6, 18], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrDailyByMinute" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Daily,
-      count=3,
-      byminute=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Daily, count=3, byminute=[6, 18], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrDailyBySecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Daily,
-      count=3,
-      bysecond=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Daily, count=3, bysecond=[6, 18], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrDailyByHourAndMinute" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       byhour=[6, 18],
@@ -1551,7 +1401,7 @@ test "RRuleTest.testToStrDailyByHourAndMinute" {
 ///|
 test "RRuleTest.testToStrDailyByHourAndSecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       byhour=[6, 18],
@@ -1564,7 +1414,7 @@ test "RRuleTest.testToStrDailyByHourAndSecond" {
 ///|
 test "RRuleTest.testToStrDailyByMinuteAndSecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       byminute=[6, 18],
@@ -1577,7 +1427,7 @@ test "RRuleTest.testToStrDailyByMinuteAndSecond" {
 ///|
 test "RRuleTest.testToStrDailyByHourAndMinuteAndSecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       byhour=[6, 18],
@@ -1591,7 +1441,7 @@ test "RRuleTest.testToStrDailyByHourAndMinuteAndSecond" {
 ///|
 test "RRuleTest.testToStrDailyBySetPos" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       byhour=[6, 18],
@@ -1605,45 +1455,35 @@ test "RRuleTest.testToStrDailyBySetPos" {
 ///|
 test "RRuleTest.testToStrHourly" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(Hourly, count=3, dtstart=dt(1997, 9, 2, h=9)),
+    @rrule.Rrule(Hourly, count=3, dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrHourlyInterval" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(Hourly, count=3, interval=2, dtstart=dt(1997, 9, 2, h=9)),
+    @rrule.Rrule(Hourly, count=3, interval=2, dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrHourlyIntervalLarge" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Hourly,
-      count=3,
-      interval=769,
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Hourly, count=3, interval=769, dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrHourlyByMonth" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Hourly,
-      count=3,
-      bymonth=[1, 3],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Hourly, count=3, bymonth=[1, 3], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrHourlyByMonthDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       bymonthday=[1, 3],
@@ -1655,7 +1495,7 @@ test "RRuleTest.testToStrHourlyByMonthDay" {
 ///|
 test "RRuleTest.testToStrHourlyByMonthAndMonthDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       bymonth=[1, 3],
@@ -1668,7 +1508,7 @@ test "RRuleTest.testToStrHourlyByMonthAndMonthDay" {
 ///|
 test "RRuleTest.testToStrHourlyByWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       byweekday=[@rrule.tu, @rrule.th],
@@ -1680,7 +1520,7 @@ test "RRuleTest.testToStrHourlyByWeekDay" {
 ///|
 test "RRuleTest.testToStrHourlyByNWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       byweekday=[@rrule.nth(@rrule.tu, 1), @rrule.nth(@rrule.th, -1)],
@@ -1692,7 +1532,7 @@ test "RRuleTest.testToStrHourlyByNWeekDay" {
 ///|
 test "RRuleTest.testToStrHourlyByMonthAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       bymonth=[1, 3],
@@ -1705,7 +1545,7 @@ test "RRuleTest.testToStrHourlyByMonthAndWeekDay" {
 ///|
 test "RRuleTest.testToStrHourlyByMonthAndNWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       bymonth=[1, 3],
@@ -1718,7 +1558,7 @@ test "RRuleTest.testToStrHourlyByMonthAndNWeekDay" {
 ///|
 test "RRuleTest.testToStrHourlyByMonthDayAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       bymonthday=[1, 3],
@@ -1731,7 +1571,7 @@ test "RRuleTest.testToStrHourlyByMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testToStrHourlyByMonthAndMonthDayAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       bymonth=[1, 3],
@@ -1745,7 +1585,7 @@ test "RRuleTest.testToStrHourlyByMonthAndMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testToStrHourlyByYearDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=4,
       byyearday=[1, 100, 200, 365],
@@ -1757,7 +1597,7 @@ test "RRuleTest.testToStrHourlyByYearDay" {
 ///|
 test "RRuleTest.testToStrHourlyByYearDayNeg" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=4,
       byyearday=[-365, -266, -166, -1],
@@ -1769,7 +1609,7 @@ test "RRuleTest.testToStrHourlyByYearDayNeg" {
 ///|
 test "RRuleTest.testToStrHourlyByMonthAndYearDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=4,
       bymonth=[4, 7],
@@ -1782,7 +1622,7 @@ test "RRuleTest.testToStrHourlyByMonthAndYearDay" {
 ///|
 test "RRuleTest.testToStrHourlyByMonthAndYearDayNeg" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=4,
       bymonth=[4, 7],
@@ -1795,19 +1635,14 @@ test "RRuleTest.testToStrHourlyByMonthAndYearDayNeg" {
 ///|
 test "RRuleTest.testToStrHourlyByWeekNo" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Hourly,
-      count=3,
-      byweekno=[20],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Hourly, count=3, byweekno=[20], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrHourlyByWeekNoAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       byweekno=[1],
@@ -1820,7 +1655,7 @@ test "RRuleTest.testToStrHourlyByWeekNoAndWeekDay" {
 ///|
 test "RRuleTest.testToStrHourlyByWeekNoAndWeekDayLarge" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       byweekno=[52],
@@ -1833,7 +1668,7 @@ test "RRuleTest.testToStrHourlyByWeekNoAndWeekDayLarge" {
 ///|
 test "RRuleTest.testToStrHourlyByWeekNoAndWeekDayLast" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       byweekno=[-1],
@@ -1846,7 +1681,7 @@ test "RRuleTest.testToStrHourlyByWeekNoAndWeekDayLast" {
 ///|
 test "RRuleTest.testToStrHourlyByWeekNoAndWeekDay53" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       byweekno=[53],
@@ -1859,79 +1694,49 @@ test "RRuleTest.testToStrHourlyByWeekNoAndWeekDay53" {
 ///|
 test "RRuleTest.testToStrHourlyByEaster" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Hourly,
-      count=3,
-      byeaster=[0],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Hourly, count=3, byeaster=[0], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrHourlyByEasterPos" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Hourly,
-      count=3,
-      byeaster=[1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Hourly, count=3, byeaster=[1], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrHourlyByEasterNeg" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Hourly,
-      count=3,
-      byeaster=[-1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Hourly, count=3, byeaster=[-1], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrHourlyByHour" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Hourly,
-      count=3,
-      byhour=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Hourly, count=3, byhour=[6, 18], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrHourlyByMinute" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Hourly,
-      count=3,
-      byminute=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Hourly, count=3, byminute=[6, 18], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrHourlyBySecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Hourly,
-      count=3,
-      bysecond=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Hourly, count=3, bysecond=[6, 18], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrHourlyByHourAndMinute" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       byhour=[6, 18],
@@ -1944,7 +1749,7 @@ test "RRuleTest.testToStrHourlyByHourAndMinute" {
 ///|
 test "RRuleTest.testToStrHourlyByHourAndSecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       byhour=[6, 18],
@@ -1957,7 +1762,7 @@ test "RRuleTest.testToStrHourlyByHourAndSecond" {
 ///|
 test "RRuleTest.testToStrHourlyByMinuteAndSecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       byminute=[6, 18],
@@ -1970,7 +1775,7 @@ test "RRuleTest.testToStrHourlyByMinuteAndSecond" {
 ///|
 test "RRuleTest.testToStrHourlyByHourAndMinuteAndSecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       byhour=[6, 18],
@@ -1984,7 +1789,7 @@ test "RRuleTest.testToStrHourlyByHourAndMinuteAndSecond" {
 ///|
 test "RRuleTest.testToStrHourlyBySetPos" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       byminute=[15, 45],
@@ -1998,50 +1803,35 @@ test "RRuleTest.testToStrHourlyBySetPos" {
 ///|
 test "RRuleTest.testToStrMinutely" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(Minutely, count=3, dtstart=dt(1997, 9, 2, h=9)),
+    @rrule.Rrule(Minutely, count=3, dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrMinutelyInterval" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Minutely,
-      count=3,
-      interval=2,
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Minutely, count=3, interval=2, dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrMinutelyIntervalLarge" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Minutely,
-      count=3,
-      interval=1501,
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Minutely, count=3, interval=1501, dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrMinutelyByMonth" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Minutely,
-      count=3,
-      bymonth=[1, 3],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Minutely, count=3, bymonth=[1, 3], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrMinutelyByMonthDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       bymonthday=[1, 3],
@@ -2053,7 +1843,7 @@ test "RRuleTest.testToStrMinutelyByMonthDay" {
 ///|
 test "RRuleTest.testToStrMinutelyByMonthAndMonthDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       bymonth=[1, 3],
@@ -2066,7 +1856,7 @@ test "RRuleTest.testToStrMinutelyByMonthAndMonthDay" {
 ///|
 test "RRuleTest.testToStrMinutelyByWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       byweekday=[@rrule.tu, @rrule.th],
@@ -2078,7 +1868,7 @@ test "RRuleTest.testToStrMinutelyByWeekDay" {
 ///|
 test "RRuleTest.testToStrMinutelyByNWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       byweekday=[@rrule.nth(@rrule.tu, 1), @rrule.nth(@rrule.th, -1)],
@@ -2090,7 +1880,7 @@ test "RRuleTest.testToStrMinutelyByNWeekDay" {
 ///|
 test "RRuleTest.testToStrMinutelyByMonthAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       bymonth=[1, 3],
@@ -2103,7 +1893,7 @@ test "RRuleTest.testToStrMinutelyByMonthAndWeekDay" {
 ///|
 test "RRuleTest.testToStrMinutelyByMonthAndNWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       bymonth=[1, 3],
@@ -2116,7 +1906,7 @@ test "RRuleTest.testToStrMinutelyByMonthAndNWeekDay" {
 ///|
 test "RRuleTest.testToStrMinutelyByMonthDayAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       bymonthday=[1, 3],
@@ -2129,7 +1919,7 @@ test "RRuleTest.testToStrMinutelyByMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testToStrMinutelyByMonthAndMonthDayAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       bymonth=[1, 3],
@@ -2143,7 +1933,7 @@ test "RRuleTest.testToStrMinutelyByMonthAndMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testToStrMinutelyByYearDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=4,
       byyearday=[1, 100, 200, 365],
@@ -2155,7 +1945,7 @@ test "RRuleTest.testToStrMinutelyByYearDay" {
 ///|
 test "RRuleTest.testToStrMinutelyByYearDayNeg" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=4,
       byyearday=[-365, -266, -166, -1],
@@ -2167,7 +1957,7 @@ test "RRuleTest.testToStrMinutelyByYearDayNeg" {
 ///|
 test "RRuleTest.testToStrMinutelyByMonthAndYearDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=4,
       bymonth=[4, 7],
@@ -2180,7 +1970,7 @@ test "RRuleTest.testToStrMinutelyByMonthAndYearDay" {
 ///|
 test "RRuleTest.testToStrMinutelyByMonthAndYearDayNeg" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=4,
       bymonth=[4, 7],
@@ -2193,19 +1983,14 @@ test "RRuleTest.testToStrMinutelyByMonthAndYearDayNeg" {
 ///|
 test "RRuleTest.testToStrMinutelyByWeekNo" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Minutely,
-      count=3,
-      byweekno=[20],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Minutely, count=3, byweekno=[20], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrMinutelyByWeekNoAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       byweekno=[1],
@@ -2218,7 +2003,7 @@ test "RRuleTest.testToStrMinutelyByWeekNoAndWeekDay" {
 ///|
 test "RRuleTest.testToStrMinutelyByWeekNoAndWeekDayLarge" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       byweekno=[52],
@@ -2231,7 +2016,7 @@ test "RRuleTest.testToStrMinutelyByWeekNoAndWeekDayLarge" {
 ///|
 test "RRuleTest.testToStrMinutelyByWeekNoAndWeekDayLast" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       byweekno=[-1],
@@ -2244,7 +2029,7 @@ test "RRuleTest.testToStrMinutelyByWeekNoAndWeekDayLast" {
 ///|
 test "RRuleTest.testToStrMinutelyByWeekNoAndWeekDay53" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       byweekno=[53],
@@ -2257,55 +2042,35 @@ test "RRuleTest.testToStrMinutelyByWeekNoAndWeekDay53" {
 ///|
 test "RRuleTest.testToStrMinutelyByEaster" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Minutely,
-      count=3,
-      byeaster=[0],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Minutely, count=3, byeaster=[0], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrMinutelyByEasterPos" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Minutely,
-      count=3,
-      byeaster=[1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Minutely, count=3, byeaster=[1], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrMinutelyByEasterNeg" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Minutely,
-      count=3,
-      byeaster=[-1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Minutely, count=3, byeaster=[-1], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrMinutelyByHour" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Minutely,
-      count=3,
-      byhour=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Minutely, count=3, byhour=[6, 18], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrMinutelyByMinute" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       byminute=[6, 18],
@@ -2317,7 +2082,7 @@ test "RRuleTest.testToStrMinutelyByMinute" {
 ///|
 test "RRuleTest.testToStrMinutelyBySecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       bysecond=[6, 18],
@@ -2329,7 +2094,7 @@ test "RRuleTest.testToStrMinutelyBySecond" {
 ///|
 test "RRuleTest.testToStrMinutelyByHourAndMinute" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       byhour=[6, 18],
@@ -2342,7 +2107,7 @@ test "RRuleTest.testToStrMinutelyByHourAndMinute" {
 ///|
 test "RRuleTest.testToStrMinutelyByHourAndSecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       byhour=[6, 18],
@@ -2355,7 +2120,7 @@ test "RRuleTest.testToStrMinutelyByHourAndSecond" {
 ///|
 test "RRuleTest.testToStrMinutelyByMinuteAndSecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       byminute=[6, 18],
@@ -2368,7 +2133,7 @@ test "RRuleTest.testToStrMinutelyByMinuteAndSecond" {
 ///|
 test "RRuleTest.testToStrMinutelyByHourAndMinuteAndSecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       byhour=[6, 18],
@@ -2382,7 +2147,7 @@ test "RRuleTest.testToStrMinutelyByHourAndMinuteAndSecond" {
 ///|
 test "RRuleTest.testToStrMinutelyBySetPos" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       bysecond=[15, 30, 45],
@@ -2395,50 +2160,35 @@ test "RRuleTest.testToStrMinutelyBySetPos" {
 ///|
 test "RRuleTest.testToStrSecondly" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(Secondly, count=3, dtstart=dt(1997, 9, 2, h=9)),
+    @rrule.Rrule(Secondly, count=3, dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrSecondlyInterval" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Secondly,
-      count=3,
-      interval=2,
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Secondly, count=3, interval=2, dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrSecondlyIntervalLarge" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Secondly,
-      count=3,
-      interval=90061,
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Secondly, count=3, interval=90061, dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrSecondlyByMonth" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Secondly,
-      count=3,
-      bymonth=[1, 3],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Secondly, count=3, bymonth=[1, 3], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrSecondlyByMonthDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       bymonthday=[1, 3],
@@ -2450,7 +2200,7 @@ test "RRuleTest.testToStrSecondlyByMonthDay" {
 ///|
 test "RRuleTest.testToStrSecondlyByMonthAndMonthDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       bymonth=[1, 3],
@@ -2463,7 +2213,7 @@ test "RRuleTest.testToStrSecondlyByMonthAndMonthDay" {
 ///|
 test "RRuleTest.testToStrSecondlyByWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       byweekday=[@rrule.tu, @rrule.th],
@@ -2475,7 +2225,7 @@ test "RRuleTest.testToStrSecondlyByWeekDay" {
 ///|
 test "RRuleTest.testToStrSecondlyByNWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       byweekday=[@rrule.nth(@rrule.tu, 1), @rrule.nth(@rrule.th, -1)],
@@ -2487,7 +2237,7 @@ test "RRuleTest.testToStrSecondlyByNWeekDay" {
 ///|
 test "RRuleTest.testToStrSecondlyByMonthAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       bymonth=[1, 3],
@@ -2500,7 +2250,7 @@ test "RRuleTest.testToStrSecondlyByMonthAndWeekDay" {
 ///|
 test "RRuleTest.testToStrSecondlyByMonthAndNWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       bymonth=[1, 3],
@@ -2513,7 +2263,7 @@ test "RRuleTest.testToStrSecondlyByMonthAndNWeekDay" {
 ///|
 test "RRuleTest.testToStrSecondlyByMonthDayAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       bymonthday=[1, 3],
@@ -2526,7 +2276,7 @@ test "RRuleTest.testToStrSecondlyByMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testToStrSecondlyByMonthAndMonthDayAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       bymonth=[1, 3],
@@ -2540,7 +2290,7 @@ test "RRuleTest.testToStrSecondlyByMonthAndMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testToStrSecondlyByYearDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=4,
       byyearday=[1, 100, 200, 365],
@@ -2552,7 +2302,7 @@ test "RRuleTest.testToStrSecondlyByYearDay" {
 ///|
 test "RRuleTest.testToStrSecondlyByYearDayNeg" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=4,
       byyearday=[-365, -266, -166, -1],
@@ -2564,7 +2314,7 @@ test "RRuleTest.testToStrSecondlyByYearDayNeg" {
 ///|
 test "RRuleTest.testToStrSecondlyByMonthAndYearDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=4,
       bymonth=[4, 7],
@@ -2577,7 +2327,7 @@ test "RRuleTest.testToStrSecondlyByMonthAndYearDay" {
 ///|
 test "RRuleTest.testToStrSecondlyByMonthAndYearDayNeg" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=4,
       bymonth=[4, 7],
@@ -2590,19 +2340,14 @@ test "RRuleTest.testToStrSecondlyByMonthAndYearDayNeg" {
 ///|
 test "RRuleTest.testToStrSecondlyByWeekNo" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Secondly,
-      count=3,
-      byweekno=[20],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Secondly, count=3, byweekno=[20], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrSecondlyByWeekNoAndWeekDay" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       byweekno=[1],
@@ -2615,7 +2360,7 @@ test "RRuleTest.testToStrSecondlyByWeekNoAndWeekDay" {
 ///|
 test "RRuleTest.testToStrSecondlyByWeekNoAndWeekDayLarge" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       byweekno=[52],
@@ -2628,7 +2373,7 @@ test "RRuleTest.testToStrSecondlyByWeekNoAndWeekDayLarge" {
 ///|
 test "RRuleTest.testToStrSecondlyByWeekNoAndWeekDayLast" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       byweekno=[-1],
@@ -2641,7 +2386,7 @@ test "RRuleTest.testToStrSecondlyByWeekNoAndWeekDayLast" {
 ///|
 test "RRuleTest.testToStrSecondlyByWeekNoAndWeekDay53" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       byweekno=[53],
@@ -2654,55 +2399,35 @@ test "RRuleTest.testToStrSecondlyByWeekNoAndWeekDay53" {
 ///|
 test "RRuleTest.testToStrSecondlyByEaster" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Secondly,
-      count=3,
-      byeaster=[0],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Secondly, count=3, byeaster=[0], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrSecondlyByEasterPos" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Secondly,
-      count=3,
-      byeaster=[1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Secondly, count=3, byeaster=[1], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrSecondlyByEasterNeg" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Secondly,
-      count=3,
-      byeaster=[-1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Secondly, count=3, byeaster=[-1], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrSecondlyByHour" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Secondly,
-      count=3,
-      byhour=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Secondly, count=3, byhour=[6, 18], dtstart=dt(1997, 9, 2, h=9)),
   )
 }
 
 ///|
 test "RRuleTest.testToStrSecondlyByMinute" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       byminute=[6, 18],
@@ -2714,7 +2439,7 @@ test "RRuleTest.testToStrSecondlyByMinute" {
 ///|
 test "RRuleTest.testToStrSecondlyBySecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       bysecond=[6, 18],
@@ -2726,7 +2451,7 @@ test "RRuleTest.testToStrSecondlyBySecond" {
 ///|
 test "RRuleTest.testToStrSecondlyByHourAndMinute" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       byhour=[6, 18],
@@ -2739,7 +2464,7 @@ test "RRuleTest.testToStrSecondlyByHourAndMinute" {
 ///|
 test "RRuleTest.testToStrSecondlyByHourAndSecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       byhour=[6, 18],
@@ -2752,7 +2477,7 @@ test "RRuleTest.testToStrSecondlyByHourAndSecond" {
 ///|
 test "RRuleTest.testToStrSecondlyByMinuteAndSecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       byminute=[6, 18],
@@ -2765,7 +2490,7 @@ test "RRuleTest.testToStrSecondlyByMinuteAndSecond" {
 ///|
 test "RRuleTest.testToStrSecondlyByHourAndMinuteAndSecond" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       byhour=[6, 18],
@@ -2779,7 +2504,7 @@ test "RRuleTest.testToStrSecondlyByHourAndMinuteAndSecond" {
 ///|
 test "RRuleTest.testToStrSecondlyByHourAndMinuteAndSecondBug" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       bysecond=[0],
@@ -2792,11 +2517,6 @@ test "RRuleTest.testToStrSecondlyByHourAndMinuteAndSecondBug" {
 ///|
 test "RRuleTest.testToStrWithWkSt" {
   rrulestr_reverse_test(
-    @rrule.Rrule::new(
-      Weekly,
-      count=3,
-      wkst=@rrule.su,
-      dtstart=dt(1997, 9, 2, h=9),
-    ),
+    @rrule.Rrule(Weekly, count=3, wkst=@rrule.su, dtstart=dt(1997, 9, 2, h=9)),
   )
 }

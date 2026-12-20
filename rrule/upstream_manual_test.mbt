@@ -4,7 +4,7 @@
 ///|
 test "RRuleTest.testBadUntilCountRRule" {
   // Python only emits a DeprecationWarning; the rule is still created.
-  let rr = @rrule.Rrule::new(
+  let rr = @rrule.Rrule(
     Daily,
     dtstart=dt(1997, 9, 2, h=9),
     count=3,
@@ -19,22 +19,12 @@ test "RRuleTest.testBadUntilCountRRule" {
 
 ///|
 fn set_with_two_rules(cache : Bool) -> @rrule.RruleSet raise {
-  let rrset = @rrule.RruleSet::new(cache~)
+  let rrset = @rrule.RruleSet(cache~)
   rrset.rrule(
-    @rrule.Rrule::new(
-      Yearly,
-      count=2,
-      byweekday=[@rrule.th],
-      dtstart=dt(1983, 4, 1),
-    ),
+    @rrule.Rrule(Yearly, count=2, byweekday=[@rrule.th], dtstart=dt(1983, 4, 1)),
   )
   rrset.rrule(
-    @rrule.Rrule::new(
-      Weekly,
-      count=4,
-      byweekday=[@rrule.fr],
-      dtstart=dt(1991, 6, 3),
-    ),
+    @rrule.Rrule(Weekly, count=4, byweekday=[@rrule.fr], dtstart=dt(1991, 6, 3)),
   )
   rrset
 }
@@ -47,7 +37,7 @@ test "RRuleSetTest.testSetRRuleCount" {
     assert_eq(rrset.count(), 6)
     assert_eq(rrset.count(), 6)
     // This should invalidate the cache and force an update
-    rrset.rrule(@rrule.Rrule::new(Monthly, count=3, dtstart=dt(1994, 1, 3)))
+    rrset.rrule(@rrule.Rrule(Monthly, count=3, dtstart=dt(1994, 1, 3)))
     assert_eq(rrset.count(), 9)
     assert_eq(rrset.count(), 9)
   }
@@ -72,7 +62,7 @@ test "RRuleSetTest.testSetExRuleCount" {
     assert_eq(rrset.count(), 6)
     assert_eq(rrset.count(), 6)
     rrset.exrule(
-      @rrule.Rrule::new(Weekly, count=2, interval=2, dtstart=dt(1991, 6, 14)),
+      @rrule.Rrule(Weekly, count=2, interval=2, dtstart=dt(1991, 6, 14)),
     )
     assert_eq(rrset.count(), 4)
     assert_eq(rrset.count(), 4)
@@ -97,13 +87,13 @@ test "test_generated_aware_dtstart" {
   // dtstart is "now" in until's zone, truncated to the second.
   let utc = @tz.tzutc()
   let before = @datetime.DateTime::now(tz=utc).replace(microsecond=0)
-  let until = before.add(@datetime.TimeDelta::new(hours=3))
-  let rule_without_dtstart = @rrule.Rrule::new(Hourly, until~)
+  let until = before.add(@datetime.TimeDelta(hours=3))
+  let rule_without_dtstart = @rrule.Rrule(Hourly, until~)
   let after = @datetime.DateTime::now(tz=utc)
   let first = rule_without_dtstart.get(0).unwrap()
   assert_true(first.tzinfo is Some(z) && z.is_same(utc))
   assert_true(first.microsecond == 0 && first >= before && first <= after)
-  let rule_with_dtstart = @rrule.Rrule::new(Hourly, dtstart=first, until~)
+  let rule_with_dtstart = @rrule.Rrule(Hourly, dtstart=first, until~)
   assert_eq(rule_without_dtstart.to_array(), rule_with_dtstart.to_array())
 }
 
@@ -134,10 +124,10 @@ test "WeekdayTest.testWeekdayEquality" {
 test "WeekdayTest.testWeekdayEqualitySubclass" {
   // Duck-typed equality with foreign classes has no MoonBit analogue; the
   // base `@datetime.Weekday` (Python `_common.weekday`) is the same type.
-  assert_eq(@rrule.tu, @datetime.Weekday::new(1))
-  assert_not_eq(@rrule.nth(@rrule.tu, 3), @datetime.Weekday::new(1))
-  assert_eq(@rrule.nth(@rrule.we, 3), @datetime.Weekday::new(2, n=3))
-  assert_not_eq(@rrule.nth(@rrule.we, 2), @datetime.Weekday::new(2, n=3))
+  assert_eq(@rrule.tu, @datetime.Weekday(1))
+  assert_not_eq(@rrule.nth(@rrule.tu, 3), @datetime.Weekday(1))
+  assert_eq(@rrule.nth(@rrule.we, 3), @datetime.Weekday(2, n=3))
+  assert_not_eq(@rrule.nth(@rrule.we, 2), @datetime.Weekday(2, n=3))
 }
 
 ///|

@@ -4,7 +4,7 @@
 ///|
 test "RRuleTest.testYearly" {
   assert_eq(
-    @rrule.Rrule::new(Yearly, count=3, dtstart=dt(1997, 9, 2, h=9)).to_array(),
+    @rrule.Rrule(Yearly, count=3, dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=9), dt(1998, 9, 2, h=9), dt(1999, 9, 2, h=9)],
   )
 }
@@ -12,7 +12,7 @@ test "RRuleTest.testYearly" {
 ///|
 test "RRuleTest.testYearlyInterval" {
   assert_eq(
-    @rrule.Rrule::new(Yearly, count=3, interval=2, dtstart=dt(1997, 9, 2, h=9)).to_array(),
+    @rrule.Rrule(Yearly, count=3, interval=2, dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=9), dt(1999, 9, 2, h=9), dt(2001, 9, 2, h=9)],
   )
 }
@@ -20,12 +20,7 @@ test "RRuleTest.testYearlyInterval" {
 ///|
 test "RRuleTest.testYearlyIntervalLarge" {
   assert_eq(
-    @rrule.Rrule::new(
-      Yearly,
-      count=3,
-      interval=100,
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Yearly, count=3, interval=100, dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=9), dt(2097, 9, 2, h=9), dt(2197, 9, 2, h=9)],
   )
 }
@@ -33,12 +28,7 @@ test "RRuleTest.testYearlyIntervalLarge" {
 ///|
 test "RRuleTest.testYearlyByMonth" {
   assert_eq(
-    @rrule.Rrule::new(
-      Yearly,
-      count=3,
-      bymonth=[1, 3],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Yearly, count=3, bymonth=[1, 3], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 1, 2, h=9), dt(1998, 3, 2, h=9), dt(1999, 1, 2, h=9)],
   )
 }
@@ -46,7 +36,7 @@ test "RRuleTest.testYearlyByMonth" {
 ///|
 test "RRuleTest.testYearlyByMonthDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       bymonthday=[1, 3],
@@ -59,7 +49,7 @@ test "RRuleTest.testYearlyByMonthDay" {
 ///|
 test "RRuleTest.testYearlyByMonthAndMonthDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       bymonth=[1, 3],
@@ -73,7 +63,7 @@ test "RRuleTest.testYearlyByMonthAndMonthDay" {
 ///|
 test "RRuleTest.testYearlyByWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byweekday=[@rrule.tu, @rrule.th],
@@ -86,7 +76,7 @@ test "RRuleTest.testYearlyByWeekDay" {
 ///|
 test "RRuleTest.testYearlyByNWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byweekday=[@rrule.nth(@rrule.tu, 1), @rrule.nth(@rrule.th, -1)],
@@ -99,7 +89,7 @@ test "RRuleTest.testYearlyByNWeekDay" {
 ///|
 test "RRuleTest.testYearlyByNWeekDayLarge" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byweekday=[@rrule.nth(@rrule.tu, 3), @rrule.nth(@rrule.th, -3)],
@@ -112,7 +102,7 @@ test "RRuleTest.testYearlyByNWeekDayLarge" {
 ///|
 test "RRuleTest.testYearlyByMonthAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       bymonth=[1, 3],
@@ -126,7 +116,7 @@ test "RRuleTest.testYearlyByMonthAndWeekDay" {
 ///|
 test "RRuleTest.testYearlyByMonthAndNWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       bymonth=[1, 3],
@@ -140,7 +130,7 @@ test "RRuleTest.testYearlyByMonthAndNWeekDay" {
 ///|
 test "RRuleTest.testYearlyByMonthAndNWeekDayLarge" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       bymonth=[1, 3],
@@ -154,7 +144,7 @@ test "RRuleTest.testYearlyByMonthAndNWeekDayLarge" {
 ///|
 test "RRuleTest.testYearlyByMonthDayAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       bymonthday=[1, 3],
@@ -168,7 +158,7 @@ test "RRuleTest.testYearlyByMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testYearlyByMonthAndMonthDayAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       bymonth=[1, 3],
@@ -183,7 +173,7 @@ test "RRuleTest.testYearlyByMonthAndMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testYearlyByYearDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=4,
       byyearday=[1, 100, 200, 365],
@@ -201,7 +191,7 @@ test "RRuleTest.testYearlyByYearDay" {
 ///|
 test "RRuleTest.testYearlyByYearDayNeg" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=4,
       byyearday=[-365, -266, -166, -1],
@@ -219,7 +209,7 @@ test "RRuleTest.testYearlyByYearDayNeg" {
 ///|
 test "RRuleTest.testYearlyByMonthAndYearDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=4,
       bymonth=[4, 7],
@@ -238,7 +228,7 @@ test "RRuleTest.testYearlyByMonthAndYearDay" {
 ///|
 test "RRuleTest.testYearlyByMonthAndYearDayNeg" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=4,
       bymonth=[4, 7],
@@ -257,12 +247,7 @@ test "RRuleTest.testYearlyByMonthAndYearDayNeg" {
 ///|
 test "RRuleTest.testYearlyByWeekNo" {
   assert_eq(
-    @rrule.Rrule::new(
-      Yearly,
-      count=3,
-      byweekno=[20],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Yearly, count=3, byweekno=[20], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 5, 11, h=9), dt(1998, 5, 12, h=9), dt(1998, 5, 13, h=9)],
   )
 }
@@ -270,7 +255,7 @@ test "RRuleTest.testYearlyByWeekNo" {
 ///|
 test "RRuleTest.testYearlyByWeekNoAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byweekno=[1],
@@ -284,7 +269,7 @@ test "RRuleTest.testYearlyByWeekNoAndWeekDay" {
 ///|
 test "RRuleTest.testYearlyByWeekNoAndWeekDayLarge" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byweekno=[52],
@@ -298,7 +283,7 @@ test "RRuleTest.testYearlyByWeekNoAndWeekDayLarge" {
 ///|
 test "RRuleTest.testYearlyByWeekNoAndWeekDayLast" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byweekno=[-1],
@@ -312,12 +297,7 @@ test "RRuleTest.testYearlyByWeekNoAndWeekDayLast" {
 ///|
 test "RRuleTest.testYearlyByEaster" {
   assert_eq(
-    @rrule.Rrule::new(
-      Yearly,
-      count=3,
-      byeaster=[0],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Yearly, count=3, byeaster=[0], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 4, 12, h=9), dt(1999, 4, 4, h=9), dt(2000, 4, 23, h=9)],
   )
 }
@@ -325,12 +305,7 @@ test "RRuleTest.testYearlyByEaster" {
 ///|
 test "RRuleTest.testYearlyByEasterPos" {
   assert_eq(
-    @rrule.Rrule::new(
-      Yearly,
-      count=3,
-      byeaster=[1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Yearly, count=3, byeaster=[1], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 4, 13, h=9), dt(1999, 4, 5, h=9), dt(2000, 4, 24, h=9)],
   )
 }
@@ -338,12 +313,7 @@ test "RRuleTest.testYearlyByEasterPos" {
 ///|
 test "RRuleTest.testYearlyByEasterNeg" {
   assert_eq(
-    @rrule.Rrule::new(
-      Yearly,
-      count=3,
-      byeaster=[-1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Yearly, count=3, byeaster=[-1], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 4, 11, h=9), dt(1999, 4, 3, h=9), dt(2000, 4, 22, h=9)],
   )
 }
@@ -351,7 +321,7 @@ test "RRuleTest.testYearlyByEasterNeg" {
 ///|
 test "RRuleTest.testYearlyByWeekNoAndWeekDay53" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byweekno=[53],
@@ -365,12 +335,7 @@ test "RRuleTest.testYearlyByWeekNoAndWeekDay53" {
 ///|
 test "RRuleTest.testYearlyByHour" {
   assert_eq(
-    @rrule.Rrule::new(
-      Yearly,
-      count=3,
-      byhour=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Yearly, count=3, byhour=[6, 18], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=18), dt(1998, 9, 2, h=6), dt(1998, 9, 2, h=18)],
   )
 }
@@ -378,12 +343,7 @@ test "RRuleTest.testYearlyByHour" {
 ///|
 test "RRuleTest.testYearlyByMinute" {
   assert_eq(
-    @rrule.Rrule::new(
-      Yearly,
-      count=3,
-      byminute=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Yearly, count=3, byminute=[6, 18], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [
       dt(1997, 9, 2, h=9, mi=6),
       dt(1997, 9, 2, h=9, mi=18),
@@ -395,12 +355,7 @@ test "RRuleTest.testYearlyByMinute" {
 ///|
 test "RRuleTest.testYearlyBySecond" {
   assert_eq(
-    @rrule.Rrule::new(
-      Yearly,
-      count=3,
-      bysecond=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Yearly, count=3, bysecond=[6, 18], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [
       dt(1997, 9, 2, h=9, s=6),
       dt(1997, 9, 2, h=9, s=18),
@@ -412,7 +367,7 @@ test "RRuleTest.testYearlyBySecond" {
 ///|
 test "RRuleTest.testYearlyByHourAndMinute" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byhour=[6, 18],
@@ -430,7 +385,7 @@ test "RRuleTest.testYearlyByHourAndMinute" {
 ///|
 test "RRuleTest.testYearlyByHourAndSecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byhour=[6, 18],
@@ -448,7 +403,7 @@ test "RRuleTest.testYearlyByHourAndSecond" {
 ///|
 test "RRuleTest.testYearlyByMinuteAndSecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byminute=[6, 18],
@@ -466,7 +421,7 @@ test "RRuleTest.testYearlyByMinuteAndSecond" {
 ///|
 test "RRuleTest.testYearlyByHourAndMinuteAndSecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byhour=[6, 18],
@@ -485,7 +440,7 @@ test "RRuleTest.testYearlyByHourAndMinuteAndSecond" {
 ///|
 test "RRuleTest.testYearlyBySetPos" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       bymonthday=[15],
@@ -500,7 +455,7 @@ test "RRuleTest.testYearlyBySetPos" {
 ///|
 test "RRuleTest.testMonthly" {
   assert_eq(
-    @rrule.Rrule::new(Monthly, count=3, dtstart=dt(1997, 9, 2, h=9)).to_array(),
+    @rrule.Rrule(Monthly, count=3, dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=9), dt(1997, 10, 2, h=9), dt(1997, 11, 2, h=9)],
   )
 }
@@ -508,7 +463,7 @@ test "RRuleTest.testMonthly" {
 ///|
 test "RRuleTest.testMonthlyInterval" {
   assert_eq(
-    @rrule.Rrule::new(Monthly, count=3, interval=2, dtstart=dt(1997, 9, 2, h=9)).to_array(),
+    @rrule.Rrule(Monthly, count=3, interval=2, dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=9), dt(1997, 11, 2, h=9), dt(1998, 1, 2, h=9)],
   )
 }
@@ -516,12 +471,7 @@ test "RRuleTest.testMonthlyInterval" {
 ///|
 test "RRuleTest.testMonthlyIntervalLarge" {
   assert_eq(
-    @rrule.Rrule::new(
-      Monthly,
-      count=3,
-      interval=18,
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Monthly, count=3, interval=18, dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=9), dt(1999, 3, 2, h=9), dt(2000, 9, 2, h=9)],
   )
 }
@@ -529,12 +479,7 @@ test "RRuleTest.testMonthlyIntervalLarge" {
 ///|
 test "RRuleTest.testMonthlyByMonth" {
   assert_eq(
-    @rrule.Rrule::new(
-      Monthly,
-      count=3,
-      bymonth=[1, 3],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Monthly, count=3, bymonth=[1, 3], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 1, 2, h=9), dt(1998, 3, 2, h=9), dt(1999, 1, 2, h=9)],
   )
 }
@@ -542,7 +487,7 @@ test "RRuleTest.testMonthlyByMonth" {
 ///|
 test "RRuleTest.testMonthlyByMonthDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       bymonthday=[1, 3],
@@ -555,7 +500,7 @@ test "RRuleTest.testMonthlyByMonthDay" {
 ///|
 test "RRuleTest.testMonthlyByMonthAndMonthDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       bymonth=[1, 3],
@@ -569,7 +514,7 @@ test "RRuleTest.testMonthlyByMonthAndMonthDay" {
 ///|
 test "RRuleTest.testMonthlyByWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byweekday=[@rrule.tu, @rrule.th],
@@ -578,7 +523,7 @@ test "RRuleTest.testMonthlyByWeekDay" {
     [dt(1997, 9, 2, h=9), dt(1997, 9, 4, h=9), dt(1997, 9, 9, h=9)],
   )
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       byweekday=[@rrule.nth(@rrule.mo, 3)],
       dtstart=dt(1997, 9, 1),
@@ -590,7 +535,7 @@ test "RRuleTest.testMonthlyByWeekDay" {
 ///|
 test "RRuleTest.testMonthlyByNWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byweekday=[@rrule.nth(@rrule.tu, 1), @rrule.nth(@rrule.th, -1)],
@@ -603,7 +548,7 @@ test "RRuleTest.testMonthlyByNWeekDay" {
 ///|
 test "RRuleTest.testMonthlyByNWeekDayLarge" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byweekday=[@rrule.nth(@rrule.tu, 3), @rrule.nth(@rrule.th, -3)],
@@ -616,7 +561,7 @@ test "RRuleTest.testMonthlyByNWeekDayLarge" {
 ///|
 test "RRuleTest.testMonthlyByMonthAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       bymonth=[1, 3],
@@ -630,7 +575,7 @@ test "RRuleTest.testMonthlyByMonthAndWeekDay" {
 ///|
 test "RRuleTest.testMonthlyByMonthAndNWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       bymonth=[1, 3],
@@ -644,7 +589,7 @@ test "RRuleTest.testMonthlyByMonthAndNWeekDay" {
 ///|
 test "RRuleTest.testMonthlyByMonthAndNWeekDayLarge" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       bymonth=[1, 3],
@@ -658,7 +603,7 @@ test "RRuleTest.testMonthlyByMonthAndNWeekDayLarge" {
 ///|
 test "RRuleTest.testMonthlyByMonthDayAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       bymonthday=[1, 3],
@@ -672,7 +617,7 @@ test "RRuleTest.testMonthlyByMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testMonthlyByMonthAndMonthDayAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       bymonth=[1, 3],
@@ -687,7 +632,7 @@ test "RRuleTest.testMonthlyByMonthAndMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testMonthlyByYearDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=4,
       byyearday=[1, 100, 200, 365],
@@ -705,7 +650,7 @@ test "RRuleTest.testMonthlyByYearDay" {
 ///|
 test "RRuleTest.testMonthlyByYearDayNeg" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=4,
       byyearday=[-365, -266, -166, -1],
@@ -723,7 +668,7 @@ test "RRuleTest.testMonthlyByYearDayNeg" {
 ///|
 test "RRuleTest.testMonthlyByMonthAndYearDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=4,
       bymonth=[4, 7],
@@ -742,7 +687,7 @@ test "RRuleTest.testMonthlyByMonthAndYearDay" {
 ///|
 test "RRuleTest.testMonthlyByMonthAndYearDayNeg" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=4,
       bymonth=[4, 7],
@@ -761,12 +706,7 @@ test "RRuleTest.testMonthlyByMonthAndYearDayNeg" {
 ///|
 test "RRuleTest.testMonthlyByWeekNo" {
   assert_eq(
-    @rrule.Rrule::new(
-      Monthly,
-      count=3,
-      byweekno=[20],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Monthly, count=3, byweekno=[20], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 5, 11, h=9), dt(1998, 5, 12, h=9), dt(1998, 5, 13, h=9)],
   )
 }
@@ -774,7 +714,7 @@ test "RRuleTest.testMonthlyByWeekNo" {
 ///|
 test "RRuleTest.testMonthlyByWeekNoAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byweekno=[1],
@@ -788,7 +728,7 @@ test "RRuleTest.testMonthlyByWeekNoAndWeekDay" {
 ///|
 test "RRuleTest.testMonthlyByWeekNoAndWeekDayLarge" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byweekno=[52],
@@ -802,7 +742,7 @@ test "RRuleTest.testMonthlyByWeekNoAndWeekDayLarge" {
 ///|
 test "RRuleTest.testMonthlyByWeekNoAndWeekDayLast" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byweekno=[-1],
@@ -816,7 +756,7 @@ test "RRuleTest.testMonthlyByWeekNoAndWeekDayLast" {
 ///|
 test "RRuleTest.testMonthlyByWeekNoAndWeekDay53" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byweekno=[53],
@@ -830,12 +770,7 @@ test "RRuleTest.testMonthlyByWeekNoAndWeekDay53" {
 ///|
 test "RRuleTest.testMonthlyByEaster" {
   assert_eq(
-    @rrule.Rrule::new(
-      Monthly,
-      count=3,
-      byeaster=[0],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Monthly, count=3, byeaster=[0], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 4, 12, h=9), dt(1999, 4, 4, h=9), dt(2000, 4, 23, h=9)],
   )
 }
@@ -843,12 +778,7 @@ test "RRuleTest.testMonthlyByEaster" {
 ///|
 test "RRuleTest.testMonthlyByEasterPos" {
   assert_eq(
-    @rrule.Rrule::new(
-      Monthly,
-      count=3,
-      byeaster=[1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Monthly, count=3, byeaster=[1], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 4, 13, h=9), dt(1999, 4, 5, h=9), dt(2000, 4, 24, h=9)],
   )
 }
@@ -856,12 +786,7 @@ test "RRuleTest.testMonthlyByEasterPos" {
 ///|
 test "RRuleTest.testMonthlyByEasterNeg" {
   assert_eq(
-    @rrule.Rrule::new(
-      Monthly,
-      count=3,
-      byeaster=[-1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Monthly, count=3, byeaster=[-1], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 4, 11, h=9), dt(1999, 4, 3, h=9), dt(2000, 4, 22, h=9)],
   )
 }
@@ -869,12 +794,7 @@ test "RRuleTest.testMonthlyByEasterNeg" {
 ///|
 test "RRuleTest.testMonthlyByHour" {
   assert_eq(
-    @rrule.Rrule::new(
-      Monthly,
-      count=3,
-      byhour=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Monthly, count=3, byhour=[6, 18], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=18), dt(1997, 10, 2, h=6), dt(1997, 10, 2, h=18)],
   )
 }
@@ -882,7 +802,7 @@ test "RRuleTest.testMonthlyByHour" {
 ///|
 test "RRuleTest.testMonthlyByMinute" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byminute=[6, 18],
@@ -899,7 +819,7 @@ test "RRuleTest.testMonthlyByMinute" {
 ///|
 test "RRuleTest.testMonthlyBySecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       bysecond=[6, 18],
@@ -916,7 +836,7 @@ test "RRuleTest.testMonthlyBySecond" {
 ///|
 test "RRuleTest.testMonthlyByHourAndMinute" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byhour=[6, 18],
@@ -934,7 +854,7 @@ test "RRuleTest.testMonthlyByHourAndMinute" {
 ///|
 test "RRuleTest.testMonthlyByHourAndSecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byhour=[6, 18],
@@ -952,7 +872,7 @@ test "RRuleTest.testMonthlyByHourAndSecond" {
 ///|
 test "RRuleTest.testMonthlyByMinuteAndSecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byminute=[6, 18],
@@ -970,7 +890,7 @@ test "RRuleTest.testMonthlyByMinuteAndSecond" {
 ///|
 test "RRuleTest.testMonthlyByHourAndMinuteAndSecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       byhour=[6, 18],
@@ -989,7 +909,7 @@ test "RRuleTest.testMonthlyByHourAndMinuteAndSecond" {
 ///|
 test "RRuleTest.testMonthlyBySetPos" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Monthly,
       count=3,
       bymonthday=[13, 17],
@@ -1004,7 +924,7 @@ test "RRuleTest.testMonthlyBySetPos" {
 ///|
 test "RRuleTest.testWeekly" {
   assert_eq(
-    @rrule.Rrule::new(Weekly, count=3, dtstart=dt(1997, 9, 2, h=9)).to_array(),
+    @rrule.Rrule(Weekly, count=3, dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=9), dt(1997, 9, 9, h=9), dt(1997, 9, 16, h=9)],
   )
 }
@@ -1012,7 +932,7 @@ test "RRuleTest.testWeekly" {
 ///|
 test "RRuleTest.testWeeklyInterval" {
   assert_eq(
-    @rrule.Rrule::new(Weekly, count=3, interval=2, dtstart=dt(1997, 9, 2, h=9)).to_array(),
+    @rrule.Rrule(Weekly, count=3, interval=2, dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=9), dt(1997, 9, 16, h=9), dt(1997, 9, 30, h=9)],
   )
 }
@@ -1020,7 +940,7 @@ test "RRuleTest.testWeeklyInterval" {
 ///|
 test "RRuleTest.testWeeklyIntervalLarge" {
   assert_eq(
-    @rrule.Rrule::new(Weekly, count=3, interval=20, dtstart=dt(1997, 9, 2, h=9)).to_array(),
+    @rrule.Rrule(Weekly, count=3, interval=20, dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=9), dt(1998, 1, 20, h=9), dt(1998, 6, 9, h=9)],
   )
 }
@@ -1028,12 +948,7 @@ test "RRuleTest.testWeeklyIntervalLarge" {
 ///|
 test "RRuleTest.testWeeklyByMonth" {
   assert_eq(
-    @rrule.Rrule::new(
-      Weekly,
-      count=3,
-      bymonth=[1, 3],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Weekly, count=3, bymonth=[1, 3], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 1, 6, h=9), dt(1998, 1, 13, h=9), dt(1998, 1, 20, h=9)],
   )
 }
@@ -1041,7 +956,7 @@ test "RRuleTest.testWeeklyByMonth" {
 ///|
 test "RRuleTest.testWeeklyByMonthDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       bymonthday=[1, 3],
@@ -1054,7 +969,7 @@ test "RRuleTest.testWeeklyByMonthDay" {
 ///|
 test "RRuleTest.testWeeklyByMonthAndMonthDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       bymonth=[1, 3],
@@ -1068,7 +983,7 @@ test "RRuleTest.testWeeklyByMonthAndMonthDay" {
 ///|
 test "RRuleTest.testWeeklyByWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       byweekday=[@rrule.tu, @rrule.th],
@@ -1081,7 +996,7 @@ test "RRuleTest.testWeeklyByWeekDay" {
 ///|
 test "RRuleTest.testWeeklyByNWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       byweekday=[@rrule.nth(@rrule.tu, 1), @rrule.nth(@rrule.th, -1)],
@@ -1094,7 +1009,7 @@ test "RRuleTest.testWeeklyByNWeekDay" {
 ///|
 test "RRuleTest.testWeeklyByMonthAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       bymonth=[1, 3],
@@ -1108,7 +1023,7 @@ test "RRuleTest.testWeeklyByMonthAndWeekDay" {
 ///|
 test "RRuleTest.testWeeklyByMonthAndNWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       bymonth=[1, 3],
@@ -1122,7 +1037,7 @@ test "RRuleTest.testWeeklyByMonthAndNWeekDay" {
 ///|
 test "RRuleTest.testWeeklyByMonthDayAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       bymonthday=[1, 3],
@@ -1136,7 +1051,7 @@ test "RRuleTest.testWeeklyByMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testWeeklyByMonthAndMonthDayAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       bymonth=[1, 3],
@@ -1151,7 +1066,7 @@ test "RRuleTest.testWeeklyByMonthAndMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testWeeklyByYearDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=4,
       byyearday=[1, 100, 200, 365],
@@ -1169,7 +1084,7 @@ test "RRuleTest.testWeeklyByYearDay" {
 ///|
 test "RRuleTest.testWeeklyByYearDayNeg" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=4,
       byyearday=[-365, -266, -166, -1],
@@ -1187,7 +1102,7 @@ test "RRuleTest.testWeeklyByYearDayNeg" {
 ///|
 test "RRuleTest.testWeeklyByMonthAndYearDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=4,
       bymonth=[1, 7],
@@ -1206,7 +1121,7 @@ test "RRuleTest.testWeeklyByMonthAndYearDay" {
 ///|
 test "RRuleTest.testWeeklyByMonthAndYearDayNeg" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=4,
       bymonth=[1, 7],
@@ -1225,12 +1140,7 @@ test "RRuleTest.testWeeklyByMonthAndYearDayNeg" {
 ///|
 test "RRuleTest.testWeeklyByWeekNo" {
   assert_eq(
-    @rrule.Rrule::new(
-      Weekly,
-      count=3,
-      byweekno=[20],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Weekly, count=3, byweekno=[20], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 5, 11, h=9), dt(1998, 5, 12, h=9), dt(1998, 5, 13, h=9)],
   )
 }
@@ -1238,7 +1148,7 @@ test "RRuleTest.testWeeklyByWeekNo" {
 ///|
 test "RRuleTest.testWeeklyByWeekNoAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       byweekno=[1],
@@ -1252,7 +1162,7 @@ test "RRuleTest.testWeeklyByWeekNoAndWeekDay" {
 ///|
 test "RRuleTest.testWeeklyByWeekNoAndWeekDayLarge" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       byweekno=[52],
@@ -1266,7 +1176,7 @@ test "RRuleTest.testWeeklyByWeekNoAndWeekDayLarge" {
 ///|
 test "RRuleTest.testWeeklyByWeekNoAndWeekDayLast" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       byweekno=[-1],
@@ -1280,7 +1190,7 @@ test "RRuleTest.testWeeklyByWeekNoAndWeekDayLast" {
 ///|
 test "RRuleTest.testWeeklyByWeekNoAndWeekDay53" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       byweekno=[53],
@@ -1294,12 +1204,7 @@ test "RRuleTest.testWeeklyByWeekNoAndWeekDay53" {
 ///|
 test "RRuleTest.testWeeklyByEaster" {
   assert_eq(
-    @rrule.Rrule::new(
-      Weekly,
-      count=3,
-      byeaster=[0],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Weekly, count=3, byeaster=[0], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 4, 12, h=9), dt(1999, 4, 4, h=9), dt(2000, 4, 23, h=9)],
   )
 }
@@ -1307,12 +1212,7 @@ test "RRuleTest.testWeeklyByEaster" {
 ///|
 test "RRuleTest.testWeeklyByEasterPos" {
   assert_eq(
-    @rrule.Rrule::new(
-      Weekly,
-      count=3,
-      byeaster=[1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Weekly, count=3, byeaster=[1], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 4, 13, h=9), dt(1999, 4, 5, h=9), dt(2000, 4, 24, h=9)],
   )
 }
@@ -1320,12 +1220,7 @@ test "RRuleTest.testWeeklyByEasterPos" {
 ///|
 test "RRuleTest.testWeeklyByEasterNeg" {
   assert_eq(
-    @rrule.Rrule::new(
-      Weekly,
-      count=3,
-      byeaster=[-1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Weekly, count=3, byeaster=[-1], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 4, 11, h=9), dt(1999, 4, 3, h=9), dt(2000, 4, 22, h=9)],
   )
 }
@@ -1333,12 +1228,7 @@ test "RRuleTest.testWeeklyByEasterNeg" {
 ///|
 test "RRuleTest.testWeeklyByHour" {
   assert_eq(
-    @rrule.Rrule::new(
-      Weekly,
-      count=3,
-      byhour=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Weekly, count=3, byhour=[6, 18], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=18), dt(1997, 9, 9, h=6), dt(1997, 9, 9, h=18)],
   )
 }
@@ -1346,12 +1236,7 @@ test "RRuleTest.testWeeklyByHour" {
 ///|
 test "RRuleTest.testWeeklyByMinute" {
   assert_eq(
-    @rrule.Rrule::new(
-      Weekly,
-      count=3,
-      byminute=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Weekly, count=3, byminute=[6, 18], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [
       dt(1997, 9, 2, h=9, mi=6),
       dt(1997, 9, 2, h=9, mi=18),
@@ -1363,12 +1248,7 @@ test "RRuleTest.testWeeklyByMinute" {
 ///|
 test "RRuleTest.testWeeklyBySecond" {
   assert_eq(
-    @rrule.Rrule::new(
-      Weekly,
-      count=3,
-      bysecond=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Weekly, count=3, bysecond=[6, 18], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [
       dt(1997, 9, 2, h=9, s=6),
       dt(1997, 9, 2, h=9, s=18),
@@ -1380,7 +1260,7 @@ test "RRuleTest.testWeeklyBySecond" {
 ///|
 test "RRuleTest.testWeeklyByHourAndMinute" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       byhour=[6, 18],
@@ -1398,7 +1278,7 @@ test "RRuleTest.testWeeklyByHourAndMinute" {
 ///|
 test "RRuleTest.testWeeklyByHourAndSecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       byhour=[6, 18],
@@ -1416,7 +1296,7 @@ test "RRuleTest.testWeeklyByHourAndSecond" {
 ///|
 test "RRuleTest.testWeeklyByMinuteAndSecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       byminute=[6, 18],
@@ -1434,7 +1314,7 @@ test "RRuleTest.testWeeklyByMinuteAndSecond" {
 ///|
 test "RRuleTest.testWeeklyByHourAndMinuteAndSecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       byhour=[6, 18],
@@ -1453,7 +1333,7 @@ test "RRuleTest.testWeeklyByHourAndMinuteAndSecond" {
 ///|
 test "RRuleTest.testWeeklyBySetPos" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       byweekday=[@rrule.tu, @rrule.th],
@@ -1468,7 +1348,7 @@ test "RRuleTest.testWeeklyBySetPos" {
 ///|
 test "RRuleTest.testDaily" {
   assert_eq(
-    @rrule.Rrule::new(Daily, count=3, dtstart=dt(1997, 9, 2, h=9)).to_array(),
+    @rrule.Rrule(Daily, count=3, dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=9), dt(1997, 9, 3, h=9), dt(1997, 9, 4, h=9)],
   )
 }
@@ -1476,7 +1356,7 @@ test "RRuleTest.testDaily" {
 ///|
 test "RRuleTest.testDailyInterval" {
   assert_eq(
-    @rrule.Rrule::new(Daily, count=3, interval=2, dtstart=dt(1997, 9, 2, h=9)).to_array(),
+    @rrule.Rrule(Daily, count=3, interval=2, dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=9), dt(1997, 9, 4, h=9), dt(1997, 9, 6, h=9)],
   )
 }
@@ -1484,7 +1364,7 @@ test "RRuleTest.testDailyInterval" {
 ///|
 test "RRuleTest.testDailyIntervalLarge" {
   assert_eq(
-    @rrule.Rrule::new(Daily, count=3, interval=92, dtstart=dt(1997, 9, 2, h=9)).to_array(),
+    @rrule.Rrule(Daily, count=3, interval=92, dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=9), dt(1997, 12, 3, h=9), dt(1998, 3, 5, h=9)],
   )
 }
@@ -1492,12 +1372,7 @@ test "RRuleTest.testDailyIntervalLarge" {
 ///|
 test "RRuleTest.testDailyByMonth" {
   assert_eq(
-    @rrule.Rrule::new(
-      Daily,
-      count=3,
-      bymonth=[1, 3],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Daily, count=3, bymonth=[1, 3], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 1, 1, h=9), dt(1998, 1, 2, h=9), dt(1998, 1, 3, h=9)],
   )
 }
@@ -1505,12 +1380,7 @@ test "RRuleTest.testDailyByMonth" {
 ///|
 test "RRuleTest.testDailyByMonthDay" {
   assert_eq(
-    @rrule.Rrule::new(
-      Daily,
-      count=3,
-      bymonthday=[1, 3],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Daily, count=3, bymonthday=[1, 3], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 3, h=9), dt(1997, 10, 1, h=9), dt(1997, 10, 3, h=9)],
   )
 }
@@ -1518,7 +1388,7 @@ test "RRuleTest.testDailyByMonthDay" {
 ///|
 test "RRuleTest.testDailyByMonthAndMonthDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       bymonth=[1, 3],
@@ -1532,7 +1402,7 @@ test "RRuleTest.testDailyByMonthAndMonthDay" {
 ///|
 test "RRuleTest.testDailyByWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       byweekday=[@rrule.tu, @rrule.th],
@@ -1545,7 +1415,7 @@ test "RRuleTest.testDailyByWeekDay" {
 ///|
 test "RRuleTest.testDailyByNWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       byweekday=[@rrule.nth(@rrule.tu, 1), @rrule.nth(@rrule.th, -1)],
@@ -1558,7 +1428,7 @@ test "RRuleTest.testDailyByNWeekDay" {
 ///|
 test "RRuleTest.testDailyByMonthAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       bymonth=[1, 3],
@@ -1572,7 +1442,7 @@ test "RRuleTest.testDailyByMonthAndWeekDay" {
 ///|
 test "RRuleTest.testDailyByMonthAndNWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       bymonth=[1, 3],
@@ -1586,7 +1456,7 @@ test "RRuleTest.testDailyByMonthAndNWeekDay" {
 ///|
 test "RRuleTest.testDailyByMonthDayAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       bymonthday=[1, 3],
@@ -1600,7 +1470,7 @@ test "RRuleTest.testDailyByMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testDailyByMonthAndMonthDayAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       bymonth=[1, 3],
@@ -1615,7 +1485,7 @@ test "RRuleTest.testDailyByMonthAndMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testDailyByYearDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=4,
       byyearday=[1, 100, 200, 365],
@@ -1633,7 +1503,7 @@ test "RRuleTest.testDailyByYearDay" {
 ///|
 test "RRuleTest.testDailyByYearDayNeg" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=4,
       byyearday=[-365, -266, -166, -1],
@@ -1651,7 +1521,7 @@ test "RRuleTest.testDailyByYearDayNeg" {
 ///|
 test "RRuleTest.testDailyByMonthAndYearDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=4,
       bymonth=[1, 7],
@@ -1670,7 +1540,7 @@ test "RRuleTest.testDailyByMonthAndYearDay" {
 ///|
 test "RRuleTest.testDailyByMonthAndYearDayNeg" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=4,
       bymonth=[1, 7],
@@ -1689,12 +1559,7 @@ test "RRuleTest.testDailyByMonthAndYearDayNeg" {
 ///|
 test "RRuleTest.testDailyByWeekNo" {
   assert_eq(
-    @rrule.Rrule::new(
-      Daily,
-      count=3,
-      byweekno=[20],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Daily, count=3, byweekno=[20], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 5, 11, h=9), dt(1998, 5, 12, h=9), dt(1998, 5, 13, h=9)],
   )
 }
@@ -1702,7 +1567,7 @@ test "RRuleTest.testDailyByWeekNo" {
 ///|
 test "RRuleTest.testDailyByWeekNoAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       byweekno=[1],
@@ -1716,7 +1581,7 @@ test "RRuleTest.testDailyByWeekNoAndWeekDay" {
 ///|
 test "RRuleTest.testDailyByWeekNoAndWeekDayLarge" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       byweekno=[52],
@@ -1730,7 +1595,7 @@ test "RRuleTest.testDailyByWeekNoAndWeekDayLarge" {
 ///|
 test "RRuleTest.testDailyByWeekNoAndWeekDayLast" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       byweekno=[-1],
@@ -1744,7 +1609,7 @@ test "RRuleTest.testDailyByWeekNoAndWeekDayLast" {
 ///|
 test "RRuleTest.testDailyByWeekNoAndWeekDay53" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       byweekno=[53],
@@ -1758,7 +1623,7 @@ test "RRuleTest.testDailyByWeekNoAndWeekDay53" {
 ///|
 test "RRuleTest.testDailyByEaster" {
   assert_eq(
-    @rrule.Rrule::new(Daily, count=3, byeaster=[0], dtstart=dt(1997, 9, 2, h=9)).to_array(),
+    @rrule.Rrule(Daily, count=3, byeaster=[0], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 4, 12, h=9), dt(1999, 4, 4, h=9), dt(2000, 4, 23, h=9)],
   )
 }
@@ -1766,7 +1631,7 @@ test "RRuleTest.testDailyByEaster" {
 ///|
 test "RRuleTest.testDailyByEasterPos" {
   assert_eq(
-    @rrule.Rrule::new(Daily, count=3, byeaster=[1], dtstart=dt(1997, 9, 2, h=9)).to_array(),
+    @rrule.Rrule(Daily, count=3, byeaster=[1], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 4, 13, h=9), dt(1999, 4, 5, h=9), dt(2000, 4, 24, h=9)],
   )
 }
@@ -1774,12 +1639,7 @@ test "RRuleTest.testDailyByEasterPos" {
 ///|
 test "RRuleTest.testDailyByEasterNeg" {
   assert_eq(
-    @rrule.Rrule::new(
-      Daily,
-      count=3,
-      byeaster=[-1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Daily, count=3, byeaster=[-1], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 4, 11, h=9), dt(1999, 4, 3, h=9), dt(2000, 4, 22, h=9)],
   )
 }
@@ -1787,12 +1647,7 @@ test "RRuleTest.testDailyByEasterNeg" {
 ///|
 test "RRuleTest.testDailyByHour" {
   assert_eq(
-    @rrule.Rrule::new(
-      Daily,
-      count=3,
-      byhour=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Daily, count=3, byhour=[6, 18], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=18), dt(1997, 9, 3, h=6), dt(1997, 9, 3, h=18)],
   )
 }
@@ -1800,12 +1655,7 @@ test "RRuleTest.testDailyByHour" {
 ///|
 test "RRuleTest.testDailyByMinute" {
   assert_eq(
-    @rrule.Rrule::new(
-      Daily,
-      count=3,
-      byminute=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Daily, count=3, byminute=[6, 18], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [
       dt(1997, 9, 2, h=9, mi=6),
       dt(1997, 9, 2, h=9, mi=18),
@@ -1817,12 +1667,7 @@ test "RRuleTest.testDailyByMinute" {
 ///|
 test "RRuleTest.testDailyBySecond" {
   assert_eq(
-    @rrule.Rrule::new(
-      Daily,
-      count=3,
-      bysecond=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Daily, count=3, bysecond=[6, 18], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [
       dt(1997, 9, 2, h=9, s=6),
       dt(1997, 9, 2, h=9, s=18),
@@ -1834,7 +1679,7 @@ test "RRuleTest.testDailyBySecond" {
 ///|
 test "RRuleTest.testDailyByHourAndMinute" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       byhour=[6, 18],
@@ -1852,7 +1697,7 @@ test "RRuleTest.testDailyByHourAndMinute" {
 ///|
 test "RRuleTest.testDailyByHourAndSecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       byhour=[6, 18],
@@ -1870,7 +1715,7 @@ test "RRuleTest.testDailyByHourAndSecond" {
 ///|
 test "RRuleTest.testDailyByMinuteAndSecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       byminute=[6, 18],
@@ -1888,7 +1733,7 @@ test "RRuleTest.testDailyByMinuteAndSecond" {
 ///|
 test "RRuleTest.testDailyByHourAndMinuteAndSecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       byhour=[6, 18],
@@ -1907,7 +1752,7 @@ test "RRuleTest.testDailyByHourAndMinuteAndSecond" {
 ///|
 test "RRuleTest.testDailyBySetPos" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Daily,
       count=3,
       byhour=[6, 18],
@@ -1926,7 +1771,7 @@ test "RRuleTest.testDailyBySetPos" {
 ///|
 test "RRuleTest.testHourly" {
   assert_eq(
-    @rrule.Rrule::new(Hourly, count=3, dtstart=dt(1997, 9, 2, h=9)).to_array(),
+    @rrule.Rrule(Hourly, count=3, dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=9), dt(1997, 9, 2, h=10), dt(1997, 9, 2, h=11)],
   )
 }
@@ -1934,7 +1779,7 @@ test "RRuleTest.testHourly" {
 ///|
 test "RRuleTest.testHourlyInterval" {
   assert_eq(
-    @rrule.Rrule::new(Hourly, count=3, interval=2, dtstart=dt(1997, 9, 2, h=9)).to_array(),
+    @rrule.Rrule(Hourly, count=3, interval=2, dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=9), dt(1997, 9, 2, h=11), dt(1997, 9, 2, h=13)],
   )
 }
@@ -1942,12 +1787,7 @@ test "RRuleTest.testHourlyInterval" {
 ///|
 test "RRuleTest.testHourlyIntervalLarge" {
   assert_eq(
-    @rrule.Rrule::new(
-      Hourly,
-      count=3,
-      interval=769,
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Hourly, count=3, interval=769, dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=9), dt(1997, 10, 4, h=10), dt(1997, 11, 5, h=11)],
   )
 }
@@ -1955,12 +1795,7 @@ test "RRuleTest.testHourlyIntervalLarge" {
 ///|
 test "RRuleTest.testHourlyByMonth" {
   assert_eq(
-    @rrule.Rrule::new(
-      Hourly,
-      count=3,
-      bymonth=[1, 3],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Hourly, count=3, bymonth=[1, 3], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 1, 1), dt(1998, 1, 1, h=1), dt(1998, 1, 1, h=2)],
   )
 }
@@ -1968,7 +1803,7 @@ test "RRuleTest.testHourlyByMonth" {
 ///|
 test "RRuleTest.testHourlyByMonthDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       bymonthday=[1, 3],
@@ -1981,7 +1816,7 @@ test "RRuleTest.testHourlyByMonthDay" {
 ///|
 test "RRuleTest.testHourlyByMonthAndMonthDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       bymonth=[1, 3],
@@ -1995,7 +1830,7 @@ test "RRuleTest.testHourlyByMonthAndMonthDay" {
 ///|
 test "RRuleTest.testHourlyByWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       byweekday=[@rrule.tu, @rrule.th],
@@ -2008,7 +1843,7 @@ test "RRuleTest.testHourlyByWeekDay" {
 ///|
 test "RRuleTest.testHourlyByNWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       byweekday=[@rrule.nth(@rrule.tu, 1), @rrule.nth(@rrule.th, -1)],
@@ -2021,7 +1856,7 @@ test "RRuleTest.testHourlyByNWeekDay" {
 ///|
 test "RRuleTest.testHourlyByMonthAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       bymonth=[1, 3],
@@ -2035,7 +1870,7 @@ test "RRuleTest.testHourlyByMonthAndWeekDay" {
 ///|
 test "RRuleTest.testHourlyByMonthAndNWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       bymonth=[1, 3],
@@ -2049,7 +1884,7 @@ test "RRuleTest.testHourlyByMonthAndNWeekDay" {
 ///|
 test "RRuleTest.testHourlyByMonthDayAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       bymonthday=[1, 3],
@@ -2063,7 +1898,7 @@ test "RRuleTest.testHourlyByMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testHourlyByMonthAndMonthDayAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       bymonth=[1, 3],
@@ -2078,7 +1913,7 @@ test "RRuleTest.testHourlyByMonthAndMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testHourlyByYearDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=4,
       byyearday=[1, 100, 200, 365],
@@ -2096,7 +1931,7 @@ test "RRuleTest.testHourlyByYearDay" {
 ///|
 test "RRuleTest.testHourlyByYearDayNeg" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=4,
       byyearday=[-365, -266, -166, -1],
@@ -2114,7 +1949,7 @@ test "RRuleTest.testHourlyByYearDayNeg" {
 ///|
 test "RRuleTest.testHourlyByMonthAndYearDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=4,
       bymonth=[4, 7],
@@ -2133,7 +1968,7 @@ test "RRuleTest.testHourlyByMonthAndYearDay" {
 ///|
 test "RRuleTest.testHourlyByMonthAndYearDayNeg" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=4,
       bymonth=[4, 7],
@@ -2152,12 +1987,7 @@ test "RRuleTest.testHourlyByMonthAndYearDayNeg" {
 ///|
 test "RRuleTest.testHourlyByWeekNo" {
   assert_eq(
-    @rrule.Rrule::new(
-      Hourly,
-      count=3,
-      byweekno=[20],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Hourly, count=3, byweekno=[20], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 5, 11), dt(1998, 5, 11, h=1), dt(1998, 5, 11, h=2)],
   )
 }
@@ -2165,7 +1995,7 @@ test "RRuleTest.testHourlyByWeekNo" {
 ///|
 test "RRuleTest.testHourlyByWeekNoAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       byweekno=[1],
@@ -2179,7 +2009,7 @@ test "RRuleTest.testHourlyByWeekNoAndWeekDay" {
 ///|
 test "RRuleTest.testHourlyByWeekNoAndWeekDayLarge" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       byweekno=[52],
@@ -2193,7 +2023,7 @@ test "RRuleTest.testHourlyByWeekNoAndWeekDayLarge" {
 ///|
 test "RRuleTest.testHourlyByWeekNoAndWeekDayLast" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       byweekno=[-1],
@@ -2207,7 +2037,7 @@ test "RRuleTest.testHourlyByWeekNoAndWeekDayLast" {
 ///|
 test "RRuleTest.testHourlyByWeekNoAndWeekDay53" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       byweekno=[53],
@@ -2221,12 +2051,7 @@ test "RRuleTest.testHourlyByWeekNoAndWeekDay53" {
 ///|
 test "RRuleTest.testHourlyByEaster" {
   assert_eq(
-    @rrule.Rrule::new(
-      Hourly,
-      count=3,
-      byeaster=[0],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Hourly, count=3, byeaster=[0], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 4, 12), dt(1998, 4, 12, h=1), dt(1998, 4, 12, h=2)],
   )
 }
@@ -2234,12 +2059,7 @@ test "RRuleTest.testHourlyByEaster" {
 ///|
 test "RRuleTest.testHourlyByEasterPos" {
   assert_eq(
-    @rrule.Rrule::new(
-      Hourly,
-      count=3,
-      byeaster=[1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Hourly, count=3, byeaster=[1], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 4, 13), dt(1998, 4, 13, h=1), dt(1998, 4, 13, h=2)],
   )
 }
@@ -2247,12 +2067,7 @@ test "RRuleTest.testHourlyByEasterPos" {
 ///|
 test "RRuleTest.testHourlyByEasterNeg" {
   assert_eq(
-    @rrule.Rrule::new(
-      Hourly,
-      count=3,
-      byeaster=[-1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Hourly, count=3, byeaster=[-1], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 4, 11), dt(1998, 4, 11, h=1), dt(1998, 4, 11, h=2)],
   )
 }
@@ -2260,12 +2075,7 @@ test "RRuleTest.testHourlyByEasterNeg" {
 ///|
 test "RRuleTest.testHourlyByHour" {
   assert_eq(
-    @rrule.Rrule::new(
-      Hourly,
-      count=3,
-      byhour=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Hourly, count=3, byhour=[6, 18], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=18), dt(1997, 9, 3, h=6), dt(1997, 9, 3, h=18)],
   )
 }
@@ -2273,12 +2083,7 @@ test "RRuleTest.testHourlyByHour" {
 ///|
 test "RRuleTest.testHourlyByMinute" {
   assert_eq(
-    @rrule.Rrule::new(
-      Hourly,
-      count=3,
-      byminute=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Hourly, count=3, byminute=[6, 18], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [
       dt(1997, 9, 2, h=9, mi=6),
       dt(1997, 9, 2, h=9, mi=18),
@@ -2290,12 +2095,7 @@ test "RRuleTest.testHourlyByMinute" {
 ///|
 test "RRuleTest.testHourlyBySecond" {
   assert_eq(
-    @rrule.Rrule::new(
-      Hourly,
-      count=3,
-      bysecond=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Hourly, count=3, bysecond=[6, 18], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [
       dt(1997, 9, 2, h=9, s=6),
       dt(1997, 9, 2, h=9, s=18),
@@ -2307,7 +2107,7 @@ test "RRuleTest.testHourlyBySecond" {
 ///|
 test "RRuleTest.testHourlyByHourAndMinute" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       byhour=[6, 18],
@@ -2325,7 +2125,7 @@ test "RRuleTest.testHourlyByHourAndMinute" {
 ///|
 test "RRuleTest.testHourlyByHourAndSecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       byhour=[6, 18],
@@ -2343,7 +2143,7 @@ test "RRuleTest.testHourlyByHourAndSecond" {
 ///|
 test "RRuleTest.testHourlyByMinuteAndSecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       byminute=[6, 18],
@@ -2361,7 +2161,7 @@ test "RRuleTest.testHourlyByMinuteAndSecond" {
 ///|
 test "RRuleTest.testHourlyByHourAndMinuteAndSecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       byhour=[6, 18],
@@ -2380,7 +2180,7 @@ test "RRuleTest.testHourlyByHourAndMinuteAndSecond" {
 ///|
 test "RRuleTest.testHourlyBySetPos" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Hourly,
       count=3,
       byminute=[15, 45],
@@ -2399,7 +2199,7 @@ test "RRuleTest.testHourlyBySetPos" {
 ///|
 test "RRuleTest.testMinutely" {
   assert_eq(
-    @rrule.Rrule::new(Minutely, count=3, dtstart=dt(1997, 9, 2, h=9)).to_array(),
+    @rrule.Rrule(Minutely, count=3, dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=9), dt(1997, 9, 2, h=9, mi=1), dt(1997, 9, 2, h=9, mi=2)],
   )
 }
@@ -2407,12 +2207,7 @@ test "RRuleTest.testMinutely" {
 ///|
 test "RRuleTest.testMinutelyInterval" {
   assert_eq(
-    @rrule.Rrule::new(
-      Minutely,
-      count=3,
-      interval=2,
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Minutely, count=3, interval=2, dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=9), dt(1997, 9, 2, h=9, mi=2), dt(1997, 9, 2, h=9, mi=4)],
   )
 }
@@ -2420,12 +2215,7 @@ test "RRuleTest.testMinutelyInterval" {
 ///|
 test "RRuleTest.testMinutelyIntervalLarge" {
   assert_eq(
-    @rrule.Rrule::new(
-      Minutely,
-      count=3,
-      interval=1501,
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Minutely, count=3, interval=1501, dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [
       dt(1997, 9, 2, h=9),
       dt(1997, 9, 3, h=10, mi=1),
@@ -2437,12 +2227,7 @@ test "RRuleTest.testMinutelyIntervalLarge" {
 ///|
 test "RRuleTest.testMinutelyByMonth" {
   assert_eq(
-    @rrule.Rrule::new(
-      Minutely,
-      count=3,
-      bymonth=[1, 3],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Minutely, count=3, bymonth=[1, 3], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 1, 1), dt(1998, 1, 1, mi=1), dt(1998, 1, 1, mi=2)],
   )
 }
@@ -2450,7 +2235,7 @@ test "RRuleTest.testMinutelyByMonth" {
 ///|
 test "RRuleTest.testMinutelyByMonthDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       bymonthday=[1, 3],
@@ -2463,7 +2248,7 @@ test "RRuleTest.testMinutelyByMonthDay" {
 ///|
 test "RRuleTest.testMinutelyByMonthAndMonthDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       bymonth=[1, 3],
@@ -2477,7 +2262,7 @@ test "RRuleTest.testMinutelyByMonthAndMonthDay" {
 ///|
 test "RRuleTest.testMinutelyByWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       byweekday=[@rrule.tu, @rrule.th],
@@ -2490,7 +2275,7 @@ test "RRuleTest.testMinutelyByWeekDay" {
 ///|
 test "RRuleTest.testMinutelyByNWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       byweekday=[@rrule.nth(@rrule.tu, 1), @rrule.nth(@rrule.th, -1)],
@@ -2503,7 +2288,7 @@ test "RRuleTest.testMinutelyByNWeekDay" {
 ///|
 test "RRuleTest.testMinutelyByMonthAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       bymonth=[1, 3],
@@ -2517,7 +2302,7 @@ test "RRuleTest.testMinutelyByMonthAndWeekDay" {
 ///|
 test "RRuleTest.testMinutelyByMonthAndNWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       bymonth=[1, 3],
@@ -2531,7 +2316,7 @@ test "RRuleTest.testMinutelyByMonthAndNWeekDay" {
 ///|
 test "RRuleTest.testMinutelyByMonthDayAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       bymonthday=[1, 3],
@@ -2545,7 +2330,7 @@ test "RRuleTest.testMinutelyByMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testMinutelyByMonthAndMonthDayAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       bymonth=[1, 3],
@@ -2560,7 +2345,7 @@ test "RRuleTest.testMinutelyByMonthAndMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testMinutelyByYearDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=4,
       byyearday=[1, 100, 200, 365],
@@ -2578,7 +2363,7 @@ test "RRuleTest.testMinutelyByYearDay" {
 ///|
 test "RRuleTest.testMinutelyByYearDayNeg" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=4,
       byyearday=[-365, -266, -166, -1],
@@ -2596,7 +2381,7 @@ test "RRuleTest.testMinutelyByYearDayNeg" {
 ///|
 test "RRuleTest.testMinutelyByMonthAndYearDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=4,
       bymonth=[4, 7],
@@ -2615,7 +2400,7 @@ test "RRuleTest.testMinutelyByMonthAndYearDay" {
 ///|
 test "RRuleTest.testMinutelyByMonthAndYearDayNeg" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=4,
       bymonth=[4, 7],
@@ -2634,12 +2419,7 @@ test "RRuleTest.testMinutelyByMonthAndYearDayNeg" {
 ///|
 test "RRuleTest.testMinutelyByWeekNo" {
   assert_eq(
-    @rrule.Rrule::new(
-      Minutely,
-      count=3,
-      byweekno=[20],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Minutely, count=3, byweekno=[20], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 5, 11), dt(1998, 5, 11, mi=1), dt(1998, 5, 11, mi=2)],
   )
 }
@@ -2647,7 +2427,7 @@ test "RRuleTest.testMinutelyByWeekNo" {
 ///|
 test "RRuleTest.testMinutelyByWeekNoAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       byweekno=[1],
@@ -2661,7 +2441,7 @@ test "RRuleTest.testMinutelyByWeekNoAndWeekDay" {
 ///|
 test "RRuleTest.testMinutelyByWeekNoAndWeekDayLarge" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       byweekno=[52],
@@ -2675,7 +2455,7 @@ test "RRuleTest.testMinutelyByWeekNoAndWeekDayLarge" {
 ///|
 test "RRuleTest.testMinutelyByWeekNoAndWeekDayLast" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       byweekno=[-1],
@@ -2689,7 +2469,7 @@ test "RRuleTest.testMinutelyByWeekNoAndWeekDayLast" {
 ///|
 test "RRuleTest.testMinutelyByWeekNoAndWeekDay53" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       byweekno=[53],
@@ -2703,12 +2483,7 @@ test "RRuleTest.testMinutelyByWeekNoAndWeekDay53" {
 ///|
 test "RRuleTest.testMinutelyByEaster" {
   assert_eq(
-    @rrule.Rrule::new(
-      Minutely,
-      count=3,
-      byeaster=[0],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Minutely, count=3, byeaster=[0], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 4, 12), dt(1998, 4, 12, mi=1), dt(1998, 4, 12, mi=2)],
   )
 }
@@ -2716,12 +2491,7 @@ test "RRuleTest.testMinutelyByEaster" {
 ///|
 test "RRuleTest.testMinutelyByEasterPos" {
   assert_eq(
-    @rrule.Rrule::new(
-      Minutely,
-      count=3,
-      byeaster=[1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Minutely, count=3, byeaster=[1], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 4, 13), dt(1998, 4, 13, mi=1), dt(1998, 4, 13, mi=2)],
   )
 }
@@ -2729,12 +2499,7 @@ test "RRuleTest.testMinutelyByEasterPos" {
 ///|
 test "RRuleTest.testMinutelyByEasterNeg" {
   assert_eq(
-    @rrule.Rrule::new(
-      Minutely,
-      count=3,
-      byeaster=[-1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Minutely, count=3, byeaster=[-1], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 4, 11), dt(1998, 4, 11, mi=1), dt(1998, 4, 11, mi=2)],
   )
 }
@@ -2742,12 +2507,7 @@ test "RRuleTest.testMinutelyByEasterNeg" {
 ///|
 test "RRuleTest.testMinutelyByHour" {
   assert_eq(
-    @rrule.Rrule::new(
-      Minutely,
-      count=3,
-      byhour=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Minutely, count=3, byhour=[6, 18], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [
       dt(1997, 9, 2, h=18),
       dt(1997, 9, 2, h=18, mi=1),
@@ -2759,7 +2519,7 @@ test "RRuleTest.testMinutelyByHour" {
 ///|
 test "RRuleTest.testMinutelyByMinute" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       byminute=[6, 18],
@@ -2776,7 +2536,7 @@ test "RRuleTest.testMinutelyByMinute" {
 ///|
 test "RRuleTest.testMinutelyBySecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       bysecond=[6, 18],
@@ -2793,7 +2553,7 @@ test "RRuleTest.testMinutelyBySecond" {
 ///|
 test "RRuleTest.testMinutelyByHourAndMinute" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       byhour=[6, 18],
@@ -2811,7 +2571,7 @@ test "RRuleTest.testMinutelyByHourAndMinute" {
 ///|
 test "RRuleTest.testMinutelyByHourAndSecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       byhour=[6, 18],
@@ -2829,7 +2589,7 @@ test "RRuleTest.testMinutelyByHourAndSecond" {
 ///|
 test "RRuleTest.testMinutelyByMinuteAndSecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       byminute=[6, 18],
@@ -2847,7 +2607,7 @@ test "RRuleTest.testMinutelyByMinuteAndSecond" {
 ///|
 test "RRuleTest.testMinutelyByHourAndMinuteAndSecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       byhour=[6, 18],
@@ -2866,7 +2626,7 @@ test "RRuleTest.testMinutelyByHourAndMinuteAndSecond" {
 ///|
 test "RRuleTest.testMinutelyBySetPos" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Minutely,
       count=3,
       bysecond=[15, 30, 45],
@@ -2884,7 +2644,7 @@ test "RRuleTest.testMinutelyBySetPos" {
 ///|
 test "RRuleTest.testSecondly" {
   assert_eq(
-    @rrule.Rrule::new(Secondly, count=3, dtstart=dt(1997, 9, 2, h=9)).to_array(),
+    @rrule.Rrule(Secondly, count=3, dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=9), dt(1997, 9, 2, h=9, s=1), dt(1997, 9, 2, h=9, s=2)],
   )
 }
@@ -2892,12 +2652,7 @@ test "RRuleTest.testSecondly" {
 ///|
 test "RRuleTest.testSecondlyInterval" {
   assert_eq(
-    @rrule.Rrule::new(
-      Secondly,
-      count=3,
-      interval=2,
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Secondly, count=3, interval=2, dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=9), dt(1997, 9, 2, h=9, s=2), dt(1997, 9, 2, h=9, s=4)],
   )
 }
@@ -2905,12 +2660,7 @@ test "RRuleTest.testSecondlyInterval" {
 ///|
 test "RRuleTest.testSecondlyIntervalLarge" {
   assert_eq(
-    @rrule.Rrule::new(
-      Secondly,
-      count=3,
-      interval=90061,
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Secondly, count=3, interval=90061, dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [
       dt(1997, 9, 2, h=9),
       dt(1997, 9, 3, h=10, mi=1, s=1),
@@ -2922,12 +2672,7 @@ test "RRuleTest.testSecondlyIntervalLarge" {
 ///|
 test "RRuleTest.testSecondlyByMonth" {
   assert_eq(
-    @rrule.Rrule::new(
-      Secondly,
-      count=3,
-      bymonth=[1, 3],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Secondly, count=3, bymonth=[1, 3], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 1, 1), dt(1998, 1, 1, s=1), dt(1998, 1, 1, s=2)],
   )
 }
@@ -2935,7 +2680,7 @@ test "RRuleTest.testSecondlyByMonth" {
 ///|
 test "RRuleTest.testSecondlyByMonthDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       bymonthday=[1, 3],
@@ -2948,7 +2693,7 @@ test "RRuleTest.testSecondlyByMonthDay" {
 ///|
 test "RRuleTest.testSecondlyByMonthAndMonthDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       bymonth=[1, 3],
@@ -2962,7 +2707,7 @@ test "RRuleTest.testSecondlyByMonthAndMonthDay" {
 ///|
 test "RRuleTest.testSecondlyByWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       byweekday=[@rrule.tu, @rrule.th],
@@ -2975,7 +2720,7 @@ test "RRuleTest.testSecondlyByWeekDay" {
 ///|
 test "RRuleTest.testSecondlyByNWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       byweekday=[@rrule.nth(@rrule.tu, 1), @rrule.nth(@rrule.th, -1)],
@@ -2988,7 +2733,7 @@ test "RRuleTest.testSecondlyByNWeekDay" {
 ///|
 test "RRuleTest.testSecondlyByMonthAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       bymonth=[1, 3],
@@ -3002,7 +2747,7 @@ test "RRuleTest.testSecondlyByMonthAndWeekDay" {
 ///|
 test "RRuleTest.testSecondlyByMonthAndNWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       bymonth=[1, 3],
@@ -3016,7 +2761,7 @@ test "RRuleTest.testSecondlyByMonthAndNWeekDay" {
 ///|
 test "RRuleTest.testSecondlyByMonthDayAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       bymonthday=[1, 3],
@@ -3030,7 +2775,7 @@ test "RRuleTest.testSecondlyByMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testSecondlyByMonthAndMonthDayAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       bymonth=[1, 3],
@@ -3045,7 +2790,7 @@ test "RRuleTest.testSecondlyByMonthAndMonthDayAndWeekDay" {
 ///|
 test "RRuleTest.testSecondlyByYearDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=4,
       byyearday=[1, 100, 200, 365],
@@ -3063,7 +2808,7 @@ test "RRuleTest.testSecondlyByYearDay" {
 ///|
 test "RRuleTest.testSecondlyByYearDayNeg" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=4,
       byyearday=[-365, -266, -166, -1],
@@ -3081,7 +2826,7 @@ test "RRuleTest.testSecondlyByYearDayNeg" {
 ///|
 test "RRuleTest.testSecondlyByMonthAndYearDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=4,
       bymonth=[4, 7],
@@ -3100,7 +2845,7 @@ test "RRuleTest.testSecondlyByMonthAndYearDay" {
 ///|
 test "RRuleTest.testSecondlyByMonthAndYearDayNeg" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=4,
       bymonth=[4, 7],
@@ -3119,12 +2864,7 @@ test "RRuleTest.testSecondlyByMonthAndYearDayNeg" {
 ///|
 test "RRuleTest.testSecondlyByWeekNo" {
   assert_eq(
-    @rrule.Rrule::new(
-      Secondly,
-      count=3,
-      byweekno=[20],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Secondly, count=3, byweekno=[20], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 5, 11), dt(1998, 5, 11, s=1), dt(1998, 5, 11, s=2)],
   )
 }
@@ -3132,7 +2872,7 @@ test "RRuleTest.testSecondlyByWeekNo" {
 ///|
 test "RRuleTest.testSecondlyByWeekNoAndWeekDay" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       byweekno=[1],
@@ -3146,7 +2886,7 @@ test "RRuleTest.testSecondlyByWeekNoAndWeekDay" {
 ///|
 test "RRuleTest.testSecondlyByWeekNoAndWeekDayLarge" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       byweekno=[52],
@@ -3160,7 +2900,7 @@ test "RRuleTest.testSecondlyByWeekNoAndWeekDayLarge" {
 ///|
 test "RRuleTest.testSecondlyByWeekNoAndWeekDayLast" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       byweekno=[-1],
@@ -3174,7 +2914,7 @@ test "RRuleTest.testSecondlyByWeekNoAndWeekDayLast" {
 ///|
 test "RRuleTest.testSecondlyByWeekNoAndWeekDay53" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       byweekno=[53],
@@ -3188,12 +2928,7 @@ test "RRuleTest.testSecondlyByWeekNoAndWeekDay53" {
 ///|
 test "RRuleTest.testSecondlyByEaster" {
   assert_eq(
-    @rrule.Rrule::new(
-      Secondly,
-      count=3,
-      byeaster=[0],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Secondly, count=3, byeaster=[0], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 4, 12), dt(1998, 4, 12, s=1), dt(1998, 4, 12, s=2)],
   )
 }
@@ -3201,12 +2936,7 @@ test "RRuleTest.testSecondlyByEaster" {
 ///|
 test "RRuleTest.testSecondlyByEasterPos" {
   assert_eq(
-    @rrule.Rrule::new(
-      Secondly,
-      count=3,
-      byeaster=[1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Secondly, count=3, byeaster=[1], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 4, 13), dt(1998, 4, 13, s=1), dt(1998, 4, 13, s=2)],
   )
 }
@@ -3214,12 +2944,7 @@ test "RRuleTest.testSecondlyByEasterPos" {
 ///|
 test "RRuleTest.testSecondlyByEasterNeg" {
   assert_eq(
-    @rrule.Rrule::new(
-      Secondly,
-      count=3,
-      byeaster=[-1],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Secondly, count=3, byeaster=[-1], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1998, 4, 11), dt(1998, 4, 11, s=1), dt(1998, 4, 11, s=2)],
   )
 }
@@ -3227,12 +2952,7 @@ test "RRuleTest.testSecondlyByEasterNeg" {
 ///|
 test "RRuleTest.testSecondlyByHour" {
   assert_eq(
-    @rrule.Rrule::new(
-      Secondly,
-      count=3,
-      byhour=[6, 18],
-      dtstart=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Secondly, count=3, byhour=[6, 18], dtstart=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=18), dt(1997, 9, 2, h=18, s=1), dt(1997, 9, 2, h=18, s=2)],
   )
 }
@@ -3240,7 +2960,7 @@ test "RRuleTest.testSecondlyByHour" {
 ///|
 test "RRuleTest.testSecondlyByMinute" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       byminute=[6, 18],
@@ -3257,7 +2977,7 @@ test "RRuleTest.testSecondlyByMinute" {
 ///|
 test "RRuleTest.testSecondlyBySecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       bysecond=[6, 18],
@@ -3274,7 +2994,7 @@ test "RRuleTest.testSecondlyBySecond" {
 ///|
 test "RRuleTest.testSecondlyByHourAndMinute" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       byhour=[6, 18],
@@ -3292,7 +3012,7 @@ test "RRuleTest.testSecondlyByHourAndMinute" {
 ///|
 test "RRuleTest.testSecondlyByHourAndSecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       byhour=[6, 18],
@@ -3310,7 +3030,7 @@ test "RRuleTest.testSecondlyByHourAndSecond" {
 ///|
 test "RRuleTest.testSecondlyByMinuteAndSecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       byminute=[6, 18],
@@ -3328,7 +3048,7 @@ test "RRuleTest.testSecondlyByMinuteAndSecond" {
 ///|
 test "RRuleTest.testSecondlyByHourAndMinuteAndSecond" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       byhour=[6, 18],
@@ -3347,7 +3067,7 @@ test "RRuleTest.testSecondlyByHourAndMinuteAndSecond" {
 ///|
 test "RRuleTest.testSecondlyByHourAndMinuteAndSecondBug" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Secondly,
       count=3,
       bysecond=[0],
@@ -3366,7 +3086,7 @@ test "RRuleTest.testSecondlyByHourAndMinuteAndSecondBug" {
 test "RRuleTest.testHourlyBadRRule" {
   expect_value_error(() => {
     ignore(
-      @rrule.Rrule::new(
+      @rrule.Rrule(
         Hourly,
         interval=4,
         byhour=[7, 11, 15, 19],
@@ -3380,7 +3100,7 @@ test "RRuleTest.testHourlyBadRRule" {
 test "RRuleTest.testMinutelyBadRRule" {
   expect_value_error(() => {
     ignore(
-      @rrule.Rrule::new(
+      @rrule.Rrule(
         Minutely,
         interval=12,
         byminute=[10, 11, 25, 39, 50],
@@ -3394,7 +3114,7 @@ test "RRuleTest.testMinutelyBadRRule" {
 test "RRuleTest.testSecondlyBadRRule" {
   expect_value_error(() => {
     ignore(
-      @rrule.Rrule::new(
+      @rrule.Rrule(
         Secondly,
         interval=10,
         bysecond=[2, 15, 37, 42, 59],
@@ -3408,7 +3128,7 @@ test "RRuleTest.testSecondlyBadRRule" {
 test "RRuleTest.testMinutelyBadComboRRule" {
   fn make_bad_rrule() raise {
     ignore(
-      @rrule.Rrule::new(
+      @rrule.Rrule(
         Minutely,
         interval=120,
         byhour=[10, 12, 14, 16],
@@ -3424,7 +3144,7 @@ test "RRuleTest.testMinutelyBadComboRRule" {
 test "RRuleTest.testSecondlyBadComboRRule" {
   fn make_bad_minute_rrule() raise {
     ignore(
-      @rrule.Rrule::new(
+      @rrule.Rrule(
         Secondly,
         interval=360,
         byminute=[10, 28, 49],
@@ -3435,7 +3155,7 @@ test "RRuleTest.testSecondlyBadComboRRule" {
   }
   fn make_bad_hour_rrule() raise {
     ignore(
-      @rrule.Rrule::new(
+      @rrule.Rrule(
         Secondly,
         interval=43200,
         byhour=[2, 10, 18, 23],
@@ -3451,11 +3171,7 @@ test "RRuleTest.testSecondlyBadComboRRule" {
 ///|
 test "RRuleTest.testUntilNotMatching" {
   assert_eq(
-    @rrule.Rrule::new(
-      Daily,
-      dtstart=dt(1997, 9, 2, h=9),
-      until=dt(1997, 9, 5, h=8),
-    ).to_array(),
+    @rrule.Rrule(Daily, dtstart=dt(1997, 9, 2, h=9), until=dt(1997, 9, 5, h=8)).to_array(),
     [dt(1997, 9, 2, h=9), dt(1997, 9, 3, h=9), dt(1997, 9, 4, h=9)],
   )
 }
@@ -3463,11 +3179,7 @@ test "RRuleTest.testUntilNotMatching" {
 ///|
 test "RRuleTest.testUntilMatching" {
   assert_eq(
-    @rrule.Rrule::new(
-      Daily,
-      dtstart=dt(1997, 9, 2, h=9),
-      until=dt(1997, 9, 4, h=9),
-    ).to_array(),
+    @rrule.Rrule(Daily, dtstart=dt(1997, 9, 2, h=9), until=dt(1997, 9, 4, h=9)).to_array(),
     [dt(1997, 9, 2, h=9), dt(1997, 9, 3, h=9), dt(1997, 9, 4, h=9)],
   )
 }
@@ -3475,11 +3187,7 @@ test "RRuleTest.testUntilMatching" {
 ///|
 test "RRuleTest.testUntilSingle" {
   assert_eq(
-    @rrule.Rrule::new(
-      Daily,
-      dtstart=dt(1997, 9, 2, h=9),
-      until=dt(1997, 9, 2, h=9),
-    ).to_array(),
+    @rrule.Rrule(Daily, dtstart=dt(1997, 9, 2, h=9), until=dt(1997, 9, 2, h=9)).to_array(),
     [dt(1997, 9, 2, h=9)],
   )
 }
@@ -3487,11 +3195,7 @@ test "RRuleTest.testUntilSingle" {
 ///|
 test "RRuleTest.testUntilEmpty" {
   assert_eq(
-    @rrule.Rrule::new(
-      Daily,
-      dtstart=dt(1997, 9, 2, h=9),
-      until=dt(1997, 9, 1, h=9),
-    ).to_array(),
+    @rrule.Rrule(Daily, dtstart=dt(1997, 9, 2, h=9), until=dt(1997, 9, 1, h=9)).to_array(),
     [],
   )
 }
@@ -3499,11 +3203,7 @@ test "RRuleTest.testUntilEmpty" {
 ///|
 test "RRuleTest.testUntilWithDate" {
   assert_eq(
-    @rrule.Rrule::new(
-      Daily,
-      dtstart=dt(1997, 9, 2, h=9),
-      until=date(1997, 9, 5),
-    ).to_array(),
+    @rrule.Rrule(Daily, dtstart=dt(1997, 9, 2, h=9), until=date(1997, 9, 5)).to_array(),
     [dt(1997, 9, 2, h=9), dt(1997, 9, 3, h=9), dt(1997, 9, 4, h=9)],
   )
 }
@@ -3511,7 +3211,7 @@ test "RRuleTest.testUntilWithDate" {
 ///|
 test "RRuleTest.testWkStIntervalMO" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       interval=2,
@@ -3526,7 +3226,7 @@ test "RRuleTest.testWkStIntervalMO" {
 ///|
 test "RRuleTest.testWkStIntervalSU" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Weekly,
       count=3,
       interval=2,
@@ -3540,16 +3240,17 @@ test "RRuleTest.testWkStIntervalSU" {
 
 ///|
 test "RRuleTest.testDTStartIsDate" {
-  assert_eq(
-    @rrule.Rrule::new(Daily, count=3, dtstart=date(1997, 9, 2)).to_array(),
-    [dt(1997, 9, 2), dt(1997, 9, 3), dt(1997, 9, 4)],
-  )
+  assert_eq(@rrule.Rrule(Daily, count=3, dtstart=date(1997, 9, 2)).to_array(), [
+    dt(1997, 9, 2),
+    dt(1997, 9, 3),
+    dt(1997, 9, 4),
+  ])
 }
 
 ///|
 test "RRuleTest.testDTStartWithMicroseconds" {
   assert_eq(
-    @rrule.Rrule::new(Daily, count=3, dtstart=dt(1997, 9, 2, h=9, us=500000)).to_array(),
+    @rrule.Rrule(Daily, count=3, dtstart=dt(1997, 9, 2, h=9, us=500000)).to_array(),
     [dt(1997, 9, 2, h=9), dt(1997, 9, 3, h=9), dt(1997, 9, 4, h=9)],
   )
 }
@@ -3557,7 +3258,7 @@ test "RRuleTest.testDTStartWithMicroseconds" {
 ///|
 test "RRuleTest.testMaxYear" {
   assert_eq(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       bymonth=[2],
@@ -3571,7 +3272,7 @@ test "RRuleTest.testMaxYear" {
 ///|
 test "RRuleTest.testGetItem" {
   assert_eq(
-    @rrule.Rrule::new(Daily, count=3, dtstart=dt(1997, 9, 2, h=9)).get(0),
+    @rrule.Rrule(Daily, count=3, dtstart=dt(1997, 9, 2, h=9)).get(0),
     Some(dt(1997, 9, 2, h=9)),
   )
 }
@@ -3579,7 +3280,7 @@ test "RRuleTest.testGetItem" {
 ///|
 test "RRuleTest.testGetItemNeg" {
   assert_eq(
-    @rrule.Rrule::new(Daily, count=3, dtstart=dt(1997, 9, 2, h=9)).get(-1),
+    @rrule.Rrule(Daily, count=3, dtstart=dt(1997, 9, 2, h=9)).get(-1),
     Some(dt(1997, 9, 4, h=9)),
   )
 }
@@ -3587,25 +3288,24 @@ test "RRuleTest.testGetItemNeg" {
 ///|
 test "RRuleTest.testGetItemSlice" {
   assert_eq(
-    @rrule.Rrule::new(Daily, dtstart=dt(1997, 9, 2, h=9)).slice(start=1, stop=2),
+    @rrule.Rrule(Daily, dtstart=dt(1997, 9, 2, h=9)).slice(start=1, stop=2),
     [dt(1997, 9, 3, h=9)],
   )
 }
 
 ///|
 test "RRuleTest.testGetItemSliceEmpty" {
-  assert_eq(
-    @rrule.Rrule::new(Daily, count=3, dtstart=dt(1997, 9, 2, h=9)).slice(),
-    [dt(1997, 9, 2, h=9), dt(1997, 9, 3, h=9), dt(1997, 9, 4, h=9)],
-  )
+  assert_eq(@rrule.Rrule(Daily, count=3, dtstart=dt(1997, 9, 2, h=9)).slice(), [
+    dt(1997, 9, 2, h=9),
+    dt(1997, 9, 3, h=9),
+    dt(1997, 9, 4, h=9),
+  ])
 }
 
 ///|
 test "RRuleTest.testGetItemSliceStep" {
   assert_eq(
-    @rrule.Rrule::new(Daily, count=3, dtstart=dt(1997, 9, 2, h=9)).slice(
-      step=-2,
-    ),
+    @rrule.Rrule(Daily, count=3, dtstart=dt(1997, 9, 2, h=9)).slice(step=-2),
     [dt(1997, 9, 4, h=9), dt(1997, 9, 2, h=9)],
   )
 }
@@ -3613,7 +3313,7 @@ test "RRuleTest.testGetItemSliceStep" {
 ///|
 test "RRuleTest.testCount" {
   assert_eq(
-    @rrule.Rrule::new(Daily, count=3, dtstart=dt(1997, 9, 2, h=9)).count(),
+    @rrule.Rrule(Daily, count=3, dtstart=dt(1997, 9, 2, h=9)).count(),
     3,
   )
 }
@@ -3621,29 +3321,27 @@ test "RRuleTest.testCount" {
 ///|
 test "RRuleTest.testCountZero" {
   assert_eq(
-    @rrule.Rrule::new(Yearly, count=0, dtstart=dt(1997, 9, 2, h=9)).count(),
+    @rrule.Rrule(Yearly, count=0, dtstart=dt(1997, 9, 2, h=9)).count(),
     0,
   )
 }
 
 ///|
 test "RRuleTest.testContains" {
-  let rr = @rrule.Rrule::new(Daily, count=3, dtstart=dt(1997, 9, 2, h=9))
+  let rr = @rrule.Rrule(Daily, count=3, dtstart=dt(1997, 9, 2, h=9))
   assert_eq(rr.contains(dt(1997, 9, 3, h=9)), true)
 }
 
 ///|
 test "RRuleTest.testContainsNot" {
-  let rr = @rrule.Rrule::new(Daily, count=3, dtstart=dt(1997, 9, 2, h=9))
+  let rr = @rrule.Rrule(Daily, count=3, dtstart=dt(1997, 9, 2, h=9))
   assert_eq(!rr.contains(dt(1997, 9, 3, h=9)), false)
 }
 
 ///|
 test "RRuleTest.testBefore" {
   assert_eq(
-    @rrule.Rrule::new(Daily, dtstart=dt(1997, 9, 2, h=9)).before(
-      dt(1997, 9, 5, h=9),
-    ),
+    @rrule.Rrule(Daily, dtstart=dt(1997, 9, 2, h=9)).before(dt(1997, 9, 5, h=9)),
     Some(dt(1997, 9, 4, h=9)),
   )
 }
@@ -3651,7 +3349,7 @@ test "RRuleTest.testBefore" {
 ///|
 test "RRuleTest.testBeforeInc" {
   assert_eq(
-    @rrule.Rrule::new(Daily, dtstart=dt(1997, 9, 2, h=9)).before(
+    @rrule.Rrule(Daily, dtstart=dt(1997, 9, 2, h=9)).before(
       dt(1997, 9, 5, h=9),
       inc=true,
     ),
@@ -3662,9 +3360,7 @@ test "RRuleTest.testBeforeInc" {
 ///|
 test "RRuleTest.testAfter" {
   assert_eq(
-    @rrule.Rrule::new(Daily, dtstart=dt(1997, 9, 2, h=9)).after(
-      dt(1997, 9, 4, h=9),
-    ),
+    @rrule.Rrule(Daily, dtstart=dt(1997, 9, 2, h=9)).after(dt(1997, 9, 4, h=9)),
     Some(dt(1997, 9, 5, h=9)),
   )
 }
@@ -3672,7 +3368,7 @@ test "RRuleTest.testAfter" {
 ///|
 test "RRuleTest.testAfterInc" {
   assert_eq(
-    @rrule.Rrule::new(Daily, dtstart=dt(1997, 9, 2, h=9)).after(
+    @rrule.Rrule(Daily, dtstart=dt(1997, 9, 2, h=9)).after(
       dt(1997, 9, 4, h=9),
       inc=true,
     ),
@@ -3683,7 +3379,7 @@ test "RRuleTest.testAfterInc" {
 ///|
 test "RRuleTest.testXAfter" {
   assert_eq(
-    @rrule.Rrule::new(Daily, dtstart=dt(1997, 9, 2, h=9))
+    @rrule.Rrule(Daily, dtstart=dt(1997, 9, 2, h=9))
     .xafter(dt(1997, 9, 8, h=9), count=12)
     .to_array(),
     [
@@ -3706,7 +3402,7 @@ test "RRuleTest.testXAfter" {
 ///|
 test "RRuleTest.testXAfterInc" {
   assert_eq(
-    @rrule.Rrule::new(Daily, dtstart=dt(1997, 9, 2, h=9))
+    @rrule.Rrule(Daily, dtstart=dt(1997, 9, 2, h=9))
     .xafter(dt(1997, 9, 8, h=9), count=12, inc=true)
     .to_array(),
     [
@@ -3729,7 +3425,7 @@ test "RRuleTest.testXAfterInc" {
 ///|
 test "RRuleTest.testBetween" {
   assert_eq(
-    @rrule.Rrule::new(Daily, dtstart=dt(1997, 9, 2, h=9)).between(
+    @rrule.Rrule(Daily, dtstart=dt(1997, 9, 2, h=9)).between(
       dt(1997, 9, 2, h=9),
       dt(1997, 9, 6, h=9),
     ),
@@ -3740,7 +3436,7 @@ test "RRuleTest.testBetween" {
 ///|
 test "RRuleTest.testBetweenInc" {
   assert_eq(
-    @rrule.Rrule::new(Daily, dtstart=dt(1997, 9, 2, h=9)).between(
+    @rrule.Rrule(Daily, dtstart=dt(1997, 9, 2, h=9)).between(
       dt(1997, 9, 2, h=9),
       dt(1997, 9, 6, h=9),
       inc=true,
@@ -3757,7 +3453,7 @@ test "RRuleTest.testBetweenInc" {
 
 ///|
 test "RRuleTest.testCachePre" {
-  let rr = @rrule.Rrule::new(
+  let rr = @rrule.Rrule(
     Daily,
     count=15,
     cache=true,
@@ -3784,7 +3480,7 @@ test "RRuleTest.testCachePre" {
 
 ///|
 test "RRuleTest.testCachePost" {
-  let rr = @rrule.Rrule::new(
+  let rr = @rrule.Rrule(
     Daily,
     count=15,
     cache=true,
@@ -3814,23 +3510,13 @@ test "RRuleTest.testCachePost" {
 
 ///|
 test "RRuleTest.testCachePreContains" {
-  let rr = @rrule.Rrule::new(
-    Daily,
-    count=3,
-    cache=true,
-    dtstart=dt(1997, 9, 2, h=9),
-  )
+  let rr = @rrule.Rrule(Daily, count=3, cache=true, dtstart=dt(1997, 9, 2, h=9))
   assert_eq(rr.contains(dt(1997, 9, 3, h=9)), true)
 }
 
 ///|
 test "RRuleTest.testCachePostContains" {
-  let rr = @rrule.Rrule::new(
-    Daily,
-    count=3,
-    cache=true,
-    dtstart=dt(1997, 9, 2, h=9),
-  )
+  let rr = @rrule.Rrule(Daily, count=3, cache=true, dtstart=dt(1997, 9, 2, h=9))
   for _ in rr.iter() {
 
   }
@@ -3841,12 +3527,7 @@ test "RRuleTest.testCachePostContains" {
 test "RRuleTest.testBadBySetPos" {
   expect_value_error(() => {
     ignore(
-      @rrule.Rrule::new(
-        Monthly,
-        count=1,
-        bysetpos=[0],
-        dtstart=dt(1997, 9, 2, h=9),
-      ),
+      @rrule.Rrule(Monthly, count=1, bysetpos=[0], dtstart=dt(1997, 9, 2, h=9)),
     )
   })
 }
@@ -3855,7 +3536,7 @@ test "RRuleTest.testBadBySetPos" {
 test "RRuleTest.testBadBySetPosMany" {
   expect_value_error(() => {
     ignore(
-      @rrule.Rrule::new(
+      @rrule.Rrule(
         Monthly,
         count=1,
         bysetpos=[-1, 0, 1],
@@ -3867,12 +3548,7 @@ test "RRuleTest.testBadBySetPosMany" {
 
 ///|
 test "RRuleTest.testReplaceIfSet" {
-  let rr = @rrule.Rrule::new(
-    Yearly,
-    count=1,
-    bymonthday=[5],
-    dtstart=dt(1997, 1, 1),
-  )
+  let rr = @rrule.Rrule(Yearly, count=1, bymonthday=[5], dtstart=dt(1997, 1, 1))
   let newrr = rr.replace(bymonthday=Some([6]))
   assert_eq(rr.to_array(), [dt(1997, 1, 5)])
   assert_eq(newrr.to_array(), [dt(1997, 1, 6)])
@@ -3880,7 +3556,7 @@ test "RRuleTest.testReplaceIfSet" {
 
 ///|
 test "RRuleTest.testReplaceIfNotSet" {
-  let rr = @rrule.Rrule::new(Yearly, count=1, dtstart=dt(1997, 1, 1))
+  let rr = @rrule.Rrule(Yearly, count=1, dtstart=dt(1997, 1, 1))
   let newrr = rr.replace(bymonthday=Some([6]))
   assert_eq(rr.to_array(), [dt(1997, 1, 1)])
   assert_eq(newrr.to_array(), [dt(1997, 1, 6)])

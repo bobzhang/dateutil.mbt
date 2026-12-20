@@ -18,7 +18,7 @@ test "TzUTCTest" {
   // testRepr
   inspect(@tz.tzutc(), content="tzutc()")
   // testTimeOnlyUTC
-  let t = @datetime.Time::new(hour=13, minute=20, tzinfo=@tz.tzutc())
+  let t = @datetime.Time(hour=13, minute=20, tzinfo=@tz.tzutc())
   assert_eq(t.utcoffset(), Some(hours(0)))
   // testAmbiguity
   let d = dt(2011, 9, 1, hour=2, minute=30, tz=@tz.tzutc())
@@ -35,7 +35,7 @@ test "TzOffsetTest" {
   let gmt5 = @tz.tzoffset(None, -18000)
   assert_eq(dt(2003, 10, 26, tz=gmt5).tzname(), None)
   // testTimeOnlyOffset
-  let t = @datetime.Time::new(
+  let t = @datetime.Time(
     hour=13,
     minute=20,
     tzinfo=@tz.tzoffset(Some("+3"), 3600),
@@ -94,7 +94,7 @@ test "test_tzoffset_singleton / test_tzoffset_is / test_tzoffset_is_not" {
 
 ///|
 test "test_tzoffset_sub_minute" {
-  let delta = @datetime.TimeDelta::new(hours=12, seconds=30)
+  let delta = @datetime.TimeDelta(hours=12, seconds=30)
   let d = dt(2000, 1, 1, tz=@tz.tzoffset_delta(None, delta))
   assert_eq(d.utcoffset(), Some(delta))
 }
@@ -157,7 +157,7 @@ test "TZRangeTest.testRangeOffsets" {
 test "TZRangeTest.testTimeOnlyRangeFixed / testTimeOnlyRange" {
   // This is a fixed-offset zone, so tzrange allows this
   let tz_range = @tz.tzrange(Some("dflt"), stdoffset=hours(-3))
-  let t = @datetime.Time::new(hour=13, minute=20, tzinfo=tz_range)
+  let t = @datetime.Time(hour=13, minute=20, tzinfo=tz_range)
   assert_eq(t.utcoffset(), Some(hours(-3)))
   // tzrange returns None because this zone has DST
   let tz_range = @tz.tzrange(
@@ -166,7 +166,7 @@ test "TZRangeTest.testTimeOnlyRangeFixed / testTimeOnlyRange" {
     dstabbr="EDT",
     dstoffset=hours(-4),
   )
-  let t = @datetime.Time::new(hour=13, minute=20, tzinfo=tz_range)
+  let t = @datetime.Time(hour=13, minute=20, tzinfo=tz_range)
   assert_eq(t.utcoffset(), None)
 }
 
@@ -610,7 +610,7 @@ test "tzfile equality" {
 ///|
 test "test_tzfile_sub_minute_offset" {
   let tzc = @tz.tzfile_from_bytes(zone_bytes("upstream:EUROPE_HELSINKI"))
-  let offset = @datetime.TimeDelta::new(hours=1, minutes=39, seconds=52)
+  let offset = @datetime.TimeDelta(hours=1, minutes=39, seconds=52)
   assert_eq(dt(1900, 1, 1, tz=tzc).utcoffset(), Some(offset))
 }
 
@@ -623,7 +623,7 @@ test "test_samoa_transition" {
   // Make sure the transition actually works, too
   let dt_after = d
     .astimezone(tz=@tz.utc)
-    .add(@datetime.TimeDelta::new(minutes=1))
+    .add(@datetime.TimeDelta(minutes=1))
     .astimezone(tz=apia)
   assert_eq(dt_after, dt(2011, 12, 31, tz=apia))
   assert_eq(dt_after.utcoffset(), Some(hours(14)))
@@ -645,7 +645,7 @@ test "GettzTest.testPortugalDST (embedded data)" {
 
 ///|
 test "GettzTest.testTimeOnly* (embedded data)" {
-  let t = @datetime.Time::new(hour=13, minute=20, tzinfo=zone("Europe/Minsk"))
+  let t = @datetime.Time(hour=13, minute=20, tzinfo=zone("Europe/Minsk"))
   assert_eq(t.utcoffset(), None)
   assert_eq(t.dst(), None)
   assert_eq(t.tzname(), None)
@@ -702,7 +702,7 @@ impl @datetime.TzInfo for FoldingTzInfo with fn repr(_) {
 
 ///|
 fn no_support_tzinfo(dst_only~ : Bool = false) -> @datetime.Tz {
-  @datetime.Tz::new(FoldingTzInfo::{
+  @datetime.Tz(FoldingTzInfo::{
     start: dt(2018, 9, 1, hour=1),
     end: dt(2018, 9, 1, hour=2),
     dst_only,
@@ -783,15 +783,7 @@ test "TestEnfold" {
   assert_eq(@tz.enfold(d, fold=0).fold, 0)
   // test_fold_replace_args
   let d = @tz.enfold(
-    @datetime.DateTime::new(
-      1950,
-      1,
-      2,
-      hour=12,
-      minute=30,
-      second=15,
-      microsecond=8,
-    ),
+    @datetime.DateTime(1950, 1, 2, hour=12, minute=30, second=15, microsecond=8),
     fold=1,
   )
   let d2 = d.replace(
@@ -806,7 +798,7 @@ test "TestEnfold" {
   assert_eq(
     d2,
     @tz.enfold(
-      @datetime.DateTime::new(
+      @datetime.DateTime(
         1952,
         2,
         3,
@@ -989,7 +981,7 @@ test "regressions from review" {
   }
   // tzoffset repr truncates toward zero like int(total_seconds())
   inspect(
-    @tz.tzoffset_delta(Some("X"), @datetime.TimeDelta::new(microseconds=-1)),
+    @tz.tzoffset_delta(Some("X"), @datetime.TimeDelta(microseconds=-1)),
     content="tzoffset('X', 0)",
   )
   // offsets that do not fit in 32 bits make a TZ string invalid

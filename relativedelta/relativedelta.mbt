@@ -126,17 +126,17 @@ fn RelativeDelta::build(
 ///
 /// ```mbt check
 /// test {
-///   let rd = @relativedelta.RelativeDelta::new(months=14, seconds=-25)
+///   let rd = @relativedelta.RelativeDelta(months=14, seconds=-25)
 ///   inspect(rd, content="relativedelta(years=+1, months=+2, seconds=-25)")
-///   let rd = @relativedelta.RelativeDelta::new(
+///   let rd = @relativedelta.RelativeDelta(
 ///     day=31,
 ///     weekday=@relativedelta.fr.nth(Some(-1)),
 ///   )
-///   let d = @datetime.Date::new(2003, 9, 17)
+///   let d = @datetime.Date(2003, 9, 17)
 ///   inspect(rd.add_to_date(d), content="2003-09-26")
 /// }
 /// ```
-pub fn RelativeDelta::new(
+pub fn RelativeDelta::RelativeDelta(
   years~ : Int32 = 0,
   months~ : Int32 = 0,
   days~ : Int32 = 0,

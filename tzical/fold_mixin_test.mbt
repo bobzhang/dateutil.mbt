@@ -158,7 +158,7 @@ fn dt(
   tz? : @datetime.Tz,
   fold~ : Int32 = 0,
 ) -> @datetime.DateTime {
-  @datetime.DateTime::new(
+  @datetime.DateTime(
     year,
     month,
     day,
@@ -174,7 +174,7 @@ fn dt(
 
 ///|
 fn hours(h : Int32) -> @datetime.TimeDelta {
-  @datetime.TimeDelta::new(hours=h)
+  @datetime.TimeDelta(hours=h)
 }
 
 ///|

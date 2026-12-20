@@ -15,7 +15,7 @@ fn Lcg::next(self : Lcg, bound : Int32) -> Int32 {
 
 ///|
 test "test_parser_prop::test_convertyear" {
-  let info = @parser.ParserInfo::new()
+  let info = @parser.ParserInfo()
   for n in 100..<=9999 {
     assert_eq(info.convertyear(n), n)
   }
@@ -23,7 +23,7 @@ test "test_parser_prop::test_convertyear" {
 
 ///|
 test "test_parser_prop::test_convertyear_no_specified_century" {
-  let p = @parser.ParserInfo::new()
+  let p = @parser.ParserInfo()
   for n in -50..<=49 {
     let new_year = p.year + n
     let result = p.convertyear(new_year % 100, century_specified=false)
@@ -49,7 +49,7 @@ test "test_isoparse_prop::test_timespec_auto" {
     let ordinal = 1 + rng.next(@datetime.MAXORDINAL)
     let d = @datetime.Date::from_ordinal(ordinal)
     let us = if rng.next(3) == 0 { 0 } else { rng.next(1000000) }
-    let dt = @datetime.DateTime::new(
+    let dt = @datetime.DateTime(
       d.year,
       d.month,
       d.day,

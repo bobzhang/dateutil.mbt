@@ -5,28 +5,21 @@
 ///|
 test "test_utils_default_tz_info_naive" {
   let ny = nyc()
-  let dt = @datetime.DateTime::new(2014, 9, 14, hour=9, minute=30)
+  let dt = @datetime.DateTime(2014, 9, 14, hour=9, minute=30)
   let r = @utils.default_tzinfo(dt, ny)
   assert_true(r.tzinfo is Some(z) && z.is_same(ny))
 }
 
 ///|
 test "test_utils_default_tz_info_aware" {
-  let dt = @datetime.DateTime::new(
-    2014,
-    9,
-    14,
-    hour=9,
-    minute=30,
-    tzinfo=@tz.utc,
-  )
+  let dt = @datetime.DateTime(2014, 9, 14, hour=9, minute=30, tzinfo=@tz.utc)
   let r = @utils.default_tzinfo(dt, nyc())
   assert_true(r.tzinfo is Some(z) && z.is_same(@tz.utc))
 }
 
 ///|
 test "test_utils_within_delta" {
-  let d1 = @datetime.DateTime::new(
+  let d1 = @datetime.DateTime(
     2016,
     1,
     1,
@@ -36,24 +29,22 @@ test "test_utils_within_delta" {
     microsecond=9,
   )
   let d2 = d1.replace(microsecond=15)
-  assert_true(@utils.within_delta(d1, d2, @datetime.TimeDelta::new(seconds=1)))
-  assert_false(
-    @utils.within_delta(d1, d2, @datetime.TimeDelta::new(microseconds=1)),
-  )
+  assert_true(@utils.within_delta(d1, d2, @datetime.TimeDelta(seconds=1)))
+  assert_false(@utils.within_delta(d1, d2, @datetime.TimeDelta(microseconds=1)))
 }
 
 ///|
 test "test_utils_within_delta_with_negative_delta" {
-  let d1 = @datetime.DateTime::new(2016, 1, 1)
-  let d2 = @datetime.DateTime::new(2015, 12, 31)
-  assert_true(@utils.within_delta(d2, d1, @datetime.TimeDelta::new(days=-1)))
+  let d1 = @datetime.DateTime(2016, 1, 1)
+  let d2 = @datetime.DateTime(2015, 12, 31)
+  assert_true(@utils.within_delta(d2, d1, @datetime.TimeDelta(days=-1)))
 }
 
 ///|
 test "within_delta: naive vs aware raises TypeError" {
-  let d1 = @datetime.DateTime::new(2016, 1, 1)
+  let d1 = @datetime.DateTime(2016, 1, 1)
   let d2 = d1.with_tzinfo(Some(@tz.utc))
-  try @utils.within_delta(d1, d2, @datetime.TimeDelta::new(days=1)) catch {
+  try @utils.within_delta(d1, d2, @datetime.TimeDelta(days=1)) catch {
     @datetime.TypeError(_) => ()
     e => fail("unexpected \{e}")
   } noraise {
@@ -63,7 +54,7 @@ test "within_delta: naive vs aware raises TypeError" {
 
 ///|
 test "within_delta: -timedelta.max overflows, timedelta.min is fine" {
-  let d = @datetime.DateTime::new(2000, 1, 1)
+  let d = @datetime.DateTime(2000, 1, 1)
   try @utils.within_delta(d, d, @datetime.max_timedelta) catch {
     @datetime.OverflowError(msg) =>
       inspect(msg, content="days=-1000000000; must have magnitude <= 999999999")
@@ -76,9 +67,9 @@ test "within_delta: -timedelta.max overflows, timedelta.min is fine" {
 
 ///|
 test "within_delta: aware datetimes in different zones" {
-  let d1 = @datetime.DateTime::new(2016, 1, 1, hour=12, tzinfo=@tz.utc)
-  let d2 = @datetime.DateTime::new(2016, 1, 1, hour=7, tzinfo=nyc())
-  assert_true(@utils.within_delta(d1, d2, @datetime.TimeDelta::new()))
+  let d1 = @datetime.DateTime(2016, 1, 1, hour=12, tzinfo=@tz.utc)
+  let d2 = @datetime.DateTime(2016, 1, 1, hour=7, tzinfo=nyc())
+  assert_true(@utils.within_delta(d1, d2, @datetime.TimeDelta()))
 }
 
 ///|

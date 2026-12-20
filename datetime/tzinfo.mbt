@@ -95,7 +95,7 @@ struct Tz {
 
 ///|
 /// Wrap a zone implementation in a fresh handle (a new "object").
-pub fn Tz::new(inner : &TzInfo) -> Tz {
+pub fn Tz::Tz(inner : &TzInfo) -> Tz {
   tz_counter.val += 1
   { id: tz_counter.val, inner, }
 }

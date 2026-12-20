@@ -105,5 +105,5 @@ pub fn easter(
   let p = i - j + e
   let d = 1 + fmod(p + 27 + fdiv(p + 6, 40), 31)
   let m = 3 + fdiv(p + 26, 30)
-  @datetime.Date::new(y, m, d)
+  @datetime.Date(y, m, d)
 }

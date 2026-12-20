@@ -42,8 +42,8 @@ pub impl @debug.Debug for ParserError
 
 // Types and methods
 type IsoParser
+pub fn IsoParser::IsoParser(sep? : String) -> Self raise @datetime.DateTimeError
 pub fn IsoParser::isoparse(Self, String) -> @datetime.DateTime raise @datetime.DateTimeError
-pub fn IsoParser::new(sep? : String) -> Self raise @datetime.DateTimeError
 pub fn IsoParser::parse_isodate(Self, String) -> @datetime.Date raise @datetime.DateTimeError
 pub fn IsoParser::parse_isotime(Self, String) -> @datetime.Time raise @datetime.DateTimeError
 pub fn IsoParser::parse_tzstr(Self, String, zero_as_utc? : Bool) -> @datetime.Tz raise @datetime.DateTimeError
@@ -51,7 +51,7 @@ pub fn IsoParser::parse_tzstr(Self, String, zero_as_utc? : Bool) -> @datetime.Tz
 pub struct Parser {
   info : ParserInfo
 }
-pub fn Parser::new(info? : ParserInfo) -> Self
+pub fn Parser::Parser(info? : ParserInfo) -> Self
 pub fn Parser::parse(Self, String, default? : @datetime.DateTime, ignoretz? : Bool, tzinfos? : TzInfos, dayfirst? : Bool, yearfirst? : Bool, fuzzy? : Bool, on_warning? : (UnknownTimezoneWarning) -> Unit) -> @datetime.DateTime raise
 pub fn Parser::parse_with_tokens(Self, String, default? : @datetime.DateTime, ignoretz? : Bool, tzinfos? : TzInfos, dayfirst? : Bool, yearfirst? : Bool, on_warning? : (UnknownTimezoneWarning) -> Unit) -> (@datetime.DateTime, Array[String]) raise
 
@@ -64,13 +64,13 @@ pub struct ParserInfo {
   century : Int32
   // private fields
 }
+pub fn ParserInfo::ParserInfo(dayfirst? : Bool, yearfirst? : Bool, jump? : Array[String], weekdays? : Array[Array[String]], months? : Array[Array[String]], hms? : Array[Array[String]], ampm? : Array[Array[String]], utczone? : Array[String], pertain? : Array[String], tzoffset? : Map[String, Int32], year? : Int32, convertyear? : (Self, Int32, Bool) -> Int32) -> Self
 pub fn ParserInfo::ampm(Self, String) -> Int32?
 pub fn ParserInfo::convertyear(Self, Int32, century_specified? : Bool) -> Int32
 pub fn ParserInfo::default_convertyear(Self, Int32, century_specified? : Bool) -> Int32
 pub fn ParserInfo::hms(Self, String) -> Int32?
 pub fn ParserInfo::jump(Self, String) -> Bool
 pub fn ParserInfo::month(Self, String) -> Int32?
-pub fn ParserInfo::new(dayfirst? : Bool, yearfirst? : Bool, jump? : Array[String], weekdays? : Array[Array[String]], months? : Array[Array[String]], hms? : Array[Array[String]], ampm? : Array[Array[String]], utczone? : Array[String], pertain? : Array[String], tzoffset? : Map[String, Int32], year? : Int32, convertyear? : (Self, Int32, Bool) -> Int32) -> Self
 pub fn ParserInfo::pertain(Self, String) -> Bool
 pub fn ParserInfo::tzoffset(Self, String) -> Int32?
 pub fn ParserInfo::utczone(Self, String) -> Bool

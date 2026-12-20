@@ -80,7 +80,7 @@ fn parse_rule(enc : String) -> Rrule raise {
           for w in split_all(v, ",") {
             match split_all(w, ":") {
               [d] => ws.push(weekdays[py_int(d)])
-              [d, n] => ws.push(@datetime.Weekday::new(py_int(d), n=py_int(n)))
+              [d, n] => ws.push(@datetime.Weekday(py_int(d), n=py_int(n)))
               _ => fail("bad weekday \{w}")
             }
           }
@@ -90,7 +90,7 @@ fn parse_rule(enc : String) -> Rrule raise {
       _ => fail("unknown key \{k}")
     }
   }
-  Rrule::new(
+  Rrule(
     freq,
     dtstart?,
     interval?,
@@ -225,7 +225,7 @@ test "differential: random rrulesets vs python-dateutil" {
     guard split_all(line, "\t") is ["set", enc, occ] else {
       fail("bad corpus line: \{line}")
     }
-    let s = RruleSet::new()
+    let s = RruleSet()
     for part in split_all(enc, "|") {
       let body = part.unsafe_substring(start=1, end=part.length())
       match part[0] {
@@ -267,7 +267,7 @@ test "differential: rrulestr inputs vs python-dateutil" {
       .replace_all(old="\\r", new="\r")
     let flags = split_all(flags, ",")
     let dtstart = if flags.contains("dtstart") {
-      Some(@datetime.DateTime::new(2001, 2, 3, hour=4, minute=5, second=6))
+      Some(@datetime.DateTime(2001, 2, 3, hour=4, minute=5, second=6))
     } else {
       None
     }

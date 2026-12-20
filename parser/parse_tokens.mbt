@@ -19,7 +19,7 @@ priv struct ParseResult {
 }
 
 ///|
-fn ParseResult::new() -> ParseResult {
+fn ParseResult::ParseResult() -> ParseResult {
   {
     year: None,
     month: None,
@@ -609,10 +609,10 @@ fn parse_fields(
 ) -> (ParseResult, Array[String])? raise {
   let dayfirst = dayfirst.unwrap_or(info.dayfirst)
   let yearfirst = yearfirst.unwrap_or(info.yearfirst)
-  let res = ParseResult::new()
+  let res = ParseResult()
   let tokens = timelex_split(timestr) // Splits the timestr into tokens
   let skipped_idxs = []
-  let tp = { info, tokens, ymd: Ymd::new(), res, fuzzy, }
+  let tp = { info, tokens, ymd: Ymd(), res, fuzzy, }
   tp.run(yearfirst, dayfirst, skipped_idxs) catch {
     ParseFail(_) => return None
     e => raise e

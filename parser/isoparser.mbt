@@ -16,7 +16,9 @@ struct IsoParser {
 ///
 /// Raises `ValueError` unless `sep` is a single, non-numeric ASCII
 /// character.
-pub fn IsoParser::new(sep? : String) -> IsoParser raise @datetime.DateTimeError {
+pub fn IsoParser::IsoParser(
+  sep? : String,
+) -> IsoParser raise @datetime.DateTimeError {
   match sep {
     None => { sep: None, }
     Some(s) => {
@@ -187,13 +189,11 @@ fn calculate_weekdate(
     raise @datetime.ValueError("Invalid weekday: \{day}")
   }
   // Get week 1 for the specific year:
-  let jan_4 = @datetime.Date::new(year, 1, 4) // Week 1 always has January 4th in it
-  let week_1 = jan_4.sub(
-    @datetime.TimeDelta::new(days=jan_4.isocalendar().2 - 1),
-  )
+  let jan_4 = @datetime.Date(year, 1, 4) // Week 1 always has January 4th in it
+  let week_1 = jan_4.sub(@datetime.TimeDelta(days=jan_4.isocalendar().2 - 1))
   // Now add the specific number of weeks and days to get what we want
   let week_offset = (week - 1) * 7 + (day - 1)
-  week_1.add(@datetime.TimeDelta::new(days=week_offset))
+  week_1.add(@datetime.TimeDelta(days=week_offset))
 }
 
 ///|
@@ -236,9 +236,7 @@ fn parse_isodate_uncommon(
         "Invalid ordinal day \{ordinal_day} for year \{year}",
       )
     }
-    @datetime.Date::new(year, 1, 1).add(
-      @datetime.TimeDelta::new(days=ordinal_day - 1),
-    )
+    @datetime.Date(year, 1, 1).add(@datetime.TimeDelta(days=ordinal_day - 1))
   }
   ([base_date.year, base_date.month, base_date.day], pos)
 }
@@ -413,11 +411,11 @@ pub fn IsoParser::isoparse(
     }
   }
   match time {
-    None => @datetime.DateTime::new(components[0], components[1], components[2])
+    None => @datetime.DateTime(components[0], components[1], components[2])
     Some(t) => {
       let midnight24 = t.parts[0] == 24
       let hour = if midnight24 { 0 } else { t.parts[0] }
-      let dt = @datetime.DateTime::new(
+      let dt = @datetime.DateTime(
         components[0],
         components[1],
         components[2],
@@ -428,7 +426,7 @@ pub fn IsoParser::isoparse(
         tzinfo?=t.tz,
       )
       if midnight24 {
-        dt.add(@datetime.TimeDelta::new(days=1))
+        dt.add(@datetime.TimeDelta(days=1))
       } else {
         dt
       }
@@ -450,7 +448,7 @@ pub fn IsoParser::parse_isodate(
       "String contains unknown ISO components: \{@datetime.py_str_repr(datestr)}",
     )
   }
-  @datetime.Date::new(components[0], components[1], components[2])
+  @datetime.Date(components[0], components[1], components[2])
 }
 
 ///|
@@ -462,7 +460,7 @@ pub fn IsoParser::parse_isotime(
   ignore(self)
   check_ascii(timestr)
   let t = parse_isotime_parts(timestr)
-  @datetime.Time::new(
+  @datetime.Time(
     hour=if t.parts[0] == 24 { 0 } else { t.parts[0] },
     minute=t.parts[1],
     second=t.parts[2],

@@ -38,7 +38,7 @@ priv struct RruleGen {
 /// A fresh, unstarted `_iter()` generator.
 fn Rrule::raw_iter(self : Rrule) -> Gen {
   let mut state : RruleGen? = None
-  Gen::new(fn() -> @datetime.DateTime? raise @datetime.DateTimeError {
+  Gen(fn() -> @datetime.DateTime? raise @datetime.DateTimeError {
     let g = match state {
       Some(g) => g
       None => {
@@ -54,7 +54,7 @@ fn Rrule::raw_iter(self : Rrule) -> Gen {
 ///|
 fn RruleGen::init(rr : Rrule) -> RruleGen raise @datetime.DateTimeError {
   let d = rr.dtstart
-  let ii = IterInfo::new(rr)
+  let ii = IterInfo(rr)
   ii.rebuild(d.year, d.month)
   let g : RruleGen = {
     rr,
@@ -212,7 +212,7 @@ fn RruleGen::make(
 ) -> @datetime.DateTime raise @datetime.DateTimeError {
   let ii = self.ii
   let year = if i >= ii.yearlen { self.year + 1 } else { self.year }
-  @datetime.DateTime::new(
+  @datetime.DateTime(
     year,
     ii.mmask[i],
     ii.mdaymask[i],

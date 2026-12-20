@@ -3,9 +3,9 @@
 
 ///|
 test "RRuleSetTest.testSet" {
-  let rrset = @rrule.RruleSet::new()
+  let rrset = @rrule.RruleSet()
   rrset.rrule(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=2,
       byweekday=[@rrule.tu],
@@ -13,7 +13,7 @@ test "RRuleSetTest.testSet" {
     ),
   )
   rrset.rrule(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=1,
       byweekday=[@rrule.th],
@@ -29,9 +29,9 @@ test "RRuleSetTest.testSet" {
 
 ///|
 test "RRuleSetTest.testSetDate" {
-  let rrset = @rrule.RruleSet::new()
+  let rrset = @rrule.RruleSet()
   rrset.rrule(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=1,
       byweekday=[@rrule.tu],
@@ -49,9 +49,9 @@ test "RRuleSetTest.testSetDate" {
 
 ///|
 test "RRuleSetTest.testSetExRule" {
-  let rrset = @rrule.RruleSet::new()
+  let rrset = @rrule.RruleSet()
   rrset.rrule(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=6,
       byweekday=[@rrule.tu, @rrule.th],
@@ -59,7 +59,7 @@ test "RRuleSetTest.testSetExRule" {
     ),
   )
   rrset.exrule(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byweekday=[@rrule.th],
@@ -75,9 +75,9 @@ test "RRuleSetTest.testSetExRule" {
 
 ///|
 test "RRuleSetTest.testSetExDate" {
-  let rrset = @rrule.RruleSet::new()
+  let rrset = @rrule.RruleSet()
   rrset.rrule(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=6,
       byweekday=[@rrule.tu, @rrule.th],
@@ -96,14 +96,9 @@ test "RRuleSetTest.testSetExDate" {
 
 ///|
 test "RRuleSetTest.testSetExDateRevOrder" {
-  let rrset = @rrule.RruleSet::new()
+  let rrset = @rrule.RruleSet()
   rrset.rrule(
-    @rrule.Rrule::new(
-      Monthly,
-      count=5,
-      bymonthday=[10],
-      dtstart=dt(2004, 1, 1, h=9),
-    ),
+    @rrule.Rrule(Monthly, count=5, bymonthday=[10], dtstart=dt(2004, 1, 1, h=9)),
   )
   rrset.exdate(dt(2004, 4, 10, h=9))
   rrset.exdate(dt(2004, 2, 10, h=9))
@@ -116,7 +111,7 @@ test "RRuleSetTest.testSetExDateRevOrder" {
 
 ///|
 test "RRuleSetTest.testSetDateAndExDate" {
-  let rrset = @rrule.RruleSet::new()
+  let rrset = @rrule.RruleSet()
   rrset.rdate(dt(1997, 9, 2, h=9))
   rrset.rdate(dt(1997, 9, 4, h=9))
   rrset.rdate(dt(1997, 9, 9, h=9))
@@ -135,7 +130,7 @@ test "RRuleSetTest.testSetDateAndExDate" {
 
 ///|
 test "RRuleSetTest.testSetDateAndExRule" {
-  let rrset = @rrule.RruleSet::new()
+  let rrset = @rrule.RruleSet()
   rrset.rdate(dt(1997, 9, 2, h=9))
   rrset.rdate(dt(1997, 9, 4, h=9))
   rrset.rdate(dt(1997, 9, 9, h=9))
@@ -143,7 +138,7 @@ test "RRuleSetTest.testSetDateAndExRule" {
   rrset.rdate(dt(1997, 9, 16, h=9))
   rrset.rdate(dt(1997, 9, 18, h=9))
   rrset.exrule(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byweekday=[@rrule.th],
@@ -159,9 +154,9 @@ test "RRuleSetTest.testSetDateAndExRule" {
 
 ///|
 test "RRuleSetTest.testSetCount" {
-  let rrset = @rrule.RruleSet::new()
+  let rrset = @rrule.RruleSet()
   rrset.rrule(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=6,
       byweekday=[@rrule.tu, @rrule.th],
@@ -169,7 +164,7 @@ test "RRuleSetTest.testSetCount" {
     ),
   )
   rrset.exrule(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=3,
       byweekday=[@rrule.th],
@@ -181,9 +176,9 @@ test "RRuleSetTest.testSetCount" {
 
 ///|
 test "RRuleSetTest.testSetCachePre" {
-  let rrset = @rrule.RruleSet::new()
+  let rrset = @rrule.RruleSet()
   rrset.rrule(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=2,
       byweekday=[@rrule.tu],
@@ -191,7 +186,7 @@ test "RRuleSetTest.testSetCachePre" {
     ),
   )
   rrset.rrule(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=1,
       byweekday=[@rrule.th],
@@ -207,9 +202,9 @@ test "RRuleSetTest.testSetCachePre" {
 
 ///|
 test "RRuleSetTest.testSetCachePost" {
-  let rrset = @rrule.RruleSet::new(cache=true)
+  let rrset = @rrule.RruleSet(cache=true)
   rrset.rrule(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=2,
       byweekday=[@rrule.tu],
@@ -217,7 +212,7 @@ test "RRuleSetTest.testSetCachePost" {
     ),
   )
   rrset.rrule(
-    @rrule.Rrule::new(
+    @rrule.Rrule(
       Yearly,
       count=1,
       byweekday=[@rrule.th],

@@ -106,12 +106,12 @@ test "TzLocalNixTest.testDSTDST / testDSTUTC" {
 ///|
 test "TzLocalNixTest.testTimeOnly*" {
   with_tz_env("UTC", () => {
-    let t = @datetime.Time::new(hour=13, minute=20, tzinfo=@tz.tzlocal())
+    let t = @datetime.Time(hour=13, minute=20, tzinfo=@tz.tzlocal())
     assert_eq(t.utcoffset(), Some(hours(0)))
     assert_eq(t.dst(), Some(hours(0)))
   })
   with_tz_env(tz_est, () => {
-    let t = @datetime.Time::new(hour=13, minute=20, tzinfo=@tz.tzlocal())
+    let t = @datetime.Time(hour=13, minute=20, tzinfo=@tz.tzlocal())
     assert_eq(t.utcoffset(), None)
     assert_eq(t.dst(), None)
   })

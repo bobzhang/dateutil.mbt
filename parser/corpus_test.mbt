@@ -2,7 +2,7 @@
 // through the MoonBit parser and compared with the reference result.
 
 ///|
-let ref_info : @parser.ParserInfo = @parser.ParserInfo::new(year=2026)
+let ref_info : @parser.ParserInfo = @parser.ParserInfo(year=2026)
 
 ///|
 fn json_str(j : Json) -> String {

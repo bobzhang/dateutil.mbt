@@ -27,7 +27,7 @@ pub fn today(tzinfo? : @datetime.Tz) -> @datetime.DateTime {
 /// ```mbt check
 /// test {
 ///   let dflt = @tz.tzoffset(Some("EST"), -18000)
-///   let naive = @datetime.DateTime::new(2014, 1, 1, hour=12, minute=30)
+///   let naive = @datetime.DateTime(2014, 1, 1, hour=12, minute=30)
 ///   inspect(
 ///     @utils.default_tzinfo(naive, dflt),
 ///     content="2014-01-01 12:30:00-05:00",
@@ -57,7 +57,7 @@ pub fn default_tzinfo(
 ///
 /// ```mbt check
 /// test {
-///   let d1 = @datetime.DateTime::new(
+///   let d1 = @datetime.DateTime(
 ///     2016,
 ///     1,
 ///     1,
@@ -67,10 +67,8 @@ pub fn default_tzinfo(
 ///     microsecond=9,
 ///   )
 ///   let d2 = d1.replace(microsecond=15)
-///   assert_true(@utils.within_delta(d1, d2, @datetime.TimeDelta::new(seconds=1)))
-///   assert_false(
-///     @utils.within_delta(d1, d2, @datetime.TimeDelta::new(microseconds=1)),
-///   )
+///   assert_true(@utils.within_delta(d1, d2, @datetime.TimeDelta(seconds=1)))
+///   assert_false(@utils.within_delta(d1, d2, @datetime.TimeDelta(microseconds=1)))
 /// }
 /// ```
 pub fn within_delta(

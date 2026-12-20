@@ -35,10 +35,10 @@ pub struct Parser {
 
 ///|
 /// `parser(info=None)`.
-pub fn Parser::new(info? : ParserInfo) -> Parser {
+pub fn Parser::Parser(info? : ParserInfo) -> Parser {
   let info = match info {
     Some(i) => i
-    None => ParserInfo::new()
+    None => ParserInfo()
   }
   { info, }
 }
@@ -52,7 +52,7 @@ fn get_default_parser() -> Parser {
   match default_parser.val {
     Some(p) => p
     None => {
-      let p = Parser::new()
+      let p = Parser()
       default_parser.val = Some(p)
       p
     }
@@ -162,7 +162,7 @@ pub fn Parser::parse_with_tokens(
 ///|
 fn parser_for(parserinfo : ParserInfo?) -> Parser {
   match parserinfo {
-    Some(info) => Parser::new(info~)
+    Some(info) => Parser(info~)
     None => get_default_parser()
   }
 }
@@ -173,7 +173,7 @@ fn parser_for(parserinfo : ParserInfo?) -> Parser {
 ///
 /// ```mbt check
 /// test {
-///   let default = @datetime.DateTime::new(2003, 9, 25)
+///   let default = @datetime.DateTime(2003, 9, 25)
 ///   inspect(
 ///     @parser.parse("Thu Sep 25 10:36:28 2003"),
 ///     content="2003-09-25 10:36:28",
@@ -292,7 +292,7 @@ fn build_naive(
         raise @datetime.ValueError("tuple index out of range")
       }
       // naive + relativedelta(weekday=wd): the next such weekday (or today).
-      @relativedelta.RelativeDelta::new(weekday=@datetime.Weekday::new(wd)).add_to_datetime(
+      @relativedelta.RelativeDelta(weekday=@datetime.Weekday(wd)).add_to_datetime(
         naive,
       )
     }

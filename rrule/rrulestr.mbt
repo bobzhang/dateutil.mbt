@@ -136,7 +136,7 @@ pub fn rrulestr(
     !rdatevals.is_empty() ||
     !exrulevals.is_empty() ||
     !exdatevals.is_empty() {
-    let rset = RruleSet::new(cache~)
+    let rset = RruleSet(cache~)
     for value in rrulevals {
       rset.rrule(parse_rfc_rrule(value, dtstart, false, ignoretz, tzinfos))
     }
@@ -280,7 +280,7 @@ fn parse_rfc_rrule(
   } else {
     line
   }
-  let kw = RruleKwargs::new()
+  let kw = RruleKwargs()
   for pair in split_all(value, ";") {
     guard split_all(pair, "=") is [name, value] else {
       raise @datetime.ValueError(
@@ -303,7 +303,7 @@ fn parse_rfc_rrule(
       "__init__() missing 1 required positional argument: 'freq'",
     )
   }
-  Rrule::new(
+  Rrule(
     freq,
     dtstart?,
     interval?=kw.interval,
@@ -345,7 +345,7 @@ priv struct RruleKwargs {
 }
 
 ///|
-fn RruleKwargs::new() -> RruleKwargs {
+fn RruleKwargs::RruleKwargs() -> RruleKwargs {
   {
     freq: None,
     interval: None,

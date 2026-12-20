@@ -31,7 +31,7 @@ fn TzRange::transitions_checked(
   if !self.hasdst {
     return None
   }
-  let base_year = @datetime.DateTime::new(year, 1, 1)
+  let base_year = @datetime.DateTime(year, 1, 1)
   guard self.start_delta is Some(start) && self.end_delta is Some(end) else {
     raise @datetime.TypeError(
       "unsupported operand type(s) for +: 'datetime.datetime' and 'NoneType'",
@@ -215,7 +215,7 @@ fn relativedelta_key(d : @relativedelta.RelativeDelta) -> String {
 ///|
 /// The default DST start: 2AM on the first Sunday in April.
 fn default_start_delta() -> @relativedelta.RelativeDelta {
-  @relativedelta.RelativeDelta::new(
+  @relativedelta.RelativeDelta(
     hours=2,
     month=4,
     day=1,
@@ -229,7 +229,7 @@ fn default_start_delta() -> @relativedelta.RelativeDelta {
 /// The default DST end: 1AM standard time (2AM DST) on the last Sunday in
 /// October.
 fn default_end_delta() -> @relativedelta.RelativeDelta {
-  @relativedelta.RelativeDelta::new(
+  @relativedelta.RelativeDelta(
     hours=1,
     month=10,
     day=31,
@@ -240,7 +240,7 @@ fn default_end_delta() -> @relativedelta.RelativeDelta {
 }
 
 ///|
-fn TzRange::new(
+fn TzRange::TzRange(
   stdabbr : String?,
   stdoffset : @datetime.TimeDelta?,
   dstabbr : String?,
@@ -255,7 +255,7 @@ fn TzRange::new(
     Some(d) => d
     None =>
       if has_dstabbr && stdoffset is Some(_) {
-        std_offset + @datetime.TimeDelta::new(hours=1)
+        std_offset + @datetime.TimeDelta(hours=1)
       } else {
         @datetime.zero_timedelta
       }
@@ -297,11 +297,11 @@ fn TzRange::new(
 /// test {
 ///   let est = @tz.tzrange(
 ///     Some("EST"),
-///     stdoffset=@datetime.TimeDelta::new(hours=-5),
+///     stdoffset=@datetime.TimeDelta(hours=-5),
 ///     dstabbr="EDT",
 ///   )
 ///   assert_true(est == @tz.tzstr("EST5EDT"))
-///   let dt = @datetime.DateTime::new(2003, 7, 1, tzinfo=est)
+///   let dt = @datetime.DateTime(2003, 7, 1, tzinfo=est)
 ///   debug_inspect(dt.tzname(), content="Some(\"EDT\")")
 ///   inspect(est, content="tzrange(...)")
 /// }
@@ -314,16 +314,8 @@ pub fn tzrange(
   start? : @relativedelta.RelativeDelta,
   end? : @relativedelta.RelativeDelta,
 ) -> @datetime.Tz {
-  @datetime.Tz::new(
-    TzRange::new(
-      stdabbr,
-      stdoffset,
-      dstabbr,
-      dstoffset,
-      start,
-      end,
-      defaults=true,
-    ),
+  @datetime.Tz(
+    TzRange(stdabbr, stdoffset, dstabbr, dstoffset, start, end, defaults=true),
   )
 }
 
@@ -344,7 +336,7 @@ fn tzstr_delta(
     month = Some(m)
     if x.weekday is Some(wd) {
       let week = x.week.unwrap_or(0)
-      weekday = Some(@datetime.Weekday::new(wd, n=week))
+      weekday = Some(@datetime.Weekday(wd, n=week))
       day = Some(if week > 0 { 1 } else { 31 })
     } else if x.day is Some(d) && d != 0 {
       day = Some(d)
@@ -379,7 +371,7 @@ fn tzstr_delta(
     raise @datetime.OverflowError("tzstr: transition time out of range")
   }
   let seconds = seconds.to_int()
-  @relativedelta.RelativeDelta::new(
+  @relativedelta.RelativeDelta(
     month?,
     day?,
     weekday?,
@@ -407,8 +399,8 @@ fn TzRange::from_tzstr(
     }
     res.stdoffset = Some(-o)
   }
-  let to_delta = (o : Int32?) => o.map(s => @datetime.TimeDelta::new(seconds=s))
-  let base = TzRange::new(
+  let to_delta = (o : Int32?) => o.map(s => @datetime.TimeDelta(seconds=s))
+  let base = TzRange(
     res.stdabbr,
     to_delta(res.stdoffset),
     res.dstabbr,
@@ -446,7 +438,7 @@ pub fn tzstr_instance(
   s : String,
   posix_offset~ : Bool = false,
 ) -> @datetime.Tz raise @datetime.DateTimeError {
-  @datetime.Tz::new(TzRange::from_tzstr(s, posix_offset))
+  @datetime.Tz(TzRange::from_tzstr(s, posix_offset))
 }
 
 ///|
@@ -461,7 +453,7 @@ pub fn tzstr_instance(
 /// test {
 ///   let tz = @tz.tzstr("AEST-10AEDT,M10.1.0/2,M4.1.0/3")
 ///   inspect(tz, content="tzstr('AEST-10AEDT,M10.1.0/2,M4.1.0/3')")
-///   let dt = @datetime.DateTime::new(2012, 1, 1, tzinfo=tz)
+///   let dt = @datetime.DateTime(2012, 1, 1, tzinfo=tz)
 ///   inspect(dt, content="2012-01-01 00:00:00+11:00")
 ///   assert_true(@tz.tzstr("AEST-10AEDT,M10.1.0/2,M4.1.0/3").is_same(tz))
 /// }

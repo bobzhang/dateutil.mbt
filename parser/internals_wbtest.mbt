@@ -16,7 +16,7 @@ fn raises(f : () -> Unit raise) -> Bool {
 
 ///|
 test "test_internals::test_YMD_could_be_day" {
-  let ymd = Ymd::new()
+  let ymd = Ymd()
   ymd.append(Whole(2), label=LM)
   assert_true(ymd.mstridx is Some(_))
   assert_true(ymd.ystridx is None)
@@ -33,7 +33,7 @@ test "test_internals::test_YMD_could_be_day" {
   ymd.append(Whole(16), label=LD)
   assert_true(ymd.dstridx is Some(_))
   assert_false(ymd.could_be_day(dec(1)))
-  let ymd = Ymd::new()
+  let ymd = Ymd()
   ymd.append(Whole(1999))
   assert_true(ymd.could_be_day(dec(31)))
 }

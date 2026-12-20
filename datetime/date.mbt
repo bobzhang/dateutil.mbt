@@ -10,7 +10,7 @@ pub struct Date {
 
 ///|
 /// `date(year, month, day)`; raises `ValueError` for out-of-range fields.
-pub fn Date::new(
+pub fn Date::Date(
   year : Int32,
   month : Int32,
   day : Int32,
@@ -135,7 +135,7 @@ pub fn Date::replace(
   month? : Int32,
   day? : Int32,
 ) -> Date raise DateTimeError {
-  Date::new(
+  Date(
     year.unwrap_or(self.year),
     month.unwrap_or(self.month),
     day.unwrap_or(self.day),
@@ -168,7 +168,7 @@ pub fn Date::sub(self : Date, delta : TimeDelta) -> Date raise DateTimeError {
 ///|
 /// `date - date`.
 pub fn Date::diff(self : Date, other : Date) -> TimeDelta {
-  TimeDelta::new(days=self.to_ordinal() - other.to_ordinal())
+  TimeDelta(days=self.to_ordinal() - other.to_ordinal())
 }
 
 ///|

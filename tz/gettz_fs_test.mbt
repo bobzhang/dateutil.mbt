@@ -47,7 +47,7 @@ test "test_gettz_cache_clear" {
 ///|
 test "GettzTest.testTimeOnlyGettz*" {
   let tz_get = sys_zone("Europe/Minsk")
-  let t = @datetime.Time::new(hour=13, minute=20, tzinfo=tz_get)
+  let t = @datetime.Time(hour=13, minute=20, tzinfo=tz_get)
   assert_eq(t.utcoffset(), None)
   assert_eq(t.dst(), None)
   assert_eq(t.tzname(), None)
@@ -74,7 +74,7 @@ test "test_samoa_transition (system data)" {
   assert_eq(d.utcoffset(), Some(hours(-10)))
   let dt_after = d
     .astimezone(tz=@tz.utc)
-    .add(@datetime.TimeDelta::new(minutes=1))
+    .add(@datetime.TimeDelta(minutes=1))
     .astimezone(tz=apia)
   assert_eq(dt_after, dt(2011, 12, 31, tz=apia))
   assert_eq(dt_after.utcoffset(), Some(hours(14)))

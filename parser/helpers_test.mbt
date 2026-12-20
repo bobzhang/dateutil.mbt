@@ -12,7 +12,7 @@ fn dt(
   second~ : Int32 = 0,
   microsecond~ : Int32 = 0,
 ) -> @datetime.DateTime {
-  try! @datetime.DateTime::new(y, m, d, hour~, minute~, second~, microsecond~)
+  try! @datetime.DateTime(y, m, d, hour~, minute~, second~, microsecond~)
 }
 
 ///|
@@ -54,7 +54,7 @@ fn tuple_repr(xs : Array[String]) -> String {
 let frozen_default : @datetime.DateTime = dt(2026, 10, 1)
 
 ///|
-let frozen_info : @parser.ParserInfo = @parser.ParserInfo::new(year=2026)
+let frozen_info : @parser.ParserInfo = @parser.ParserInfo(year=2026)
 
 ///|
 fn check_parse(
@@ -118,8 +118,8 @@ fn check_parse(
 ///|
 fn iso_parser(sep : String?) -> @parser.IsoParser raise {
   match sep {
-    None => @parser.IsoParser::new()
-    Some(s) => @parser.IsoParser::new(sep=s)
+    None => @parser.IsoParser()
+    Some(s) => @parser.IsoParser(sep=s)
   }
 }
 
@@ -174,7 +174,7 @@ fn check_tzstr(
 ///|
 fn check_isoparser_new(sep : String, expected : String) -> Unit raise {
   check_iso_result("isoparser", sep, expected, () => {
-    ignore(@parser.IsoParser::new(sep~))
+    ignore(@parser.IsoParser(sep~))
     "ok"
   })
 }

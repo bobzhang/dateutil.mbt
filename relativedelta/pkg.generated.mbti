@@ -54,6 +54,7 @@ pub struct RelativeDelta {
   second : Int32?
   microsecond : Int32?
 }
+pub fn RelativeDelta::RelativeDelta(years? : Int32, months? : Int32, days? : Int32, leapdays? : Int32, weeks? : Int32, hours? : Int32, minutes? : Int32, seconds? : Int32, microseconds? : Int32, year? : Int32, month? : Int32, day? : Int32, weekday? : @datetime.Weekday, yearday? : Int32, nlyearday? : Int32, hour? : Int32, minute? : Int32, second? : Int32, microsecond? : Int32) -> Self raise @datetime.DateTimeError
 pub fn RelativeDelta::abs(Self) -> Self
 pub fn RelativeDelta::add_timedelta(Self, @datetime.TimeDelta) -> Self
 pub fn RelativeDelta::add_to_date(Self, @datetime.Date) -> DateOrDateTime raise @datetime.DateTimeError
@@ -65,7 +66,6 @@ pub fn RelativeDelta::div(Self, Double) -> Self raise @datetime.DateTimeError
 pub fn RelativeDelta::from_float(years? : Double, months? : Double, days? : Double, leapdays? : Int32, weeks? : Double, hours? : Double, minutes? : Double, seconds? : Double, microseconds? : Double, year? : Int32, month? : Int32, day? : Int32, weekday? : @datetime.Weekday, yearday? : Int32, nlyearday? : Int32, hour? : Int32, minute? : Int32, second? : Int32, microsecond? : Int32) -> Self raise @datetime.DateTimeError
 pub fn RelativeDelta::has_time(Self) -> Bool
 pub fn RelativeDelta::mul(Self, Double) -> Self raise @datetime.DateTimeError
-pub fn RelativeDelta::new(years? : Int32, months? : Int32, days? : Int32, leapdays? : Int32, weeks? : Int32, hours? : Int32, minutes? : Int32, seconds? : Int32, microseconds? : Int32, year? : Int32, month? : Int32, day? : Int32, weekday? : @datetime.Weekday, yearday? : Int32, nlyearday? : Int32, hour? : Int32, minute? : Int32, second? : Int32, microsecond? : Int32) -> Self raise @datetime.DateTimeError
 pub fn RelativeDelta::normalized(Self) -> Self raise @datetime.DateTimeError
 pub fn RelativeDelta::output(Self, &Logger) -> Unit
 pub fn RelativeDelta::repr(Self) -> String

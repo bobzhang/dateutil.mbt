@@ -57,7 +57,7 @@ pub fn TimeDelta::try_new(
 ///|
 /// Like `try_new` but aborts on overflow. Use it for literal durations that
 /// are known to be in range.
-pub fn TimeDelta::new(
+pub fn TimeDelta::TimeDelta(
   days~ : Int32 = 0,
   seconds~ : Int32 = 0,
   microseconds~ : Int32 = 0,

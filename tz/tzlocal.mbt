@@ -11,11 +11,11 @@ priv struct TzLocal {
 }
 
 ///|
-fn TzLocal::new() -> TzLocal {
+fn TzLocal::TzLocal() -> TzLocal {
   let zone = @datetime.local_zone()
-  let std_offset = @datetime.TimeDelta::new(seconds=-zone.timezone)
+  let std_offset = @datetime.TimeDelta(seconds=-zone.timezone)
   let dst_offset = if zone.daylight {
-    @datetime.TimeDelta::new(seconds=-zone.altzone)
+    @datetime.TimeDelta(seconds=-zone.altzone)
   } else {
     std_offset
   }
@@ -175,5 +175,5 @@ impl @datetime.TzInfo for TzLocal with fn eq_with(self, other) {
 /// }
 /// ```
 pub fn tzlocal() -> @datetime.Tz {
-  @datetime.Tz::new(TzLocal::new())
+  @datetime.Tz(TzLocal())
 }

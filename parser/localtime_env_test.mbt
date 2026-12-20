@@ -33,7 +33,7 @@ test "TestTZVar.test_parse_unambiguous_nonexistent_local" {
   // When dates are specified "EST" even when they should be "EDT" in the
   // local time zone, we should still assign the local time zone
   with_tz("EST+5EDT,M3.2.0/2,M11.1.0/2", () => {
-    let dt_exp = @datetime.DateTime::new(
+    let dt_exp = @datetime.DateTime(
       2011,
       8,
       1,
@@ -54,7 +54,7 @@ test "TestTZVar.test_tzlocal_in_gmt" {
     // This is an imaginary datetime in tz.tzlocal() but should still
     // parse using the GMT-as-alias-for-UTC rule
     let dt = @parser.parse("2004-05-01T12:00 GMT")
-    let dt_exp = @datetime.DateTime::new(2004, 5, 1, hour=12, tzinfo=@tz.utc)
+    let dt_exp = @datetime.DateTime(2004, 5, 1, hour=12, tzinfo=@tz.utc)
     assert_true(dt == dt_exp)
   })
 }
@@ -64,14 +64,7 @@ test "TestTZVar.test_tzlocal_parse_fold" {
   // One manifestion of GH #318
   with_tz("EST+5EDT,M3.2.0/2,M11.1.0/2", () => {
     let dt_exp = @tz.enfold(
-      @datetime.DateTime::new(
-        2011,
-        11,
-        6,
-        hour=1,
-        minute=30,
-        tzinfo=@tz.tzlocal(),
-      ),
+      @datetime.DateTime(2011, 11, 6, hour=1, minute=30, tzinfo=@tz.tzlocal()),
       fold=1,
     )
     let dt = @parser.parse("2011-11-06T01:30 EST")

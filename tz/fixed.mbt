@@ -49,7 +49,7 @@ let fixed_key_prefix : String = "dateutil.fixed:"
 
 ///|
 /// `dateutil.tz.UTC`, the `tzutc()` singleton.
-pub let utc : @datetime.Tz = @datetime.Tz::new(TzUtc::{ })
+pub let utc : @datetime.Tz = @datetime.Tz(TzUtc::{ })
 
 ///|
 /// `tzutc()`: always returns the same object, `utc`.
@@ -132,7 +132,7 @@ pub fn tzoffset_delta(
   match tzoffset_cache.get(key) {
     Some(tz) => tz
     None => {
-      let tz = @datetime.Tz::new(TzOffset::{ name, offset, })
+      let tz = @datetime.Tz(TzOffset::{ name, offset, })
       tzoffset_cache[key] = tz
       tz
     }
@@ -165,5 +165,5 @@ pub fn tzoffset_instance(
   offset : @datetime.TimeDelta,
 ) -> @datetime.Tz raise @datetime.DateTimeError {
   validate_offset(offset)
-  @datetime.Tz::new(TzOffset::{ name, offset, })
+  @datetime.Tz(TzOffset::{ name, offset, })
 }

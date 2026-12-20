@@ -143,7 +143,7 @@ fn hex_digit(n : Int32) -> String {
 
 ///|
 /// `datetime.timezone.utc`.
-pub let utc : Tz = Tz::new(FixedTimezone::{
+pub let utc : Tz = Tz(FixedTimezone::{
   offset: zero_timedelta,
   name: None,
   is_utc_singleton: true,
@@ -163,5 +163,5 @@ pub fn Tz::fixed(offset : TimeDelta, name? : String) -> Tz raise DateTimeError {
   if name is None && offset.is_zero() {
     return utc
   }
-  Tz::new(FixedTimezone::{ offset, name, is_utc_singleton: false, })
+  Tz(FixedTimezone::{ offset, name, is_utc_singleton: false, })
 }
